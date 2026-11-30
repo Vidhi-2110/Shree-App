@@ -1,0 +1,5 @@
+{
+  "profile": { "name": "Admin", "email": "admin@example.com" },
+  "config": { "appName": "My AI App", "supportEmail": "support@example.com", "maintenanceMode": false },
+  "notifications": { "email": true, "reportedMessages": true, "budgetAlerts": true, "weeklyDigest": false }
+}

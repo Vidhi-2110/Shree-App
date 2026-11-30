@@ -1,0 +1,6 @@
+[
+  { "id": 1, "user": "alice@example.com", "reason": "Harmful content", "model": "Sonnet 5.5", "message": "The reported assistant reply contained instructions the user flagged as unsafe.", "status": "Pending", "date": "2026-11-28" },
+  { "id": 2, "user": "bob@example.com", "reason": "Inaccurate answer", "model": "Haiku 5.5", "message": "The assistant gave a wrong tax-slab figure in its answer.", "status": "Resolved", "date": "2026-11-27" },
+  { "id": 3, "user": "carol@example.com", "reason": "Spam", "model": "Opus 5.5", "message": "User received repeated promotional text in a single conversation.", "status": "Pending", "date": "2026-11-25" },
+  { "id": 4, "user": "dinesh@example.com", "reason": "Other", "model": "Sonnet 5.5", "message": "Reply was cut off mid-sentence.", "status": "Dismissed", "date": "2026-11-24" }
+]

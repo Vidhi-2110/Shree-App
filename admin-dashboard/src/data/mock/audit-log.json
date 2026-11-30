@@ -1,0 +1,10 @@
+[
+  { "id": 1, "user": "Admin", "action": "Login", "target": "Admin console", "date": "2026-11-29T09:58:00" },
+  { "id": 2, "user": "Admin", "action": "Update", "target": "Pro plan price", "date": "2026-11-29T10:12:00" },
+  { "id": 3, "user": "Dev", "action": "Invite", "target": "support@example.com", "date": "2026-11-28T16:40:00" },
+  { "id": 4, "user": "Dev", "action": "Resolve", "target": "Reported message 2", "date": "2026-11-27T09:05:00" },
+  { "id": 5, "user": "Admin", "action": "Create", "target": "API key: backend", "date": "2026-11-26T14:22:00" },
+  { "id": 6, "user": "Admin", "action": "Delete", "target": "Team member old@example.com", "date": "2026-11-25T11:00:00" },
+  { "id": 7, "user": "Dev", "action": "Login", "target": "Admin console", "date": "2026-11-25T08:45:00" },
+  { "id": 8, "user": "Support", "action": "Resolve", "target": "Reported message 4", "date": "2026-11-24T17:10:00" }
+]

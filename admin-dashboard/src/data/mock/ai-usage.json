@@ -1,0 +1,23 @@
+{
+  "trend": [
+    { "month": "Jan", "requests": 120000, "tokens": 48000000 },
+    { "month": "Feb", "requests": 135000, "tokens": 54000000 },
+    { "month": "Mar", "requests": 150000, "tokens": 61000000 },
+    { "month": "Apr", "requests": 162000, "tokens": 66000000 },
+    { "month": "May", "requests": 178000, "tokens": 73000000 },
+    { "month": "Jun", "requests": 190000, "tokens": 79000000 }
+  ],
+  "byModel": [
+    { "model": "Fable 5.2", "requests": 52000 },
+    { "model": "Opus 5.5", "requests": 41000 },
+    { "model": "Sonnet 5.5", "requests": 64000 },
+    { "model": "Haiku 5.5", "requests": 33000 }
+  ],
+  "topUsers": [
+    { "id": 1, "user": "alice@example.com", "requests": 8420, "tokens": 3400000 },
+    { "id": 2, "user": "bob@example.com", "requests": 7310, "tokens": 2900000 },
+    { "id": 3, "user": "carol@example.com", "requests": 6125, "tokens": 2450000 },
+    { "id": 4, "user": "dinesh@example.com", "requests": 5480, "tokens": 2100000 },
+    { "id": 5, "user": "esha@example.com", "requests": 4390, "tokens": 1750000 }
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "Free", "price": 0, "limit": "50 msgs/day", "status": "Active", "subscribers": 8200, "features": ["Basic models", "Community support"] },
+  { "id": 2, "name": "Pro", "price": 499, "limit": "1,000 msgs/day", "status": "Active", "subscribers": 3600, "features": ["All models", "Priority support", "Export chats"] },
+  { "id": 3, "name": "Team", "price": 1499, "limit": "Unlimited", "status": "Inactive", "subscribers": 680, "features": ["Everything in Pro", "Shared workspace", "SSO"] }
+]
