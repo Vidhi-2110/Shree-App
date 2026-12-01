@@ -1,34 +1,138 @@
 import { useQuery } from '@tanstack/react-query'
+import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, CartesianGrid, ResponsiveContainer } from 'recharts'
 import Card from '../components/ui/Card.jsx'
+import StatCard from '../components/ui/StatCard.jsx'
 import Table from '../components/ui/Table.jsx'
-import { LineTrend, BarBreakdown } from '../components/charts/charts.jsx'
+import Badge from '../components/ui/Badge.jsx'
+import Button from '../components/ui/Button.jsx'
+import Loader from '../components/ui/Loader.jsx'
+import FilterBar, { useFilters } from '../components/ui/FilterBar.jsx'
+import { MiniBars, dayLabel } from '../components/charts/mini.jsx'
+import { BarBreakdown, Donut } from '../components/charts/charts.jsx'
 import { getAIUsage } from '../services/endpoints.js'
-import { num } from '../utils/format.js'
+import { toCsv, saveFile } from '../utils/file.js'
+import { num, compact } from '../utils/format.js'
 
-const columns = [
-  { key: 'user', label: 'User', sortable: true },
-  { key: 'requests', label: 'Requests', sortable: true, render: (r) => num(r.requests) },
-  { key: 'tokens', label: 'Tokens', sortable: true, render: (r) => num(r.tokens) },
+const usd = (v, d = 4) => `$${Number(v).toFixed(d)}`
+
+const purposeColumns = [
+  { key: 'name', label: 'Purpose · model', sortable: true },
+  { key: 'calls', label: 'Calls', sortable: true, render: (r) => num(r.calls) },
+  { key: 'input', label: 'Input', sortable: true, render: (r) => num(r.input) },
+  { key: 'cached', label: 'Cached', sortable: true, render: (r) => num(r.cached) },
+  { key: 'output', label: 'Output', sortable: true, render: (r) => num(r.output) },
+  { key: 'cost', label: 'Cost', sortable: true, render: (r) => usd(r.cost, 2) },
 ]
 
+const userColumns = [
+  { key: 'user', label: 'User', sortable: true },
+  { key: 'plan', label: 'Plan', sortable: true, render: (r) => <Badge tone="blue">{r.plan}</Badge> },
+  { key: 'input', label: 'Input (all)', sortable: true, render: (r) => num(r.input) },
+  { key: 'output', label: 'Output (all)', sortable: true, render: (r) => num(r.output) },
+  { key: 'cost30d', label: 'Cost 30 d', sortable: true, render: (r) => usd(r.cost30d) },
+  { key: 'costAll', label: 'Cost all', sortable: true, render: (r) => usd(r.costAll) },
+]
+
+function ExportFooter({ rows, file }) {
+  return (
+    <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
+      <span>{rows.length} row{rows.length === 1 ? '' : 's'} · click a heading to sort</span>
+      <Button variant="secondary" onClick={() => saveFile(file, toCsv(rows))}>Export CSV</Button>
+    </div>
+  )
+}
+
+function Signal({ label, children }) {
+  return (
+    <div className="flex items-center justify-between py-2 text-sm">
+      <span className="text-slate-600">{label}</span>
+      <span className="font-medium">{children}</span>
+    </div>
+  )
+}
+
 export default function AIUsage() {
-  const { data, isLoading } = useQuery({ queryKey: ['ai-usage'], queryFn: getAIUsage })
+  const filters = useFilters()
+  const { data, isLoading, isFetching } = useQuery({
+    queryKey: ['ai-usage', filters.params],
+    queryFn: () => getAIUsage(filters.params),
+    placeholderData: (prev) => prev,
+  })
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 lg:grid-cols-2">
-        <LineTrend title="Requests over time" data={data?.trend} loading={isLoading}
-          lines={[{ key: 'requests', label: 'Requests' }]} format={num} />
-        <LineTrend title="Tokens over time" data={data?.trend} loading={isLoading}
-          lines={[{ key: 'tokens', label: 'Tokens', color: '#16a34a' }]} format={num} />
-      </div>
+      <FilterBar filters={filters} busy={isFetching && !isLoading} />
 
-      <BarBreakdown title="Requests by model" data={data?.byModel} loading={isLoading}
-        xKey="model" barKey="requests" label="Requests" format={num} />
+      {isLoading ? <Loader /> : (
+        <>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            {data.kpis.map((k) => <StatCard key={k.title} {...k} />)}
+          </div>
 
-      <Card title="Top users">
-        <Table columns={columns} rows={data?.topUsers} loading={isLoading} searchable={false} />
-      </Card>
+          <Card title="Since launch (all time)">
+            <div className="grid gap-4 sm:grid-cols-3 xl:grid-cols-6">
+              {data.allTime.map((a) => (
+                <div key={a.label}>
+                  <p className="text-xs text-slate-500">{a.label}</p>
+                  <p className="mt-0.5 text-lg font-semibold">{a.value}</p>
+                </div>
+              ))}
+            </div>
+          </Card>
+
+          <div className="grid gap-4 lg:grid-cols-3">
+            <div className="lg:col-span-2">
+              <Card title="Tokens per day">
+                <div className="h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={data.tokensPerDay}>
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                      <XAxis dataKey="date" tickFormatter={dayLabel} tick={{ fontSize: 11 }} interval="preserveStartEnd" />
+                      <YAxis tickFormatter={compact} />
+                      <Tooltip labelFormatter={dayLabel} formatter={(v) => num(v)} />
+                      <Legend />
+                      <Bar dataKey="uncached" name="Input (not cached)" stackId="t" fill="#6366f1" />
+                      <Bar dataKey="cached" name="Cached input" stackId="t" fill="#10b981" />
+                      <Bar dataKey="output" name="Output" stackId="t" fill="#f59e0b" />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </Card>
+            </div>
+            <Card title="Quality signals">
+              <div className="divide-y divide-slate-100">
+                <Signal label="Replies">{num(data.quality.replies)}</Signal>
+                <Signal label="Avg conversation length">{data.quality.avgLength} msgs</Signal>
+                <Signal label="Fallback model used">{data.quality.fallbackPct}%</Signal>
+                <Signal label="Errors">{data.quality.errorPct}%</Signal>
+                <Signal label="Replies cut at the length cap">{data.quality.cutoffPct}%</Signal>
+                <Signal label={`Alarm: p95 over ${data.quality.alarmThreshold} s`}>
+                  <Badge tone={data.quality.alarmOn ? 'red' : 'green'}>{data.quality.alarmOn ? 'on' : 'off'}</Badge>
+                </Signal>
+              </div>
+            </Card>
+          </div>
+
+          <MiniBars title="Cost per day ($)" data={data.costPerDay} format={(v) => `$${v}`} height="h-56" />
+
+          <Card title="Cost by purpose and model">
+            <Table columns={purposeColumns} rows={data.costByPurpose} searchable={false} />
+            <ExportFooter rows={data.costByPurpose} file="cost-by-purpose.csv" />
+          </Card>
+
+          <div className="grid gap-4 lg:grid-cols-2">
+            <BarBreakdown title="Peak chat hours (messages by hour of day)" data={data.peakHours}
+              xKey="hour" barKey="messages" label="Messages" format={num} />
+            <Donut title="Usage by AI model (messages today)" data={data.byModel}
+              nameKey="model" valueKey="messages" format={num} />
+          </div>
+
+          <Card title="Heaviest users (for fair use and plans)">
+            <Table columns={userColumns} rows={data.heaviestUsers} searchable={false} />
+            <ExportFooter rows={data.heaviestUsers} file="heaviest-users.csv" />
+          </Card>
+        </>
+      )}
     </div>
   )
 }

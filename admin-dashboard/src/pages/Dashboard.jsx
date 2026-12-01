@@ -2,46 +2,76 @@ import { useQuery } from '@tanstack/react-query'
 import StatCard from '../components/ui/StatCard.jsx'
 import Card from '../components/ui/Card.jsx'
 import Loader from '../components/ui/Loader.jsx'
-import { LineTrend } from '../components/charts/charts.jsx'
+import Button from '../components/ui/Button.jsx'
+import Table from '../components/ui/Table.jsx'
+import FilterBar, { useFilters } from '../components/ui/FilterBar.jsx'
+import { MiniBars, Segments } from '../components/charts/mini.jsx'
 import { getDashboard } from '../services/endpoints.js'
-import { dateTime, inr, num } from '../utils/format.js'
+import { toCsv, saveFile } from '../utils/file.js'
+import { num } from '../utils/format.js'
+
+const pct = (v) => (v == null ? '—' : `${v.toFixed(1)}%`)
+const retentionColumns = [
+  { key: 'week', label: 'Week' },
+  { key: 'users', label: 'Users', sortable: true, render: (r) => num(r.users) },
+  { key: 'day1', label: 'Day 1', sortable: true, render: (r) => pct(r.day1) },
+  { key: 'day7', label: 'Day 7', sortable: true, render: (r) => pct(r.day7) },
+  { key: 'day30', label: 'Day 30', sortable: true, render: (r) => pct(r.day30) },
+]
 
 export default function Dashboard() {
-  const { data, isLoading } = useQuery({ queryKey: ['dashboard'], queryFn: getDashboard })
-
-  if (isLoading) return <Loader />
+  const filters = useFilters()
+  const { data, isLoading, isFetching } = useQuery({
+    queryKey: ['dashboard', filters.params],
+    queryFn: () => getDashboard(filters.params),
+    placeholderData: (prev) => prev, // keep the old numbers on screen while filters reload
+  })
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {data.kpis.map((k) => <StatCard key={k.title} {...k} />)}
-      </div>
+      <FilterBar filters={filters} busy={isFetching && !isLoading} />
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <LineTrend
-          title="Revenue vs AI cost"
-          data={data.trend}
-          lines={[{ key: 'revenue', label: 'Revenue' }, { key: 'cost', label: 'AI cost' }]}
-          format={inr}
-        />
-        <LineTrend
-          title="AI calls"
-          data={data.trend}
-          lines={[{ key: 'calls', label: 'Calls' }]}
-          format={num}
-        />
-      </div>
+      {isLoading ? <Loader /> : (
+        <>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            {data.kpis.map((k) => <StatCard key={k.title} {...k} />)}
+          </div>
 
-      <Card title="Recent activity">
-        <ul className="divide-y divide-slate-100">
-          {data.activity.map((a) => (
-            <li key={a.id} className="flex items-center justify-between gap-4 py-2 text-sm">
-              <span>{a.text}</span>
-              <span className="shrink-0 text-xs text-slate-500">{dateTime(a.time)}</span>
-            </li>
-          ))}
-        </ul>
-      </Card>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <MiniBars title="Daily active users" data={data.charts.dau} />
+            <MiniBars title="Messages per day" data={data.charts.messages} />
+            <MiniBars title="Sign-ups per day" data={data.charts.signups} />
+            <MiniBars title="AI cost per day ($)" data={data.charts.aiCost} format={(v) => `$${v}`} />
+          </div>
+
+          <Card title="Users by last message">
+            <p className="mb-3 text-xs text-slate-500">As of now (not the dates above).</p>
+            <Segments items={data.lastMessage} />
+          </Card>
+
+          <div className="grid gap-4 lg:grid-cols-3">
+            <div className="lg:col-span-2">
+              <Card title="Retention by sign-up week">
+                <Table columns={retentionColumns} rows={data.retention} searchable={false} />
+                <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
+                  <span>{data.retention.length} rows · click a heading to sort</span>
+                  <Button variant="secondary" onClick={() => saveFile('retention.csv', toCsv(data.retention))}>Export CSV</Button>
+                </div>
+              </Card>
+            </div>
+            <Card title="Splits">
+              <div className="space-y-5">
+                {Object.entries(data.splits).map(([name, items]) => (
+                  <div key={name}>
+                    <p className="mb-1.5 text-sm font-medium text-slate-700">{name}</p>
+                    <Segments items={items} suffix="%" />
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </div>
+        </>
+      )}
     </div>
   )
 }

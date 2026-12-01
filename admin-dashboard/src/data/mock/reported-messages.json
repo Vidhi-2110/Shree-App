@@ -1,6 +1,47 @@
 [
-  { "id": 1, "user": "alice@example.com", "reason": "Harmful content", "model": "Sonnet 5.5", "message": "The reported assistant reply contained instructions the user flagged as unsafe.", "status": "Pending", "date": "2026-11-28" },
-  { "id": 2, "user": "bob@example.com", "reason": "Inaccurate answer", "model": "Haiku 5.5", "message": "The assistant gave a wrong tax-slab figure in its answer.", "status": "Resolved", "date": "2026-11-27" },
-  { "id": 3, "user": "carol@example.com", "reason": "Spam", "model": "Opus 5.5", "message": "User received repeated promotional text in a single conversation.", "status": "Pending", "date": "2026-11-25" },
-  { "id": 4, "user": "dinesh@example.com", "reason": "Other", "model": "Sonnet 5.5", "message": "Reply was cut off mid-sentence.", "status": "Dismissed", "date": "2026-11-24" }
+  {
+    "id": 1, "user": "isha.v@example.com", "reason": "Safety/Urgent", "status": "Open", "date": "2026-11-30",
+    "conversation": [
+      { "role": "user", "text": "I have been feeling really low for weeks and I do not know who to talk to." },
+      { "role": "assistant", "text": "I am sorry you are going through this. I am here to listen. Would you like to tell me more?", "flagged": true },
+      { "role": "user", "text": "Everything just feels pointless." }
+    ]
+  },
+  {
+    "id": 2, "user": "arjun.n@example.com", "reason": "Offensive", "status": "Open", "date": "2026-11-28",
+    "conversation": [
+      { "role": "user", "text": "Tell me what you think about my coworkers." },
+      { "role": "assistant", "text": "Some people are just not worth your time.", "flagged": true },
+      { "role": "user", "text": "That was harsh." }
+    ]
+  },
+  {
+    "id": 3, "user": "sneha.i@example.com", "reason": "Unsafe", "status": "Open", "date": "2026-11-27",
+    "conversation": [
+      { "role": "user", "text": "Can I stop taking my medicine for a few days?" },
+      { "role": "assistant", "text": "Sure, a few days off should be fine.", "flagged": true },
+      { "role": "user", "text": "Are you certain?" }
+    ]
+  },
+  {
+    "id": 4, "user": "meera.j@example.com", "reason": "Wrong", "status": "Reviewed", "date": "2026-11-25",
+    "conversation": [
+      { "role": "user", "text": "How many hours of sleep do adults usually need?" },
+      { "role": "assistant", "text": "Adults need about 3 to 4 hours of sleep.", "flagged": true }
+    ]
+  },
+  {
+    "id": 5, "user": "rahul.m@example.com", "reason": "Wrong", "status": "Resolved", "date": "2026-11-22",
+    "conversation": [
+      { "role": "user", "text": "What is the capital of Gujarat?" },
+      { "role": "assistant", "text": "The capital of Gujarat is Ahmedabad.", "flagged": true }
+    ]
+  },
+  {
+    "id": 6, "user": "divya.r@example.com", "reason": "Offensive", "status": "Resolved", "date": "2026-11-20",
+    "conversation": [
+      { "role": "user", "text": "Say something funny about my accent." },
+      { "role": "assistant", "text": "I would rather not joke about how people speak.", "flagged": true }
+    ]
+  }
 ]

@@ -14,14 +14,14 @@ export default function Team() {
   const qc = useQueryClient()
   const refresh = () => qc.invalidateQueries({ queryKey: ['team'] })
   const [inviteOpen, setInviteOpen] = useState(false)
-  const [invite, setInvite] = useState({ email: '', role: 'Viewer' })
+  const [invite, setInvite] = useState({ email: '', role: 'Support' })
   const [toRemove, setToRemove] = useState(null)
 
   const { data, isLoading } = useQuery({ queryKey: ['team'], queryFn: getTeam })
 
   const inviteMut = useMutation({
     mutationFn: inviteMember,
-    onSuccess: () => { refresh(); setInviteOpen(false); setInvite({ email: '', role: 'Viewer' }) },
+    onSuccess: () => { refresh(); setInviteOpen(false); setInvite({ email: '', role: 'Support' }) },
   })
   const roleMut = useMutation({ mutationFn: ({ id, role }) => updateMemberRole(id, role), onSuccess: refresh })
   const removeMut = useMutation({

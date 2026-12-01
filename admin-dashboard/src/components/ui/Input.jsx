@@ -9,6 +9,16 @@ export function Input({ label, className = '', ...props }) {
   )
 }
 
+export function Textarea({ label, hint, className = '', ...props }) {
+  return (
+    <label className={`block space-y-1 ${className}`}>
+      {label && <span className="text-sm font-medium text-slate-700">{label}</span>}
+      <textarea className={base} {...props} />
+      {hint && <span className="block text-xs text-slate-500">{hint}</span>}
+    </label>
+  )
+}
+
 // options: ['A', 'B'] or [{ value, label }]
 export function Select({ label, options, className = '', ...props }) {
   return (

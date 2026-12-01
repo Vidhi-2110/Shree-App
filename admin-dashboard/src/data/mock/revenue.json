@@ -1,8 +1,446 @@
-[
-  { "month": "Jan", "revenue": 320000, "cost": 90000, "profit": 230000 },
-  { "month": "Feb", "revenue": 350000, "cost": 98000, "profit": 252000 },
-  { "month": "Mar", "revenue": 380000, "cost": 104000, "profit": 276000 },
-  { "month": "Apr", "revenue": 410000, "cost": 112000, "profit": 298000 },
-  { "month": "May", "revenue": 450000, "cost": 121000, "profit": 329000 },
-  { "month": "Jun", "revenue": 482000, "cost": 129000, "profit": 353000 }
-]
+{
+ "months": [
+  {
+   "month": "2025-12",
+   "awsCost": 253285,
+   "india": {
+    "gross": 307001,
+    "refunds": 3145,
+    "payingUsers": 1100,
+    "passes": 1334,
+    "repeat": 259,
+    "signups": 12253,
+    "converted": 607,
+    "aiCostUsd": 95
+   },
+   "overseas": {
+    "gross": 685,
+    "refunds": 10,
+    "payingUsers": 20,
+    "passes": 23,
+    "repeat": 4,
+    "signups": 245,
+    "converted": 12,
+    "aiCostUsd": 15
+   }
+  },
+  {
+   "month": "2026-01",
+   "awsCost": 266388,
+   "india": {
+    "gross": 323688,
+    "refunds": 3645,
+    "payingUsers": 1195,
+    "passes": 1443,
+    "repeat": 268,
+    "signups": 12711,
+    "converted": 696,
+    "aiCostUsd": 108.82
+   },
+   "overseas": {
+    "gross": 842,
+    "refunds": 10,
+    "payingUsers": 25,
+    "passes": 31,
+    "repeat": 6,
+    "signups": 285,
+    "converted": 16,
+    "aiCostUsd": 17.18
+   }
+  },
+  {
+   "month": "2026-02",
+   "awsCost": 274181,
+   "india": {
+    "gross": 370037,
+    "refunds": 4667,
+    "payingUsers": 1291,
+    "passes": 1392,
+    "repeat": 308,
+    "signups": 16404,
+    "converted": 804,
+    "aiCostUsd": 122.64
+   },
+   "overseas": {
+    "gross": 1021,
+    "refunds": 13,
+    "payingUsers": 30,
+    "passes": 36,
+    "repeat": 8,
+    "signups": 361,
+    "converted": 19,
+    "aiCostUsd": 19.36
+   }
+  },
+  {
+   "month": "2026-03",
+   "awsCost": 282416,
+   "india": {
+    "gross": 386326,
+    "refunds": 2437,
+    "payingUsers": 1386,
+    "passes": 1682,
+    "repeat": 326,
+    "signups": 14718,
+    "converted": 815,
+    "aiCostUsd": 136.45
+   },
+   "overseas": {
+    "gross": 1156,
+    "refunds": 11,
+    "payingUsers": 35,
+    "passes": 41,
+    "repeat": 9,
+    "signups": 378,
+    "converted": 22,
+    "aiCostUsd": 21.55
+   }
+  },
+  {
+   "month": "2026-04",
+   "awsCost": 292994,
+   "india": {
+    "gross": 416166,
+    "refunds": 4432,
+    "payingUsers": 1482,
+    "passes": 1837,
+    "repeat": 314,
+    "signups": 15605,
+    "converted": 862,
+    "aiCostUsd": 150.27
+   },
+   "overseas": {
+    "gross": 1313,
+    "refunds": 8,
+    "payingUsers": 40,
+    "passes": 43,
+    "repeat": 10,
+    "signups": 487,
+    "converted": 25,
+    "aiCostUsd": 23.73
+   }
+  },
+  {
+   "month": "2026-05",
+   "awsCost": 303077,
+   "india": {
+    "gross": 454501,
+    "refunds": 5663,
+    "payingUsers": 1577,
+    "passes": 1885,
+    "repeat": 414,
+    "signups": 17589,
+    "converted": 911,
+    "aiCostUsd": 164.09
+   },
+   "overseas": {
+    "gross": 1457,
+    "refunds": 9,
+    "payingUsers": 45,
+    "passes": 54,
+    "repeat": 12,
+    "signups": 505,
+    "converted": 27,
+    "aiCostUsd": 25.91
+   }
+  },
+  {
+   "month": "2026-06",
+   "awsCost": 309527,
+   "india": {
+    "gross": 487609,
+    "refunds": 2907,
+    "payingUsers": 1673,
+    "passes": 2087,
+    "repeat": 334,
+    "signups": 20786,
+    "converted": 975,
+    "aiCostUsd": 177.91
+   },
+   "overseas": {
+    "gross": 1629,
+    "refunds": 10,
+    "payingUsers": 50,
+    "passes": 60,
+    "repeat": 9,
+    "signups": 559,
+    "converted": 30,
+    "aiCostUsd": 28.09
+   }
+  },
+  {
+   "month": "2026-07",
+   "awsCost": 318692,
+   "india": {
+    "gross": 509102,
+    "refunds": 4252,
+    "payingUsers": 1768,
+    "passes": 2001,
+    "repeat": 430,
+    "signups": 19743,
+    "converted": 977,
+    "aiCostUsd": 191.73
+   },
+   "overseas": {
+    "gross": 1778,
+    "refunds": 12,
+    "payingUsers": 55,
+    "passes": 63,
+    "repeat": 15,
+    "signups": 562,
+    "converted": 32,
+    "aiCostUsd": 30.27
+   }
+  },
+  {
+   "month": "2026-08",
+   "awsCost": 329509,
+   "india": {
+    "gross": 547923,
+    "refunds": 6577,
+    "payingUsers": 1864,
+    "passes": 2114,
+    "repeat": 516,
+    "signups": 20057,
+    "converted": 1092,
+    "aiCostUsd": 205.55
+   },
+   "overseas": {
+    "gross": 1949,
+    "refunds": 16,
+    "payingUsers": 60,
+    "passes": 71,
+    "repeat": 13,
+    "signups": 663,
+    "converted": 37,
+    "aiCostUsd": 32.45
+   }
+  },
+  {
+   "month": "2026-09",
+   "awsCost": 337954,
+   "india": {
+    "gross": 582351,
+    "refunds": 7786,
+    "payingUsers": 1959,
+    "passes": 2345,
+    "repeat": 526,
+    "signups": 23128,
+    "converted": 1130,
+    "aiCostUsd": 219.36
+   },
+   "overseas": {
+    "gross": 2080,
+    "refunds": 18,
+    "payingUsers": 65,
+    "passes": 72,
+    "repeat": 13,
+    "signups": 756,
+    "converted": 37,
+    "aiCostUsd": 34.64
+   }
+  },
+  {
+   "month": "2026-10",
+   "awsCost": 346816,
+   "india": {
+    "gross": 609996,
+    "refunds": 5203,
+    "payingUsers": 2055,
+    "passes": 2402,
+    "repeat": 536,
+    "signups": 22186,
+    "converted": 1310,
+    "aiCostUsd": 233.18
+   },
+   "overseas": {
+    "gross": 2255,
+    "refunds": 18,
+    "payingUsers": 70,
+    "passes": 80,
+    "repeat": 18,
+    "signups": 893,
+    "converted": 43,
+    "aiCostUsd": 36.82
+   }
+  },
+  {
+   "month": "2026-11",
+   "awsCost": 356813,
+   "india": {
+    "gross": 639803,
+    "refunds": 3464,
+    "payingUsers": 2150,
+    "passes": 2533,
+    "repeat": 483,
+    "signups": 27469,
+    "converted": 1265,
+    "aiCostUsd": 247
+   },
+   "overseas": {
+    "gross": 2388,
+    "refunds": 30,
+    "payingUsers": 75,
+    "passes": 92,
+    "repeat": 15,
+    "signups": 961,
+    "converted": 45,
+    "aiCostUsd": 39
+   }
+  }
+ ],
+ "stores": [
+  {
+   "name": "Web checkout (Razorpay)",
+   "share": 0.5,
+   "feePct": 2.36,
+   "onGross": true
+  },
+  {
+   "name": "Razorpay via Google's choice screen",
+   "share": 0.15,
+   "feePct": 13.36,
+   "onGross": true
+  },
+  {
+   "name": "Google Play",
+   "share": 0.25,
+   "feePct": 15,
+   "onGross": false
+  },
+  {
+   "name": "App Store",
+   "share": 0.1,
+   "feePct": 15,
+   "onGross": false
+  }
+ ],
+ "gstPct": 18,
+ "plans": [
+  {
+   "plan": "Free",
+   "share": 0,
+   "aiShare": 0.62
+  },
+  {
+   "plan": "Plus",
+   "share": 0.45,
+   "aiShare": 0.14
+  },
+  {
+   "plan": "Pro",
+   "share": 0.55,
+   "aiShare": 0.24
+  }
+ ],
+ "rates": [
+  {
+   "id": 1,
+   "month": "2025-12",
+   "rate": 83.4,
+   "source": "RBI reference rate",
+   "by": "Admin"
+  },
+  {
+   "id": 2,
+   "month": "2026-01",
+   "rate": 83.47,
+   "source": "RBI reference rate",
+   "by": "Admin"
+  },
+  {
+   "id": 3,
+   "month": "2026-02",
+   "rate": 83.54,
+   "source": "RBI reference rate",
+   "by": "Admin"
+  },
+  {
+   "id": 4,
+   "month": "2026-03",
+   "rate": 83.61,
+   "source": "RBI reference rate",
+   "by": "Admin"
+  },
+  {
+   "id": 5,
+   "month": "2026-04",
+   "rate": 83.68,
+   "source": "RBI reference rate",
+   "by": "Admin"
+  },
+  {
+   "id": 6,
+   "month": "2026-05",
+   "rate": 83.75,
+   "source": "RBI reference rate",
+   "by": "Admin"
+  },
+  {
+   "id": 7,
+   "month": "2026-06",
+   "rate": 83.82,
+   "source": "RBI reference rate",
+   "by": "Admin"
+  },
+  {
+   "id": 8,
+   "month": "2026-07",
+   "rate": 83.89,
+   "source": "RBI reference rate",
+   "by": "Admin"
+  },
+  {
+   "id": 9,
+   "month": "2026-08",
+   "rate": 83.96,
+   "source": "RBI reference rate",
+   "by": "Admin"
+  },
+  {
+   "id": 10,
+   "month": "2026-10",
+   "rate": 84.03,
+   "source": "RBI reference rate",
+   "by": "Admin"
+  },
+  {
+   "id": 11,
+   "month": "2026-11",
+   "rate": 84.1,
+   "source": "RBI reference rate",
+   "by": "Admin"
+  }
+ ],
+ "otherCosts": [
+  {
+   "id": 1,
+   "month": "2026-11",
+   "name": "Domain and email",
+   "category": "tools",
+   "amount": 1200,
+   "by": "Admin"
+  },
+  {
+   "id": 2,
+   "month": "2026-11",
+   "name": "Instagram ads",
+   "category": "marketing",
+   "amount": 5000,
+   "by": "Admin"
+  },
+  {
+   "id": 3,
+   "month": "2026-10",
+   "name": "Instagram ads",
+   "category": "marketing",
+   "amount": 4000,
+   "by": "Admin"
+  }
+ ],
+ "awsConnected": true,
+ "googleUnreported": {
+  "count": 3,
+  "oldestHours": 19
+ }
+}

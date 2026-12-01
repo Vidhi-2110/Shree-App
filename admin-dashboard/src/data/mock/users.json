@@ -1,0 +1,14 @@
+[
+  { "id": 1, "name": "Priya Sharma", "email": "priya.s@example.com", "plan": "Pro", "signedUp": "2026-03-14", "lastActive": "2026-11-30T20:41:00", "messages": 8420, "status": "Active" },
+  { "id": 2, "name": "Rahul Mehta", "email": "rahul.m@example.com", "plan": "Pro", "signedUp": "2026-04-02", "lastActive": "2026-11-30T19:05:00", "messages": 7310, "status": "Active" },
+  { "id": 3, "name": "Ananya Kapoor", "email": "ananya.k@example.com", "plan": "Plus", "signedUp": "2026-05-21", "lastActive": "2026-11-30T21:12:00", "messages": 4980, "status": "Active" },
+  { "id": 4, "name": "Vikram Desai", "email": "vikram.d@example.com", "plan": "Plus", "signedUp": "2026-06-09", "lastActive": "2026-11-29T22:30:00", "messages": 3870, "status": "Active" },
+  { "id": 5, "name": "Meera Joshi", "email": "meera.j@example.com", "plan": "Free", "signedUp": "2026-07-18", "lastActive": "2026-11-30T08:15:00", "messages": 1410, "status": "Active" },
+  { "id": 6, "name": "Arjun Nair", "email": "arjun.n@example.com", "plan": "Free", "signedUp": "2026-08-02", "lastActive": "2026-11-27T13:20:00", "messages": 640, "status": "Suspended" },
+  { "id": 7, "name": "Sneha Iyer", "email": "sneha.i@example.com", "plan": "Plus", "signedUp": "2026-08-25", "lastActive": "2026-11-28T18:44:00", "messages": 2260, "status": "Active" },
+  { "id": 8, "name": "Karan Patel", "email": "karan.p@example.com", "plan": "Free", "signedUp": "2026-09-11", "lastActive": "2026-10-02T10:00:00", "messages": 120, "status": "Deleted" },
+  { "id": 9, "name": "Divya Rao", "email": "divya.r@example.com", "plan": "Free", "signedUp": "2026-10-05", "lastActive": "2026-11-30T07:50:00", "messages": 380, "status": "Active" },
+  { "id": 10, "name": "Rohan Gupta", "email": "rohan.g@example.com", "plan": "Pro", "signedUp": "2026-10-19", "lastActive": "2026-11-30T17:25:00", "messages": 1890, "status": "Active" },
+  { "id": 11, "name": "Isha Verma", "email": "isha.v@example.com", "plan": "Free", "signedUp": "2026-11-12", "lastActive": "2026-11-29T21:00:00", "messages": 95, "status": "Active" },
+  { "id": 12, "name": "Nikhil Singh", "email": "nikhil.s@example.com", "plan": "Free", "signedUp": "2026-11-25", "lastActive": "2026-11-26T09:35:00", "messages": 22, "status": "Suspended" }
+]

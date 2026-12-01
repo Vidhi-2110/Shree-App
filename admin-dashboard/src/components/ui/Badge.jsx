@@ -13,10 +13,16 @@ const statusTones = {
   paid: 'green',
   pending: 'yellow',
   open: 'yellow',
+  reviewed: 'blue',
   inactive: 'gray',
+  deleted: 'gray',
   failed: 'red',
   rejected: 'red',
   suspended: 'red',
+  'safety/urgent': 'red',
+  unsafe: 'red',
+  offensive: 'red',
+  wrong: 'yellow',
 }
 
 // <Badge status="Active" />  or  <Badge tone="blue">Custom</Badge>

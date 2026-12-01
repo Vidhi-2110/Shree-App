@@ -1,23 +1,566 @@
 {
-  "kpis": [
-    { "title": "Total Users", "value": "12,480", "change": 4.2 },
-    { "title": "Revenue", "value": "₹4,82,000", "change": 8.1 },
-    { "title": "AI Calls", "value": "1,90,000", "change": 6.7 },
-    { "title": "AI Cost", "value": "₹1,29,000", "change": 2.3, "invertChange": true }
+ "daily": [
+  {
+   "date": "2026-11-01",
+   "india": {
+    "dau": 3068,
+    "messages": 41978,
+    "signups": 164,
+    "aiCost": 46.18
+   },
+   "overseas": {
+    "dau": 404,
+    "messages": 5385,
+    "signups": 26,
+    "aiCost": 5.92
+   }
+  },
+  {
+   "date": "2026-11-02",
+   "india": {
+    "dau": 2770,
+    "messages": 40543,
+    "signups": 187,
+    "aiCost": 44.6
+   },
+   "overseas": {
+    "dau": 423,
+    "messages": 5437,
+    "signups": 31,
+    "aiCost": 5.98
+   }
+  },
+  {
+   "date": "2026-11-03",
+   "india": {
+    "dau": 3219,
+    "messages": 39368,
+    "signups": 209,
+    "aiCost": 43.3
+   },
+   "overseas": {
+    "dau": 406,
+    "messages": 5690,
+    "signups": 22,
+    "aiCost": 6.26
+   }
+  },
+  {
+   "date": "2026-11-04",
+   "india": {
+    "dau": 3158,
+    "messages": 42512,
+    "signups": 175,
+    "aiCost": 46.76
+   },
+   "overseas": {
+    "dau": 388,
+    "messages": 5749,
+    "signups": 31,
+    "aiCost": 6.32
+   }
+  },
+  {
+   "date": "2026-11-05",
+   "india": {
+    "dau": 2835,
+    "messages": 37798,
+    "signups": 223,
+    "aiCost": 41.58
+   },
+   "overseas": {
+    "dau": 404,
+    "messages": 5356,
+    "signups": 27,
+    "aiCost": 5.89
+   }
+  },
+  {
+   "date": "2026-11-06",
+   "india": {
+    "dau": 3268,
+    "messages": 41969,
+    "signups": 180,
+    "aiCost": 46.17
+   },
+   "overseas": {
+    "dau": 491,
+    "messages": 6548,
+    "signups": 28,
+    "aiCost": 7.2
+   }
+  },
+  {
+   "date": "2026-11-07",
+   "india": {
+    "dau": 3185,
+    "messages": 41377,
+    "signups": 174,
+    "aiCost": 45.51
+   },
+   "overseas": {
+    "dau": 470,
+    "messages": 6136,
+    "signups": 28,
+    "aiCost": 6.75
+   }
+  },
+  {
+   "date": "2026-11-08",
+   "india": {
+    "dau": 2837,
+    "messages": 41927,
+    "signups": 162,
+    "aiCost": 46.12
+   },
+   "overseas": {
+    "dau": 484,
+    "messages": 6491,
+    "signups": 28,
+    "aiCost": 7.14
+   }
+  },
+  {
+   "date": "2026-11-09",
+   "india": {
+    "dau": 3253,
+    "messages": 42957,
+    "signups": 237,
+    "aiCost": 47.25
+   },
+   "overseas": {
+    "dau": 461,
+    "messages": 5720,
+    "signups": 26,
+    "aiCost": 6.29
+   }
+  },
+  {
+   "date": "2026-11-10",
+   "india": {
+    "dau": 3147,
+    "messages": 38615,
+    "signups": 162,
+    "aiCost": 42.48
+   },
+   "overseas": {
+    "dau": 436,
+    "messages": 6123,
+    "signups": 30,
+    "aiCost": 6.74
+   }
+  },
+  {
+   "date": "2026-11-11",
+   "india": {
+    "dau": 3553,
+    "messages": 46099,
+    "signups": 224,
+    "aiCost": 50.71
+   },
+   "overseas": {
+    "dau": 447,
+    "messages": 5952,
+    "signups": 34,
+    "aiCost": 6.55
+   }
+  },
+  {
+   "date": "2026-11-12",
+   "india": {
+    "dau": 3172,
+    "messages": 42245,
+    "signups": 184,
+    "aiCost": 46.47
+   },
+   "overseas": {
+    "dau": 421,
+    "messages": 5990,
+    "signups": 23,
+    "aiCost": 6.59
+   }
+  },
+  {
+   "date": "2026-11-13",
+   "india": {
+    "dau": 3042,
+    "messages": 43500,
+    "signups": 230,
+    "aiCost": 47.85
+   },
+   "overseas": {
+    "dau": 503,
+    "messages": 7435,
+    "signups": 38,
+    "aiCost": 8.18
+   }
+  },
+  {
+   "date": "2026-11-14",
+   "india": {
+    "dau": 3430,
+    "messages": 47749,
+    "signups": 229,
+    "aiCost": 52.52
+   },
+   "overseas": {
+    "dau": 400,
+    "messages": 5188,
+    "signups": 24,
+    "aiCost": 5.71
+   }
+  },
+  {
+   "date": "2026-11-15",
+   "india": {
+    "dau": 3022,
+    "messages": 39832,
+    "signups": 213,
+    "aiCost": 43.82
+   },
+   "overseas": {
+    "dau": 481,
+    "messages": 6157,
+    "signups": 38,
+    "aiCost": 6.77
+   }
+  },
+  {
+   "date": "2026-11-16",
+   "india": {
+    "dau": 2868,
+    "messages": 37512,
+    "signups": 194,
+    "aiCost": 41.26
+   },
+   "overseas": {
+    "dau": 450,
+    "messages": 5521,
+    "signups": 36,
+    "aiCost": 6.07
+   }
+  },
+  {
+   "date": "2026-11-17",
+   "india": {
+    "dau": 3237,
+    "messages": 47315,
+    "signups": 219,
+    "aiCost": 52.05
+   },
+   "overseas": {
+    "dau": 455,
+    "messages": 5631,
+    "signups": 34,
+    "aiCost": 6.19
+   }
+  },
+  {
+   "date": "2026-11-18",
+   "india": {
+    "dau": 3601,
+    "messages": 46069,
+    "signups": 183,
+    "aiCost": 50.68
+   },
+   "overseas": {
+    "dau": 421,
+    "messages": 5945,
+    "signups": 30,
+    "aiCost": 6.54
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "india": {
+    "dau": 3425,
+    "messages": 50035,
+    "signups": 195,
+    "aiCost": 55.04
+   },
+   "overseas": {
+    "dau": 499,
+    "messages": 6241,
+    "signups": 26,
+    "aiCost": 6.87
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "india": {
+    "dau": 2971,
+    "messages": 35839,
+    "signups": 196,
+    "aiCost": 39.42
+   },
+   "overseas": {
+    "dau": 501,
+    "messages": 7279,
+    "signups": 27,
+    "aiCost": 8.01
+   }
+  },
+  {
+   "date": "2026-11-21",
+   "india": {
+    "dau": 3316,
+    "messages": 40310,
+    "signups": 194,
+    "aiCost": 44.34
+   },
+   "overseas": {
+    "dau": 464,
+    "messages": 5657,
+    "signups": 28,
+    "aiCost": 6.22
+   }
+  },
+  {
+   "date": "2026-11-22",
+   "india": {
+    "dau": 3114,
+    "messages": 40134,
+    "signups": 230,
+    "aiCost": 44.15
+   },
+   "overseas": {
+    "dau": 425,
+    "messages": 5310,
+    "signups": 21,
+    "aiCost": 5.84
+   }
+  },
+  {
+   "date": "2026-11-23",
+   "india": {
+    "dau": 3447,
+    "messages": 42257,
+    "signups": 214,
+    "aiCost": 46.48
+   },
+   "overseas": {
+    "dau": 424,
+    "messages": 5696,
+    "signups": 26,
+    "aiCost": 6.27
+   }
+  },
+  {
+   "date": "2026-11-24",
+   "india": {
+    "dau": 2955,
+    "messages": 42164,
+    "signups": 188,
+    "aiCost": 46.38
+   },
+   "overseas": {
+    "dau": 497,
+    "messages": 6468,
+    "signups": 39,
+    "aiCost": 7.11
+   }
+  },
+  {
+   "date": "2026-11-25",
+   "india": {
+    "dau": 3549,
+    "messages": 49393,
+    "signups": 206,
+    "aiCost": 54.33
+   },
+   "overseas": {
+    "dau": 456,
+    "messages": 5578,
+    "signups": 35,
+    "aiCost": 6.14
+   }
+  },
+  {
+   "date": "2026-11-26",
+   "india": {
+    "dau": 3038,
+    "messages": 37079,
+    "signups": 169,
+    "aiCost": 40.79
+   },
+   "overseas": {
+    "dau": 451,
+    "messages": 5452,
+    "signups": 31,
+    "aiCost": 6
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "india": {
+    "dau": 3345,
+    "messages": 43925,
+    "signups": 221,
+    "aiCost": 48.32
+   },
+   "overseas": {
+    "dau": 522,
+    "messages": 7091,
+    "signups": 33,
+    "aiCost": 7.8
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "india": {
+    "dau": 3092,
+    "messages": 45443,
+    "signups": 216,
+    "aiCost": 49.99
+   },
+   "overseas": {
+    "dau": 477,
+    "messages": 7021,
+    "signups": 34,
+    "aiCost": 7.72
+   }
+  },
+  {
+   "date": "2026-11-29",
+   "india": {
+    "dau": 3385,
+    "messages": 50441,
+    "signups": 259,
+    "aiCost": 55.49
+   },
+   "overseas": {
+    "dau": 469,
+    "messages": 6328,
+    "signups": 33,
+    "aiCost": 6.96
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "india": {
+    "dau": 3672,
+    "messages": 54141,
+    "signups": 244,
+    "aiCost": 59.56
+   },
+   "overseas": {
+    "dau": 538,
+    "messages": 7481,
+    "signups": 40,
+    "aiCost": 8.23
+   }
+  }
+ ],
+ "totals": {
+  "india": {
+   "users": 38200,
+   "mau": 10400,
+   "avgSession": 6.8,
+   "paid": 1760,
+   "revenue": 498000,
+   "awsCost": 301000
+  },
+  "overseas": {
+   "users": 5400,
+   "mau": 1460,
+   "avgSession": 8.1,
+   "paid": 220,
+   "revenue": 64020,
+   "awsCost": 53500
+  }
+ },
+ "lastMessage": [
+  {
+   "label": "Active",
+   "hint": "≤ 7 days",
+   "value": 5120
+  },
+  {
+   "label": "Cooling",
+   "hint": "8–30 days",
+   "value": 14810
+  },
+  {
+   "label": "Inactive",
+   "hint": "31–90 days",
+   "value": 9300
+  },
+  {
+   "label": "Dormant",
+   "hint": "90+ days",
+   "value": 7400
+  },
+  {
+   "label": "Never started",
+   "hint": "under 3 messages",
+   "value": 6970
+  }
+ ],
+ "retention": [
+  {
+   "week": "26 Oct",
+   "users": 1180,
+   "day1": 41.2,
+   "day7": 22.5,
+   "day30": 11.8
+  },
+  {
+   "week": "2 Nov",
+   "users": 1245,
+   "day1": 43,
+   "day7": 23.1,
+   "day30": 12.4
+  },
+  {
+   "week": "9 Nov",
+   "users": 1310,
+   "day1": 42.4,
+   "day7": 24,
+   "day30": null
+  },
+  {
+   "week": "16 Nov",
+   "users": 1390,
+   "day1": 44.8,
+   "day7": 25.2,
+   "day30": null
+  },
+  {
+   "week": "23 Nov",
+   "users": 1475,
+   "day1": 45.1,
+   "day7": null,
+   "day30": null
+  }
+ ],
+ "splits": {
+  "Gender": [
+   {
+    "label": "Female",
+    "value": 54
+   },
+   {
+    "label": "Male",
+    "value": 44
+   },
+   {
+    "label": "Other",
+    "value": 2
+   }
   ],
-  "trend": [
-    { "month": "Jan", "revenue": 320000, "cost": 90000, "calls": 120000 },
-    { "month": "Feb", "revenue": 350000, "cost": 98000, "calls": 135000 },
-    { "month": "Mar", "revenue": 380000, "cost": 104000, "calls": 150000 },
-    { "month": "Apr", "revenue": 410000, "cost": 112000, "calls": 162000 },
-    { "month": "May", "revenue": 450000, "cost": 121000, "calls": 178000 },
-    { "month": "Jun", "revenue": 482000, "cost": 129000, "calls": 190000 }
-  ],
-  "activity": [
-    { "id": 1, "text": "Alice reported a message", "time": "2026-11-29T10:12:00" },
-    { "id": 2, "text": "Dev invited support@example.com", "time": "2026-11-28T16:40:00" },
-    { "id": 3, "text": "Pro plan price updated to ₹499", "time": "2026-11-28T11:05:00" },
-    { "id": 4, "text": "Monthly AI budget reached 86%", "time": "2026-11-27T09:30:00" },
-    { "id": 5, "text": "Revenue report exported (CSV)", "time": "2026-11-26T18:20:00" }
+  "Reply language": [
+   {
+    "label": "English",
+    "value": 41
+   },
+   {
+    "label": "Hinglish",
+    "value": 52
+   },
+   {
+    "label": "Hindi",
+    "value": 7
+   }
   ]
+ }
 }

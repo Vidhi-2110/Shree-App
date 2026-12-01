@@ -1,5 +1,16 @@
 {
   "profile": { "name": "Admin", "email": "admin@example.com" },
-  "config": { "appName": "My AI App", "supportEmail": "support@example.com", "maintenanceMode": false },
-  "notifications": { "email": true, "reportedMessages": true, "budgetAlerts": true, "weeklyDigest": false }
+  "persona": {
+    "systemPrompt": "You are Shree, a warm and supportive AI companion. Listen carefully, reply with empathy, keep answers short and clear, and never claim to be a doctor or therapist. If someone may be in danger, gently encourage them to contact the emergency helplines."
+  },
+  "disclaimer": {
+    "text": "Shree is an AI companion and not a licensed professional. It cannot diagnose or treat any condition. In an emergency, contact your local emergency number."
+  },
+  "helplines": [
+    { "name": "Emergency services", "number": "112", "region": "India" },
+    { "name": "Tele-MANAS", "number": "14416", "region": "India" },
+    { "name": "Childline", "number": "1098", "region": "India" }
+  ],
+  "limits": { "maxMessageLength": 2000, "maxMessagesPerConversation": 200, "cooldownSeconds": 2 },
+  "filters": { "selfHarm": true, "violence": true, "sexualContent": true, "hateSpeech": true, "personalData": false }
 }

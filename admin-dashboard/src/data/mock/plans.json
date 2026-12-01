@@ -1,5 +1,5 @@
 [
-  { "id": 1, "name": "Free", "price": 0, "limit": "50 msgs/day", "status": "Active", "subscribers": 8200, "features": ["Basic models", "Community support"] },
-  { "id": 2, "name": "Pro", "price": 499, "limit": "1,000 msgs/day", "status": "Active", "subscribers": 3600, "features": ["All models", "Priority support", "Export chats"] },
-  { "id": 3, "name": "Team", "price": 1499, "limit": "Unlimited", "status": "Inactive", "subscribers": 680, "features": ["Everything in Pro", "Shared workspace", "SSO"] }
+  { "id": 1, "name": "Free", "price": 0, "messagesPerDay": 30, "status": "Active", "subscribers": 9880, "features": ["Basic companion chat", "Community support"] },
+  { "id": 2, "name": "Plus", "price": 199, "messagesPerDay": 200, "status": "Active", "subscribers": 1420, "features": ["Longer memory", "Priority replies", "Chat history export"] },
+  { "id": 3, "name": "Pro", "price": 499, "messagesPerDay": 1000, "status": "Active", "subscribers": 560, "features": ["Everything in Plus", "Most capable model", "Priority support"] }
 ]

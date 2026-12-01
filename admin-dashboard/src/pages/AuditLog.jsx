@@ -12,7 +12,7 @@ import { dateTime } from '../utils/format.js'
 const columns = [
   { key: 'date', label: 'When', sortable: true, render: (r) => dateTime(r.date) },
   { key: 'user', label: 'User', sortable: true },
-  { key: 'action', label: 'Action', sortable: true, render: (r) => <Badge tone="blue">{r.action}</Badge> },
+  { key: 'action', label: 'Action', sortable: true, render: (r) => <Badge tone={r.action === 'Open conversation' ? 'yellow' : 'blue'}>{r.action}</Badge> },
   { key: 'target', label: 'Details' },
 ]
 

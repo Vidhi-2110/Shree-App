@@ -9,7 +9,7 @@ import { Input, Select } from '../components/ui/Input.jsx'
 import { getPlans, createPlan, updatePlan } from '../services/endpoints.js'
 import { inr, num } from '../utils/format.js'
 
-const emptyPlan = { name: '', price: 0, limit: '', status: 'Active', features: [] }
+const emptyPlan = { name: '', price: 0, messagesPerDay: 30, status: 'Active', features: [] }
 
 function PlanForm({ plan, onClose, onSave, saving }) {
   const [form, setForm] = useState({ ...plan, features: plan.features.join(', ') })
@@ -20,6 +20,7 @@ function PlanForm({ plan, onClose, onSave, saving }) {
     onSave({
       ...form,
       price: Number(form.price),
+      messagesPerDay: Number(form.messagesPerDay),
       features: form.features.split(',').map((f) => f.trim()).filter(Boolean),
     })
   }
@@ -28,7 +29,7 @@ function PlanForm({ plan, onClose, onSave, saving }) {
     <form onSubmit={submit} className="space-y-3">
       <Input label="Name" required value={form.name} onChange={set('name')} />
       <Input label="Price per month (₹)" type="number" min="0" required value={form.price} onChange={set('price')} />
-      <Input label="Usage limit" required value={form.limit} onChange={set('limit')} />
+      <Input label="Messages per day" type="number" min="1" required value={form.messagesPerDay} onChange={set('messagesPerDay')} />
       <Input label="Features (comma separated)" value={form.features} onChange={set('features')} />
       <Select label="Status" options={['Active', 'Inactive']} value={form.status} onChange={set('status')} />
       <div className="flex justify-end gap-2 pt-2">
@@ -48,6 +49,7 @@ export default function PlansPricing() {
     mutationFn: (plan) => (plan.id ? updatePlan(plan.id, plan) : createPlan(plan)),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['plans'] })
+      qc.invalidateQueries({ queryKey: ['audit-log'] })
       setEditing(null)
     },
   })
@@ -68,7 +70,7 @@ export default function PlansPricing() {
               <Badge status={p.status} />
             </div>
             <p className="mt-2 text-2xl font-semibold">{p.price ? `${inr(p.price)}/mo` : 'Free'}</p>
-            <p className="text-sm text-slate-500">{p.limit}</p>
+            <p className="text-sm text-slate-500">{num(p.messagesPerDay)} messages per day</p>
             <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-600">
               {p.features.map((f) => <li key={f}>{f}</li>)}
             </ul>

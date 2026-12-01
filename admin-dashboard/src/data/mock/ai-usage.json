@@ -1,23 +1,1014 @@
 {
-  "trend": [
-    { "month": "Jan", "requests": 120000, "tokens": 48000000 },
-    { "month": "Feb", "requests": 135000, "tokens": 54000000 },
-    { "month": "Mar", "requests": 150000, "tokens": 61000000 },
-    { "month": "Apr", "requests": 162000, "tokens": 66000000 },
-    { "month": "May", "requests": 178000, "tokens": 73000000 },
-    { "month": "Jun", "requests": 190000, "tokens": 79000000 }
-  ],
-  "byModel": [
-    { "model": "Fable 5.2", "requests": 52000 },
-    { "model": "Opus 5.5", "requests": 41000 },
-    { "model": "Sonnet 5.5", "requests": 64000 },
-    { "model": "Haiku 5.5", "requests": 33000 }
-  ],
-  "topUsers": [
-    { "id": 1, "user": "alice@example.com", "requests": 8420, "tokens": 3400000 },
-    { "id": 2, "user": "bob@example.com", "requests": 7310, "tokens": 2900000 },
-    { "id": 3, "user": "carol@example.com", "requests": 6125, "tokens": 2450000 },
-    { "id": 4, "user": "dinesh@example.com", "requests": 5480, "tokens": 2100000 },
-    { "id": 5, "user": "esha@example.com", "requests": 4390, "tokens": 1750000 }
-  ]
+ "perDay": [
+  {
+   "day": "17 Nov",
+   "messages": 41200,
+   "tokens": 17716000,
+   "avgLength": 9.1
+  },
+  {
+   "day": "18 Nov",
+   "messages": 42100,
+   "tokens": 18103000,
+   "avgLength": 9
+  },
+  {
+   "day": "19 Nov",
+   "messages": 40800,
+   "tokens": 17544000,
+   "avgLength": 8.9
+  },
+  {
+   "day": "20 Nov",
+   "messages": 43500,
+   "tokens": 18705000,
+   "avgLength": 9.2
+  },
+  {
+   "day": "21 Nov",
+   "messages": 44800,
+   "tokens": 19264000,
+   "avgLength": 9.4
+  },
+  {
+   "day": "22 Nov",
+   "messages": 43900,
+   "tokens": 18877000,
+   "avgLength": 9.3
+  },
+  {
+   "day": "23 Nov",
+   "messages": 42600,
+   "tokens": 18318000,
+   "avgLength": 9.1
+  },
+  {
+   "day": "24 Nov",
+   "messages": 44100,
+   "tokens": 18963000,
+   "avgLength": 9.3
+  },
+  {
+   "day": "25 Nov",
+   "messages": 45300,
+   "tokens": 19479000,
+   "avgLength": 9.5
+  },
+  {
+   "day": "26 Nov",
+   "messages": 44700,
+   "tokens": 19221000,
+   "avgLength": 9.4
+  },
+  {
+   "day": "27 Nov",
+   "messages": 46200,
+   "tokens": 19866000,
+   "avgLength": 9.6
+  },
+  {
+   "day": "28 Nov",
+   "messages": 45600,
+   "tokens": 19608000,
+   "avgLength": 9.5
+  },
+  {
+   "day": "29 Nov",
+   "messages": 47100,
+   "tokens": 20253000,
+   "avgLength": 9.7
+  },
+  {
+   "day": "30 Nov",
+   "messages": 48300,
+   "tokens": 20769000,
+   "avgLength": 9.8
+  }
+ ],
+ "daily": [
+  {
+   "date": "2026-11-01",
+   "india": {
+    "messages": 45869,
+    "input": 42841646,
+    "cached": 14127422,
+    "output": 2568664,
+    "cost": 6.38,
+    "p50": 1.2,
+    "p95": 3.6,
+    "avgLength": 8.6
+   },
+   "overseas": {
+    "messages": 5771,
+    "input": 5355488,
+    "cached": 1788104,
+    "output": 352031,
+    "cost": 0.81,
+    "p50": 1.5,
+    "p95": 3.8,
+    "avgLength": 9.6
+   }
+  },
+  {
+   "date": "2026-11-02",
+   "india": {
+    "messages": 42165,
+    "input": 38243655,
+    "cached": 13173470,
+    "output": 2572065,
+    "cost": 5.8,
+    "p50": 1.2,
+    "p95": 3.7,
+    "avgLength": 8.4
+   },
+   "overseas": {
+    "messages": 6477,
+    "input": 5712714,
+    "cached": 1894097,
+    "output": 382143,
+    "cost": 0.87,
+    "p50": 1.4,
+    "p95": 3.4,
+    "avgLength": 10
+   }
+  },
+  {
+   "date": "2026-11-03",
+   "india": {
+    "messages": 47181,
+    "input": 42557262,
+    "cached": 16331459,
+    "output": 2594955,
+    "cost": 6.1,
+    "p50": 1.1,
+    "p95": 3.1,
+    "avgLength": 10.6
+   },
+   "overseas": {
+    "messages": 5450,
+    "input": 5052150,
+    "cached": 1837462,
+    "output": 348800,
+    "cost": 0.76,
+    "p50": 1.3,
+    "p95": 3.6,
+    "avgLength": 10.4
+   }
+  },
+  {
+   "date": "2026-11-04",
+   "india": {
+    "messages": 45901,
+    "input": 42228920,
+    "cached": 13950243,
+    "output": 2937664,
+    "cost": 6.53,
+    "p50": 1.5,
+    "p95": 3.7,
+    "avgLength": 9.9
+   },
+   "overseas": {
+    "messages": 6063,
+    "input": 5608275,
+    "cached": 1838592,
+    "output": 345591,
+    "cost": 0.84,
+    "p50": 1.4,
+    "p95": 2.9,
+    "avgLength": 9.1
+   }
+  },
+  {
+   "date": "2026-11-05",
+   "india": {
+    "messages": 45012,
+    "input": 41996196,
+    "cached": 14322309,
+    "output": 2565684,
+    "cost": 6.23,
+    "p50": 1.4,
+    "p95": 3.5,
+    "avgLength": 10.8
+   },
+   "overseas": {
+    "messages": 5418,
+    "input": 5000814,
+    "cached": 1589235,
+    "output": 319662,
+    "cost": 0.76,
+    "p50": 1.5,
+    "p95": 3,
+    "avgLength": 8.2
+   }
+  },
+  {
+   "date": "2026-11-06",
+   "india": {
+    "messages": 44657,
+    "input": 41531010,
+    "cached": 14859727,
+    "output": 2456135,
+    "cost": 6.03,
+    "p50": 1.1,
+    "p95": 3,
+    "avgLength": 10.9
+   },
+   "overseas": {
+    "messages": 6126,
+    "input": 5642046,
+    "cached": 2077097,
+    "output": 367560,
+    "cost": 0.83,
+    "p50": 1.2,
+    "p95": 3.4,
+    "avgLength": 9.4
+   }
+  },
+  {
+   "date": "2026-11-07",
+   "india": {
+    "messages": 50822,
+    "input": 45028292,
+    "cached": 17361410,
+    "output": 3201786,
+    "cost": 6.72,
+    "p50": 1.4,
+    "p95": 2.7,
+    "avgLength": 10.6
+   },
+   "overseas": {
+    "messages": 6345,
+    "input": 5799330,
+    "cached": 2118538,
+    "output": 374355,
+    "cost": 0.86,
+    "p50": 1.5,
+    "p95": 3.4,
+    "avgLength": 9.7
+   }
+  },
+  {
+   "date": "2026-11-08",
+   "india": {
+    "messages": 50322,
+    "input": 44534970,
+    "cached": 14994433,
+    "output": 3119964,
+    "cost": 6.87,
+    "p50": 1.4,
+    "p95": 3,
+    "avgLength": 8.9
+   },
+   "overseas": {
+    "messages": 6031,
+    "input": 5566613,
+    "cached": 1810979,
+    "output": 331705,
+    "cost": 0.83,
+    "p50": 1.2,
+    "p95": 3.9,
+    "avgLength": 10.7
+   }
+  },
+  {
+   "date": "2026-11-09",
+   "india": {
+    "messages": 49524,
+    "input": 46106844,
+    "cached": 15769893,
+    "output": 2921916,
+    "cost": 6.9,
+    "p50": 1.3,
+    "p95": 3.9,
+    "avgLength": 8.2
+   },
+   "overseas": {
+    "messages": 6630,
+    "input": 5841030,
+    "cached": 1976218,
+    "output": 404430,
+    "cost": 0.9,
+    "p50": 1.6,
+    "p95": 3.5,
+    "avgLength": 9
+   }
+  },
+  {
+   "date": "2026-11-10",
+   "india": {
+    "messages": 41812,
+    "input": 38090732,
+    "cached": 12522263,
+    "output": 2341472,
+    "cost": 5.71,
+    "p50": 1.2,
+    "p95": 3.8,
+    "avgLength": 8.5
+   },
+   "overseas": {
+    "messages": 5582,
+    "input": 5113112,
+    "cached": 1941095,
+    "output": 346084,
+    "cost": 0.76,
+    "p50": 1.5,
+    "p95": 3.1,
+    "avgLength": 9.2
+   }
+  },
+  {
+   "date": "2026-11-11",
+   "india": {
+    "messages": 50553,
+    "input": 45649359,
+    "cached": 16650471,
+    "output": 2932074,
+    "cost": 6.73,
+    "p50": 1.2,
+    "p95": 3.7,
+    "avgLength": 9.6
+   },
+   "overseas": {
+    "messages": 5776,
+    "input": 5215728,
+    "cached": 2021052,
+    "output": 363888,
+    "cost": 0.77,
+    "p50": 1.5,
+    "p95": 3.6,
+    "avgLength": 9.6
+   }
+  },
+  {
+   "date": "2026-11-12",
+   "india": {
+    "messages": 42901,
+    "input": 39640524,
+    "cached": 14658226,
+    "output": 2488258,
+    "cost": 5.79,
+    "p50": 1.1,
+    "p95": 3.6,
+    "avgLength": 9.5
+   },
+   "overseas": {
+    "messages": 5912,
+    "input": 5243944,
+    "cached": 1613014,
+    "output": 366544,
+    "cost": 0.83,
+    "p50": 1.2,
+    "p95": 3.3,
+    "avgLength": 10.3
+   }
+  },
+  {
+   "date": "2026-11-13",
+   "india": {
+    "messages": 45282,
+    "input": 40527390,
+    "cached": 15936430,
+    "output": 2581074,
+    "cost": 5.83,
+    "p50": 1.4,
+    "p95": 3.4,
+    "avgLength": 10.7
+   },
+   "overseas": {
+    "messages": 5833,
+    "input": 5197203,
+    "cached": 1580676,
+    "output": 332481,
+    "cost": 0.8,
+    "p50": 1.1,
+    "p95": 3.9,
+    "avgLength": 8.7
+   }
+  },
+  {
+   "date": "2026-11-14",
+   "india": {
+    "messages": 49383,
+    "input": 43802721,
+    "cached": 15705288,
+    "output": 3012363,
+    "cost": 6.61,
+    "p50": 1.6,
+    "p95": 3.5,
+    "avgLength": 10.9
+   },
+   "overseas": {
+    "messages": 6726,
+    "input": 5932332,
+    "cached": 2002861,
+    "output": 376656,
+    "cost": 0.89,
+    "p50": 1.6,
+    "p95": 2.8,
+    "avgLength": 8.7
+   }
+  },
+  {
+   "date": "2026-11-15",
+   "india": {
+    "messages": 51493,
+    "input": 47888490,
+    "cached": 17928500,
+    "output": 2986594,
+    "cost": 6.96,
+    "p50": 1.5,
+    "p95": 3.9,
+    "avgLength": 9.7
+   },
+   "overseas": {
+    "messages": 6040,
+    "input": 5429960,
+    "cached": 1679296,
+    "output": 386560,
+    "cost": 0.86,
+    "p50": 1.2,
+    "p95": 3,
+    "avgLength": 8.2
+   }
+  },
+  {
+   "date": "2026-11-16",
+   "india": {
+    "messages": 42235,
+    "input": 38813965,
+    "cached": 12122908,
+    "output": 2491865,
+    "cost": 5.95,
+    "p50": 1.4,
+    "p95": 3.3,
+    "avgLength": 9.3
+   },
+   "overseas": {
+    "messages": 6073,
+    "input": 5575014,
+    "cached": 2074836,
+    "output": 364380,
+    "cost": 0.82,
+    "p50": 1.6,
+    "p95": 3.4,
+    "avgLength": 9.2
+   }
+  },
+  {
+   "date": "2026-11-17",
+   "india": {
+    "messages": 50665,
+    "input": 46459805,
+    "cached": 16326853,
+    "output": 3141230,
+    "cost": 7.02,
+    "p50": 1.1,
+    "p95": 2.9,
+    "avgLength": 10.9
+   },
+   "overseas": {
+    "messages": 6263,
+    "input": 5511440,
+    "cached": 1703257,
+    "output": 344465,
+    "cost": 0.84,
+    "p50": 1.2,
+    "p95": 3.2,
+    "avgLength": 9.2
+   }
+  },
+  {
+   "date": "2026-11-18",
+   "india": {
+    "messages": 44497,
+    "input": 40447773,
+    "cached": 15740925,
+    "output": 2714317,
+    "cost": 5.92,
+    "p50": 1.4,
+    "p95": 3.8,
+    "avgLength": 9.9
+   },
+   "overseas": {
+    "messages": 5977,
+    "input": 5600449,
+    "cached": 2109548,
+    "output": 370574,
+    "cost": 0.83,
+    "p50": 1.3,
+    "p95": 3.2,
+    "avgLength": 9.8
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "india": {
+    "messages": 48169,
+    "input": 42485058,
+    "cached": 13569904,
+    "output": 3130985,
+    "cost": 6.72,
+    "p50": 1.6,
+    "p95": 3.8,
+    "avgLength": 8.2
+   },
+   "overseas": {
+    "messages": 6839,
+    "input": 6148261,
+    "cached": 1949282,
+    "output": 424018,
+    "cost": 0.96,
+    "p50": 1.4,
+    "p95": 3.6,
+    "avgLength": 8.6
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "india": {
+    "messages": 46594,
+    "input": 41655036,
+    "cached": 15691421,
+    "output": 2562670,
+    "cost": 6.02,
+    "p50": 1.1,
+    "p95": 3.6,
+    "avgLength": 10.5
+   },
+   "overseas": {
+    "messages": 6490,
+    "input": 5957820,
+    "cached": 1996419,
+    "output": 363440,
+    "cost": 0.89,
+    "p50": 1.5,
+    "p95": 3.8,
+    "avgLength": 9
+   }
+  },
+  {
+   "date": "2026-11-21",
+   "india": {
+    "messages": 49100,
+    "input": 43257100,
+    "cached": 15030618,
+    "output": 2995100,
+    "cost": 6.59,
+    "p50": 1.1,
+    "p95": 2.6,
+    "avgLength": 8.1
+   },
+   "overseas": {
+    "messages": 6256,
+    "input": 5642912,
+    "cached": 1936415,
+    "output": 369104,
+    "cost": 0.85,
+    "p50": 1.6,
+    "p95": 2.9,
+    "avgLength": 10
+   }
+  },
+  {
+   "date": "2026-11-22",
+   "india": {
+    "messages": 43515,
+    "input": 40251375,
+    "cached": 13998258,
+    "output": 2567385,
+    "cost": 6,
+    "p50": 1.3,
+    "p95": 3,
+    "avgLength": 8.3
+   },
+   "overseas": {
+    "messages": 7063,
+    "input": 6441456,
+    "cached": 2396932,
+    "output": 402591,
+    "cost": 0.94,
+    "p50": 1.4,
+    "p95": 3.4,
+    "avgLength": 8
+   }
+  },
+  {
+   "date": "2026-11-23",
+   "india": {
+    "messages": 52946,
+    "input": 47439616,
+    "cached": 17444512,
+    "output": 3388544,
+    "cost": 7.19,
+    "p50": 1.1,
+    "p95": 3.4,
+    "avgLength": 10.8
+   },
+   "overseas": {
+    "messages": 6343,
+    "input": 5683328,
+    "cached": 1984090,
+    "output": 393266,
+    "cost": 0.87,
+    "p50": 1.1,
+    "p95": 3.8,
+    "avgLength": 9
+   }
+  },
+  {
+   "date": "2026-11-24",
+   "india": {
+    "messages": 45676,
+    "input": 42295976,
+    "cached": 16183650,
+    "output": 2740560,
+    "cost": 6.17,
+    "p50": 1.3,
+    "p95": 3.3,
+    "avgLength": 8.2
+   },
+   "overseas": {
+    "messages": 5797,
+    "input": 5402804,
+    "cached": 1848031,
+    "output": 336226,
+    "cost": 0.8,
+    "p50": 1.2,
+    "p95": 3.9,
+    "avgLength": 9.8
+   }
+  },
+  {
+   "date": "2026-11-25",
+   "india": {
+    "messages": 43994,
+    "input": 39022678,
+    "cached": 12907427,
+    "output": 2815616,
+    "cost": 6.09,
+    "p50": 1.2,
+    "p95": 3.7,
+    "avgLength": 10.8
+   },
+   "overseas": {
+    "messages": 7275,
+    "input": 6678450,
+    "cached": 2475656,
+    "output": 429225,
+    "cost": 0.98,
+    "p50": 1.1,
+    "p95": 3.4,
+    "avgLength": 8.4
+   }
+  },
+  {
+   "date": "2026-11-26",
+   "india": {
+    "messages": 49904,
+    "input": 44165040,
+    "cached": 15802936,
+    "output": 3044144,
+    "cost": 6.67,
+    "p50": 1.4,
+    "p95": 2.8,
+    "avgLength": 9.7
+   },
+   "overseas": {
+    "messages": 6359,
+    "input": 5678587,
+    "cached": 2182953,
+    "output": 413335,
+    "cost": 0.85,
+    "p50": 1.2,
+    "p95": 3.7,
+    "avgLength": 10.4
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "india": {
+    "messages": 50147,
+    "input": 44279801,
+    "cached": 14522476,
+    "output": 3159261,
+    "cost": 6.9,
+    "p50": 1.5,
+    "p95": 3.7,
+    "avgLength": 8.3
+   },
+   "overseas": {
+    "messages": 6783,
+    "input": 6301407,
+    "cached": 1932531,
+    "output": 427329,
+    "cost": 0.98,
+    "p50": 1.5,
+    "p95": 2.7,
+    "avgLength": 10.3
+   }
+  },
+  {
+   "date": "2026-11-28",
+   "india": {
+    "messages": 53839,
+    "input": 48885812,
+    "cached": 14750154,
+    "output": 3391857,
+    "cost": 7.71,
+    "p50": 1.5,
+    "p95": 3.8,
+    "avgLength": 10.6
+   },
+   "overseas": {
+    "messages": 6367,
+    "input": 5959512,
+    "cached": 2062753,
+    "output": 388387,
+    "cost": 0.89,
+    "p50": 1.3,
+    "p95": 2.6,
+    "avgLength": 10.8
+   }
+  },
+  {
+   "date": "2026-11-29",
+   "india": {
+    "messages": 53466,
+    "input": 50258040,
+    "cached": 19114041,
+    "output": 3261426,
+    "cost": 7.35,
+    "p50": 1.5,
+    "p95": 3.4,
+    "avgLength": 8.3
+   },
+   "overseas": {
+    "messages": 7100,
+    "input": 6595900,
+    "cached": 2469235,
+    "output": 418900,
+    "cost": 0.96,
+    "p50": 1.5,
+    "p95": 3.9,
+    "avgLength": 8.1
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "india": {
+    "messages": 54591,
+    "input": 48749763,
+    "cached": 15445450,
+    "output": 3384642,
+    "cost": 7.61,
+    "p50": 1.5,
+    "p95": 2.9,
+    "avgLength": 9.4
+   },
+   "overseas": {
+    "messages": 6471,
+    "input": 5901552,
+    "cached": 2185869,
+    "output": 362376,
+    "cost": 0.86,
+    "p50": 1.4,
+    "p95": 3.6,
+    "avgLength": 9.4
+   }
+  }
+ ],
+ "quality": {
+  "india": {
+   "fallbackPct": 0.4,
+   "errorPct": 0.2,
+   "cutoffPct": 1.1
+  },
+  "overseas": {
+   "fallbackPct": 0.6,
+   "errorPct": 0.3,
+   "cutoffPct": 1.4
+  }
+ },
+ "deletedAccountsCost": 0.18,
+ "totalUsers": 43600,
+ "purposes": [
+  {
+   "purpose": "chat",
+   "model": "google:gemini-3.5-flash-lite",
+   "callsPerMsg": 1,
+   "inPerCall": 780,
+   "cachedFrac": 0.38,
+   "outPerCall": 52
+  },
+  {
+   "purpose": "memory-summary",
+   "model": "google:gemini-3.5-flash-lite",
+   "callsPerMsg": 0.08,
+   "inPerCall": 2400,
+   "cachedFrac": 0.1,
+   "outPerCall": 180
+  },
+  {
+   "purpose": "safety-check",
+   "model": "google:gemini-3.5-flash",
+   "callsPerMsg": 0.12,
+   "inPerCall": 600,
+   "cachedFrac": 0.2,
+   "outPerCall": 12
+  }
+ ],
+ "peakHours": [
+  {
+   "hour": "0",
+   "messages": 1100
+  },
+  {
+   "hour": "1",
+   "messages": 700
+  },
+  {
+   "hour": "2",
+   "messages": 450
+  },
+  {
+   "hour": "3",
+   "messages": 350
+  },
+  {
+   "hour": "4",
+   "messages": 400
+  },
+  {
+   "hour": "5",
+   "messages": 600
+  },
+  {
+   "hour": "6",
+   "messages": 1100
+  },
+  {
+   "hour": "7",
+   "messages": 1800
+  },
+  {
+   "hour": "8",
+   "messages": 2300
+  },
+  {
+   "hour": "9",
+   "messages": 2400
+  },
+  {
+   "hour": "10",
+   "messages": 2300
+  },
+  {
+   "hour": "11",
+   "messages": 2200
+  },
+  {
+   "hour": "12",
+   "messages": 2400
+  },
+  {
+   "hour": "13",
+   "messages": 2300
+  },
+  {
+   "hour": "14",
+   "messages": 2200
+  },
+  {
+   "hour": "15",
+   "messages": 2300
+  },
+  {
+   "hour": "16",
+   "messages": 2500
+  },
+  {
+   "hour": "17",
+   "messages": 2800
+  },
+  {
+   "hour": "18",
+   "messages": 3200
+  },
+  {
+   "hour": "19",
+   "messages": 3700
+  },
+  {
+   "hour": "20",
+   "messages": 4300
+  },
+  {
+   "hour": "21",
+   "messages": 4700
+  },
+  {
+   "hour": "22",
+   "messages": 3600
+  },
+  {
+   "hour": "23",
+   "messages": 2200
+  }
+ ],
+ "byModel": [
+  {
+   "model": "Sonnet 5.5",
+   "messages": 28000
+  },
+  {
+   "model": "Haiku 5.5",
+   "messages": 15500
+  },
+  {
+   "model": "Opus 5.5",
+   "messages": 4800
+  }
+ ],
+ "heaviestUsers": [
+  {
+   "user": "90***@gmail.com",
+   "plan": "Pro",
+   "input": 3600,
+   "output": 80,
+   "cost30d": 0.0013,
+   "costAll": 0.0013
+  },
+  {
+   "user": "dd***@gmail.com",
+   "plan": "Plus",
+   "input": 3600,
+   "output": 80,
+   "cost30d": 0.0013,
+   "costAll": 0.0013
+  },
+  {
+   "user": "dc***@gmail.com",
+   "plan": "Pro",
+   "input": 3600,
+   "output": 80,
+   "cost30d": 0.0013,
+   "costAll": 0.0013
+  },
+  {
+   "user": "72***@gmail.com",
+   "plan": "Free",
+   "input": 3600,
+   "output": 80,
+   "cost30d": 0.0013,
+   "costAll": 0.0013
+  },
+  {
+   "user": "62***@gmail.com",
+   "plan": "Plus",
+   "input": 3600,
+   "output": 80,
+   "cost30d": 0.0013,
+   "costAll": 0.0013
+  },
+  {
+   "user": "da***@gmail.com",
+   "plan": "Free",
+   "input": 2700,
+   "output": 60,
+   "cost30d": 0.001,
+   "costAll": 0.001
+  },
+  {
+   "user": "b6***@gmail.com",
+   "plan": "Free",
+   "input": 2700,
+   "output": 60,
+   "cost30d": 0.001,
+   "costAll": 0.001
+  },
+  {
+   "user": "e4***@gmail.com",
+   "plan": "Plus",
+   "input": 2700,
+   "output": 60,
+   "cost30d": 0.001,
+   "costAll": 0.001
+  },
+  {
+   "user": "af***@gmail.com",
+   "plan": "Free",
+   "input": 2700,
+   "output": 60,
+   "cost30d": 0.001,
+   "costAll": 0.001
+  },
+  {
+   "user": "25***@gmail.com",
+   "plan": "Free",
+   "input": 2700,
+   "output": 60,
+   "cost30d": 0.001,
+   "costAll": 0.001
+  }
+ ]
 }
