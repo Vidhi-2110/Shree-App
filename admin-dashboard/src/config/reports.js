@@ -18,5 +18,5 @@ export const REPORT_REASONS = ['Wrong', 'Offensive', 'Unsafe', 'Safety/Urgent']
 export const REPORT_STATUSES = ['Open', 'Reviewed', 'Resolved']
 
 export const AUDIT_ACTIONS = [
-  'Login', 'Open conversation', 'Review', 'Resolve', 'Suspend', 'Reactivate', 'Update', 'Invite', 'Remove', 'Export',
+  'Login', 'Open conversation', 'Review', 'Resolve', 'Suspend', 'Reactivate', 'Refund', 'Delete', 'Update', 'Invite', 'Remove', 'Export',
 ]

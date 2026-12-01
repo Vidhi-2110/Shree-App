@@ -10,6 +10,7 @@ import Dashboard from '../pages/Dashboard.jsx'
 import AIUsage from '../pages/AIUsage.jsx'
 import RevenueProfit from '../pages/RevenueProfit.jsx'
 import UsersPage from '../pages/Users.jsx'
+import UserDetail from '../pages/UserDetail.jsx'
 import AWSCost from '../pages/AWSCost.jsx'
 import PlansPricing from '../pages/PlansPricing.jsx'
 import ReportedMessages from '../pages/ReportedMessages.jsx'
@@ -22,7 +23,7 @@ export const menu = [
   { label: 'Dashboard',         path: '/',                  icon: LayoutDashboard, component: Dashboard },
   { label: 'AI Usage',          path: '/ai-usage',          icon: Bot,             component: AIUsage },
   { label: 'Revenue & Profit',  path: '/revenue',           icon: IndianRupee,     component: RevenueProfit },
-  { label: 'Users',             path: '/users',             icon: UserRound,       component: UsersPage },
+  { label: 'Users',             path: '/users',             icon: UserRound,       component: UsersPage, detail: { path: ':id', component: UserDetail } },
   { label: 'AWS Cost',          path: '/aws-cost',          icon: Cloud,           component: AWSCost },
   { label: 'Plans & Pricing',   path: '/plans',             icon: Tag,             component: PlansPricing },
   { label: 'Reported Messages', path: '/reported-messages', icon: Flag,            component: ReportedMessages },

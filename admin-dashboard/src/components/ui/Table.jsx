@@ -6,7 +6,7 @@ import EmptyState from './EmptyState.jsx'
 // columns: [{ key, label, sortable?, render?(row) }]  (search covers every column's raw value)
 export default function Table({
   columns, rows = [], loading = false,
-  searchable = true, pageSize = 10, emptyTitle, emptyMessage,
+  searchable = true, pageSize = 10, emptyTitle, emptyMessage, onRowClick,
 }) {
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState({ key: null, dir: 'asc' })
@@ -71,7 +71,8 @@ export default function Table({
           </thead>
           <tbody>
             {visible.map((row, i) => (
-              <tr key={row.id ?? i} className="border-b border-slate-100 last:border-0">
+              <tr key={row.id ?? i} onClick={onRowClick ? () => onRowClick(row) : undefined}
+                className={`border-b border-slate-100 last:border-0 ${onRowClick ? 'cursor-pointer hover:bg-slate-50' : ''}`}>
                 {columns.map((c) => (
                   <td key={c.key} className="px-3 py-2">{c.render ? c.render(row) : row[c.key]}</td>
                 ))}

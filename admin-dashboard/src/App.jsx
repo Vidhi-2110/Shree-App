@@ -11,11 +11,18 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
-          {menu.map(({ path, component: Page, roles }) => {
+          {menu.flatMap(({ path, component: Page, roles, detail }) => {
             const element = <RequireRole roles={roles}><Page /></RequireRole>
-            return path === '/'
+            const routes = [path === '/'
               ? <Route key={path} index element={element} />
-              : <Route key={path} path={path.slice(1)} element={element} />
+              : <Route key={path} path={path.slice(1)} element={element} />]
+            // optional detail page, e.g. /users/:id
+            if (detail) {
+              const Detail = detail.component
+              routes.push(<Route key={path + detail.path} path={`${path.slice(1)}/${detail.path}`}
+                element={<RequireRole roles={roles}><Detail /></RequireRole>} />)
+            }
+            return routes
           })}
         </Route>
       </Route>

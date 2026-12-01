@@ -10,7 +10,7 @@ export default function Topbar({ onMenuClick }) {
   const [userMenuOpen, setUserMenuOpen] = useState(false)
   const userMenuRef = useRef(null)
 
-  const title = menu.find((m) => m.path === pathname)?.label ?? ''
+  const title = menu.find((m) => m.path === pathname || (m.path !== '/' && pathname.startsWith(`${m.path}/`)))?.label ?? ''
   const initial = (user?.name || user?.email || '?')[0].toUpperCase()
 
   // Close the user menu when clicking outside it
