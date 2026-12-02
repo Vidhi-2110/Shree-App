@@ -11,10 +11,10 @@ import { downloadReport, getDownloadInfo } from '../services/endpoints.js'
 import { canAccess } from '../utils/roles.js'
 
 const MARKETS = [['all', 'All'], ['india', 'India'], ['overseas', 'Overseas']]
-const RANGES = [['today', 'Today'], ['7d', '7 days'], ['30d', '30 days'], ['month', 'This month']]
+const RANGES = [['today', 'Today'], ['7d', '7 days'], ['30d', '30 days']]
 const shift = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10)
 const resolve = (range, through) => ({
-  today: [through, through], '7d': [shift(through, -6), through], '30d': [shift(through, -29), through], month: [`${through.slice(0, 8)}01`, through],
+  today: [through, through], '7d': [shift(through, -6), through], '30d': [shift(through, -29), through],
 }[range])
 
 export default function Downloads() {

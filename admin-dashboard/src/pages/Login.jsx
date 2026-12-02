@@ -167,7 +167,6 @@ export default function Login() {
           </button>
 
           <div className="flex flex-wrap items-center justify-between gap-2">
-            {mode === 'signin' && <button type="button" className={linkBtn} onClick={() => { setError(''); setNotice(''); setMode('setup') }}>I have an invite or reset link</button>}
             {mode === 'code' && (
               <>
                 <button type="button" className={linkBtn} onClick={resend} disabled={loading}>Didn&apos;t get it? Send a new code</button>

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Button from './Button.jsx'
 
 const MARKETS = [['all', 'All'], ['india', 'India'], ['overseas', 'Overseas']]
-const RANGES = [['today', 'Today'], ['7d', '7 days'], ['30d', '30 days'], ['month', 'This month']]
+const RANGES = [['today', 'Today'], ['7d', '7 days'], ['30d', '30 days']]
 
 // A tab inside a .chip-group capsule: the chosen one is a navy pill with white text.
 export function Chip({ active, className = '', ...props }) {
