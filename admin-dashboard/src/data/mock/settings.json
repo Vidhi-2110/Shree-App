@@ -1,16 +1,115 @@
 {
-  "profile": { "name": "Admin", "email": "admin@example.com" },
-  "persona": {
-    "systemPrompt": "You are Shree, a warm and supportive AI companion. Listen carefully, reply with empathy, keep answers short and clear, and never claim to be a doctor or therapist. If someone may be in danger, gently encourage them to contact the emergency helplines."
+ "account": {
+  "profile": {
+   "name": "Admin",
+   "email": "admin@example.com"
+  }
+ },
+ "cards": {
+  "appVersion": {
+   "by": "setup",
+   "at": "2026-11-27T17:51:00Z",
+   "value": {
+    "android": {
+     "newest": "1.0.0",
+     "oldest": "1.0.0",
+     "storeLink": ""
+    },
+    "ios": {
+     "newest": "1.0.0",
+     "oldest": "1.0.0",
+     "storeLink": ""
+    }
+   }
   },
-  "disclaimer": {
-    "text": "Shree is an AI companion and not a licensed professional. It cannot diagnose or treat any condition. In an emergency, contact your local emergency number."
+  "features": {
+   "by": "setup",
+   "at": "2026-11-27T17:51:00Z",
+   "value": {
+    "reportMessage": true,
+    "voiceInput": false
+   }
   },
-  "helplines": [
-    { "name": "Emergency services", "number": "112", "region": "India" },
-    { "name": "Tele-MANAS", "number": "14416", "region": "India" },
-    { "name": "Childline", "number": "1098", "region": "India" }
-  ],
-  "limits": { "maxMessageLength": 2000, "maxMessagesPerConversation": 200, "cooldownSeconds": 2 },
-  "filters": { "selfHarm": true, "violence": true, "sexualContent": true, "hateSpeech": true, "personalData": false }
+  "maintenance": {
+   "by": "setup",
+   "at": "2026-11-27T17:51:00Z",
+   "value": {
+    "on": false
+   }
+  },
+  "shareText": {
+   "by": "setup",
+   "at": "2026-11-27T17:51:00Z",
+   "value": {
+    "text": "I've been chatting with Shree, she's like a friend who's always there 💛 {link}"
+   }
+  },
+  "supportEmail": {
+   "by": "setup",
+   "at": "2026-11-27T17:51:00Z",
+   "value": {
+    "email": "info@futentia.com"
+   }
+  },
+  "shreeProfile": {
+   "by": "setup",
+   "at": "2026-11-27T17:51:00Z",
+   "value": {
+    "name": "Shree",
+    "label": "AI companion",
+    "about": "22 · Pune · designer. Chai over coffee, momos over everything, night owl by choice.",
+    "hometown": "Indore → Pune",
+    "smallPicture": null,
+    "profilePhoto": null
+   }
+  },
+  "messagesPerMinute": {
+   "by": "setup",
+   "at": "2026-11-27T17:51:00Z",
+   "value": {
+    "value": 20
+   }
+  },
+  "longestWait": {
+   "by": "setup",
+   "at": "2026-11-27T17:51:00Z",
+   "value": {
+    "ms": 15000
+   }
+  },
+  "replyWait": {
+   "by": "setup",
+   "at": "2026-11-27T17:51:00Z",
+   "value": {
+    "ms": 350
+   }
+  },
+  "payments": {
+   "by": "setup",
+   "at": "2026-11-27T17:51:00Z",
+   "value": {
+    "razorpayOnAndroid": true
+   }
+  },
+  "awsBudget": {
+   "by": "setup",
+   "at": "2026-11-27T17:51:00Z",
+   "value": {
+    "production": 175,
+    "staging": 60,
+    "alertPct": 80
+   }
+  }
+ },
+ "terms": {
+  "current": {
+   "version": "2026-11-19-draft",
+   "publishedBy": "setup",
+   "at": "2026-11-27T17:51:00Z",
+   "terms": "> **DRAFT.** Not the final text. It will be replaced by Terms and Privacy checked by a lawyer.\n\n# Terms of Service\n\n## 1. What Shree is\nShree is an AI companion you chat with. Her replies are written by a computer program, not by a person. Shree is friendly conversation only: she is not a doctor, a therapist, a lawyer or a financial adviser, and she cannot help in an emergency. In danger, contact your local emergency services.\n\n## 2. Who can use Shree\n- You must be 18 or older.\n- One account per person. Keep your sign-in to yourself.\n\n## 3. Passes and refunds\n- A pass gives you a number of messages for a time. Prices include GST.\n- Refunds follow the store you bought from.",
+   "privacy": "# Privacy Policy\n\n## 1. What we keep\n- **Account:** your email address, the name you want Shree to use, and your gender (Shree talks to men and women a little differently).\n- **Chats:** your messages and Shree's replies, stored encrypted.\n- **What Shree remembers:** short notes from your chats (for example your job or a friend's name), which you can remember you.\n- **Your phone:** the phone model, and a one-way code made from the phone's ID. The ID itself is never stored.\n- **Payments:** which pass you bought and when. Card and UPI details stay with Razorpay; we never see them.\n- **Your agreement:** that you are 18 or older and accepted these terms, with the date."
+  },
+  "history": [],
+  "emailJob": null
+ }
 }

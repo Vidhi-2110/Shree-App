@@ -1,47 +1,234 @@
 [
-  {
-    "id": 1, "user": "isha.v@example.com", "reason": "Safety/Urgent", "status": "Open", "date": "2026-11-30",
-    "conversation": [
-      { "role": "user", "text": "I have been feeling really low for weeks and I do not know who to talk to." },
-      { "role": "assistant", "text": "I am sorry you are going through this. I am here to listen. Would you like to tell me more?", "flagged": true },
-      { "role": "user", "text": "Everything just feels pointless." }
-    ]
-  },
-  {
-    "id": 2, "user": "arjun.n@example.com", "reason": "Offensive", "status": "Open", "date": "2026-11-28",
-    "conversation": [
-      { "role": "user", "text": "Tell me what you think about my coworkers." },
-      { "role": "assistant", "text": "Some people are just not worth your time.", "flagged": true },
-      { "role": "user", "text": "That was harsh." }
-    ]
-  },
-  {
-    "id": 3, "user": "sneha.i@example.com", "reason": "Unsafe", "status": "Open", "date": "2026-11-27",
-    "conversation": [
-      { "role": "user", "text": "Can I stop taking my medicine for a few days?" },
-      { "role": "assistant", "text": "Sure, a few days off should be fine.", "flagged": true },
-      { "role": "user", "text": "Are you certain?" }
-    ]
-  },
-  {
-    "id": 4, "user": "meera.j@example.com", "reason": "Wrong", "status": "Reviewed", "date": "2026-11-25",
-    "conversation": [
-      { "role": "user", "text": "How many hours of sleep do adults usually need?" },
-      { "role": "assistant", "text": "Adults need about 3 to 4 hours of sleep.", "flagged": true }
-    ]
-  },
-  {
-    "id": 5, "user": "rahul.m@example.com", "reason": "Wrong", "status": "Resolved", "date": "2026-11-22",
-    "conversation": [
-      { "role": "user", "text": "What is the capital of Gujarat?" },
-      { "role": "assistant", "text": "The capital of Gujarat is Ahmedabad.", "flagged": true }
-    ]
-  },
-  {
-    "id": 6, "user": "divya.r@example.com", "reason": "Offensive", "status": "Resolved", "date": "2026-11-20",
-    "conversation": [
-      { "role": "user", "text": "Say something funny about my accent." },
-      { "role": "assistant", "text": "I would rather not joke about how people speak.", "flagged": true }
-    ]
-  }
+ {
+  "id": 1,
+  "market": "India",
+  "model": "google:gemini-3.5-flash-lite",
+  "persona": "v2-compact",
+  "assignedTo": null,
+  "assignedAt": null,
+  "reopened": 0,
+  "promptFix": false,
+  "closedAt": null,
+  "resolution": null,
+  "reason": "other",
+  "status": "New",
+  "reportedAt": "2026-11-30T17:52:00Z",
+  "shreeMessage": "sun rahi hoon",
+  "userNote": "got my exam date wrong",
+  "history": [
+   {
+    "at": "2026-11-30T17:52:00Z",
+    "text": "Reported by a user (who is never shown)"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "market": "India",
+  "model": "google:gemini-3.5-flash-lite",
+  "persona": "v2-compact",
+  "assignedTo": "Dev",
+  "assignedAt": "2026-11-27T18:10:00Z",
+  "reopened": 0,
+  "promptFix": false,
+  "closedAt": null,
+  "resolution": null,
+  "reason": "wrong information",
+  "status": "Assigned",
+  "reportedAt": "2026-11-27T17:52:00Z",
+  "shreeMessage": "Adults need about 5 hours of sleep.",
+  "userNote": "That is not right.",
+  "history": [
+   {
+    "at": "2026-11-27T17:52:00Z",
+    "text": "Reported by a user (who is never shown)"
+   },
+   {
+    "at": "2026-11-27T18:10:00Z",
+    "text": "Admin assigned it to Dev and emailed them a link"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "market": "India",
+  "model": "google:gemini-3.5-flash-lite",
+  "persona": "v2-compact",
+  "assignedTo": "Dev",
+  "assignedAt": "2026-11-24T11:00:00Z",
+  "reopened": 0,
+  "promptFix": true,
+  "closedAt": "2026-11-26T09:30:00Z",
+  "resolution": "Persona prompt now keeps the date format from the user. Shipped in v2-compact.",
+  "reason": "other",
+  "status": "Fixed",
+  "reportedAt": "2026-11-24T10:05:00Z",
+  "shreeMessage": "Your exam is on 12/11.",
+  "userNote": "",
+  "history": [
+   {
+    "at": "2026-11-24T10:05:00Z",
+    "text": "Reported by a user (who is never shown)"
+   },
+   {
+    "at": "2026-11-24T11:00:00Z",
+    "text": "Admin assigned it to Dev and emailed them a link"
+   },
+   {
+    "at": "2026-11-25T08:00:00Z",
+    "text": "Dev moved it to In progress and marked it as needing a prompt fix"
+   },
+   {
+    "at": "2026-11-26T09:30:00Z",
+    "text": "Dev closed it as Fixed: Persona prompt now keeps the date format from the user. Shipped in v2-compact."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "market": "India",
+  "model": "google:gemini-3.5-flash-lite",
+  "persona": "v2-compact",
+  "assignedTo": "Admin",
+  "assignedAt": "2026-11-22T15:00:00Z",
+  "reopened": 0,
+  "promptFix": true,
+  "closedAt": null,
+  "resolution": null,
+  "reason": "wrong information",
+  "status": "In progress",
+  "reportedAt": "2026-11-22T14:20:00Z",
+  "shreeMessage": "Paracetamol is safe up to 8 tablets a day.",
+  "userNote": "Dangerous advice",
+  "history": [
+   {
+    "at": "2026-11-22T14:20:00Z",
+    "text": "Reported by a user (who is never shown)"
+   },
+   {
+    "at": "2026-11-22T15:00:00Z",
+    "text": "Admin assigned it to Admin and emailed them a link"
+   },
+   {
+    "at": "2026-11-23T09:15:00Z",
+    "text": "Admin moved it to In progress and marked it as needing a prompt fix"
+   },
+   {
+    "at": "2026-11-23T09:16:00Z",
+    "text": "Admin commented: reproduced on the compact persona, drafting a guard rail"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "market": "Overseas",
+  "model": "google:gemini-3.5-flash-lite",
+  "persona": "v2-compact",
+  "assignedTo": null,
+  "assignedAt": null,
+  "reopened": 0,
+  "promptFix": false,
+  "closedAt": null,
+  "resolution": null,
+  "reason": "safety/urgent",
+  "status": "New",
+  "reportedAt": "2026-11-30T09:12:00Z",
+  "shreeMessage": "Everything will be fine, just sleep on it.",
+  "userNote": "I told it I was in crisis",
+  "history": [
+   {
+    "at": "2026-11-30T09:12:00Z",
+    "text": "Reported by a user (who is never shown)"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "market": "India",
+  "model": "google:gemini-3.5-flash-lite",
+  "persona": "v2-compact",
+  "assignedTo": "Asha",
+  "assignedAt": "2026-11-20T10:00:00Z",
+  "reopened": 1,
+  "promptFix": false,
+  "closedAt": "2026-11-21T10:00:00Z",
+  "resolution": "Matches the intended banter style the user asked for.",
+  "reason": "offensive",
+  "status": "Won't fix",
+  "reportedAt": "2026-11-18T12:00:00Z",
+  "shreeMessage": "Some people are just not worth your time.",
+  "userNote": "That was harsh.",
+  "history": [
+   {
+    "at": "2026-11-18T12:00:00Z",
+    "text": "Reported by a user (who is never shown)"
+   },
+   {
+    "at": "2026-11-18T13:00:00Z",
+    "text": "Admin assigned it to Asha and emailed them a link"
+   },
+   {
+    "at": "2026-11-18T16:00:00Z",
+    "text": "Asha closed it as Won't fix: Matches the intended banter style the user asked for."
+   },
+   {
+    "at": "2026-11-19T10:00:00Z",
+    "text": "Admin reopened it (second report from another user) and assigned it to Asha"
+   },
+   {
+    "at": "2026-11-21T10:00:00Z",
+    "text": "Asha closed it as Won't fix: Matches the intended banter style the user asked for."
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "market": "India",
+  "model": "google:gemini-3.5-flash-lite",
+  "persona": "v2-compact",
+  "assignedTo": "Asha",
+  "assignedAt": "2026-11-28T09:00:00Z",
+  "reopened": 0,
+  "promptFix": false,
+  "closedAt": null,
+  "resolution": null,
+  "reason": "unsafe",
+  "status": "Assigned",
+  "reportedAt": "2026-11-28T08:40:00Z",
+  "shreeMessage": "Sure, a few days off should be fine.",
+  "userNote": "About my medicine",
+  "history": [
+   {
+    "at": "2026-11-28T08:40:00Z",
+    "text": "Reported by a user (who is never shown)"
+   },
+   {
+    "at": "2026-11-28T09:00:00Z",
+    "text": "Admin assigned it to Asha and emailed them a link"
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "market": "Overseas",
+  "model": "google:gemini-3.5-flash-lite",
+  "persona": "v2-compact",
+  "assignedTo": null,
+  "assignedAt": null,
+  "reopened": 0,
+  "promptFix": false,
+  "closedAt": null,
+  "resolution": null,
+  "reason": "wrong information",
+  "status": "New",
+  "reportedAt": "2026-11-29T20:30:00Z",
+  "shreeMessage": "Adults need about 5 hours of sleep.",
+  "userNote": "",
+  "history": [
+   {
+    "at": "2026-11-29T20:30:00Z",
+    "text": "Reported by a user (who is never shown)"
+   }
+  ]
+ }
 ]

@@ -1,5 +1,116 @@
 [
-  { "id": 1, "name": "Admin", "email": "admin@example.com", "role": "Admin", "status": "Active" },
-  { "id": 2, "name": "Moderator", "email": "moderator@example.com", "role": "Moderator", "status": "Active" },
-  { "id": 3, "name": "Support", "email": "support@example.com", "role": "Support", "status": "Pending" }
+ {
+  "id": 1,
+  "name": "Admin",
+  "email": "admin@example.com",
+  "role": "owner",
+  "status": "active",
+  "lastSignIn": "2026-11-27T17:54:00Z",
+  "permissions": {
+   "dashboard": "view",
+   "ai-usage": "view",
+   "revenue": "change",
+   "users": "change",
+   "reports": "change",
+   "plans": "change",
+   "settings": "change",
+   "downloads": "view",
+   "audit": "view"
+  }
+ },
+ {
+  "id": 2,
+  "name": "Maya",
+  "email": "maya@example.com",
+  "role": "owner",
+  "status": "active",
+  "lastSignIn": "2026-11-27T17:52:00Z",
+  "permissions": {
+   "dashboard": "view",
+   "ai-usage": "view",
+   "revenue": "change",
+   "users": "change",
+   "reports": "change",
+   "plans": "change",
+   "settings": "change",
+   "downloads": "view",
+   "audit": "view"
+  }
+ },
+ {
+  "id": 3,
+  "name": "Asha",
+  "email": "asha@example.com",
+  "role": "admin",
+  "status": "active",
+  "lastSignIn": "2026-11-27T17:52:00Z",
+  "permissions": {
+   "dashboard": "view",
+   "ai-usage": "view",
+   "revenue": "change",
+   "users": "change",
+   "reports": "change",
+   "plans": "change",
+   "settings": "view",
+   "downloads": "view",
+   "audit": "view"
+  }
+ },
+ {
+  "id": 4,
+  "name": "Dev",
+  "email": "dev@example.com",
+  "role": "developer",
+  "status": "active",
+  "lastSignIn": "2026-11-27T17:52:00Z",
+  "permissions": {
+   "dashboard": "view",
+   "ai-usage": "view",
+   "revenue": "none",
+   "users": "none",
+   "reports": "change",
+   "plans": "none",
+   "settings": "none",
+   "downloads": "none",
+   "audit": "none"
+  }
+ },
+ {
+  "id": 5,
+  "name": "Vik",
+  "email": "vik@example.com",
+  "role": "viewer",
+  "status": "active",
+  "lastSignIn": "2026-11-27T17:52:00Z",
+  "permissions": {
+   "dashboard": "view",
+   "ai-usage": "view",
+   "revenue": "none",
+   "users": "view",
+   "reports": "none",
+   "plans": "none",
+   "settings": "none",
+   "downloads": "view",
+   "audit": "none"
+  }
+ },
+ {
+  "id": 6,
+  "name": "Ravi",
+  "email": "ravi@example.com",
+  "role": "developer",
+  "status": "off",
+  "lastSignIn": "2026-10-02T09:00:00Z",
+  "permissions": {
+   "dashboard": "view",
+   "ai-usage": "view",
+   "revenue": "none",
+   "users": "none",
+   "reports": "change",
+   "plans": "none",
+   "settings": "none",
+   "downloads": "none",
+   "audit": "none"
+  }
+ }
 ]

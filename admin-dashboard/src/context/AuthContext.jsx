@@ -4,7 +4,15 @@ import { login as loginRequest } from '../services/endpoints.js'
 const AuthContext = createContext(null)
 
 const load = () => {
-  try { return JSON.parse(localStorage.getItem('auth')) } catch { return null }
+  try {
+    const stored = JSON.parse(localStorage.getItem('auth'))
+    // A session saved before permissions existed: the old "admin" role had full access, so it is an owner now.
+    if (stored?.user && !stored.user.permissions && String(stored.user.role).toLowerCase() === 'admin') {
+      stored.user.role = 'owner'
+      localStorage.setItem('auth', JSON.stringify(stored))
+    }
+    return stored
+  } catch { return null }
 }
 
 export function AuthProvider({ children }) {

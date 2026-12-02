@@ -12,6 +12,8 @@ import { Chip } from '../components/ui/FilterBar.jsx'
 import { Input, Select } from '../components/ui/Input.jsx'
 import { getRevenue, addCost, deleteCost, setRate } from '../services/endpoints.js'
 import { toCsv, saveFile } from '../utils/file.js'
+import { useAuth } from '../context/AuthContext.jsx'
+import { canChange } from '../utils/roles.js'
 import { inr as rupees, compact, num } from '../utils/format.js'
 
 const MARKETS = [['all', 'All'], ['india', 'India'], ['overseas', 'Overseas']]
@@ -68,6 +70,8 @@ export default function RevenueProfit() {
     queryFn: () => getRevenue(params),
     placeholderData: (prev) => prev,
   })
+  const { user } = useAuth()
+  const canEdit = canChange(user, 'revenue') // Revenue: change (costs and the dollar rate)
   const refresh = () => qc.invalidateQueries({ queryKey: ['revenue'] })
 
   const costMut = useMutation({
@@ -84,7 +88,7 @@ export default function RevenueProfit() {
     { key: 'category', label: 'Category', sortable: true },
     { key: 'amount', label: 'Amount', sortable: true, render: (r) => inr(r.amount) },
     { key: 'by', label: 'By' },
-    { key: 'del', label: '', render: (r) => <Button variant="secondary" onClick={() => setToDelete(r)}>Delete</Button> },
+    ...(canEdit ? [{ key: 'del', label: '', render: (r) => <Button variant="secondary" onClick={() => setToDelete(r)}>Delete</Button> }] : []),
   ]
   const rateColumns = [
     { key: 'month', label: 'Month', sortable: true },
@@ -145,6 +149,7 @@ export default function RevenueProfit() {
             </tbody>
           </table>
         </div>
+        {/* eslint-disable-next-line no-unused-vars */}
         <ExportFooter rows={data.sales.map(({ strong, ...r }) => r)} file={`sales-to-profit-${data.month}.csv`}>
           {data.salesNote}
         </ExportFooter>
@@ -182,13 +187,13 @@ export default function RevenueProfit() {
       </Card>
 
       <Card title="Other costs this month">
-        <div className="mb-3"><Button onClick={() => setCostOpen(true)}>Add a cost</Button></div>
+        {canEdit && <div className="mb-3"><Button onClick={() => setCostOpen(true)}>Add a cost</Button></div>}
         <Table columns={costColumns} rows={data.otherCosts} searchable={false} emptyTitle="No other costs this month" />
         <ExportFooter rows={data.otherCosts} file={`other-costs-${data.month}.csv`} />
       </Card>
 
       <Card title="Dollar-to-rupee rates">
-        <div className="mb-3"><Button onClick={() => setRateOpen(true)}>Set {data.month}'s rate</Button></div>
+        {canEdit && <div className="mb-3"><Button onClick={() => setRateOpen(true)}>Set {data.month}'s rate</Button></div>}
         <Table columns={rateColumns} rows={data.rates} searchable={false} />
         <ExportFooter rows={data.rates} file="dollar-rates.csv" />
       </Card>

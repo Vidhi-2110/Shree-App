@@ -1,19 +1,18 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import Card from '../components/ui/Card.jsx'
 import Table from '../components/ui/Table.jsx'
 import Badge from '../components/ui/Badge.jsx'
 import Button from '../components/ui/Button.jsx'
-import Modal from '../components/ui/Modal.jsx'
+import UserActionDialog from '../components/UserActionDialog.jsx'
 import Loader from '../components/ui/Loader.jsx'
 import EmptyState from '../components/ui/EmptyState.jsx'
 import { Chip } from '../components/ui/FilterBar.jsx'
 import { MiniBars } from '../components/charts/mini.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
-import { Input, Select, Textarea } from '../components/ui/Input.jsx'
-import { PLAN_NAMES } from '../config/reports.js'
-import { getUser, userAction } from '../services/endpoints.js'
+import { getUser } from '../services/endpoints.js'
+import { canChange, isOwner } from '../utils/roles.js'
 import { toCsv, saveFile } from '../utils/file.js'
 import { dateTime, inr, num } from '../utils/format.js'
 
@@ -46,31 +45,18 @@ function ExportFooter({ rows, file }) {
 export default function UserDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const qc = useQueryClient()
   const [dialog, setDialog] = useState(null) // { action, title, payload?, danger?, fields? }
-  const [reason, setReason] = useState('')
-  const [extra, setExtra] = useState({})
-  const [confirmText, setConfirmText] = useState('')
   const [period, setPeriod] = useState('month')
   const { user } = useAuth()
-  // Backend must enforce these too. Users: change = admin or moderator; Revenue/Plans: change and Change market = admin (owners).
-  const role = String(user?.role).toLowerCase()
-  const canUsers = ['admin', 'moderator'].includes(role)
-  const isOwner = role === 'admin'
+  // Users: change = suspend, log out, delete. Revenue: change = refunds. Plans: change = pass actions. Change market = owners. The backend must check all of these.
+  const canUsers = canChange(user, 'users')
+  const canRefund = canChange(user, 'revenue')
+  const canPasses = canChange(user, 'plans')
+  const owner = isOwner(user)
 
   const { data: u, isLoading, isError } = useQuery({ queryKey: ['user', id], queryFn: () => getUser(id), retry: false })
 
-  const run = useMutation({
-    mutationFn: ({ action, payload }) => userAction(id, action, payload),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['user', id] })
-      qc.invalidateQueries({ queryKey: ['users'] })
-      qc.invalidateQueries({ queryKey: ['audit-log'] })
-      close()
-    },
-  })
-
-  const open = (d, defaults = {}) => { setDialog(d); setReason(''); setConfirmText(''); setExtra(defaults); run.reset() }
+  const open = (d, defaults) => setDialog({ ...d, defaults })
   const close = () => setDialog(null)
 
   if (isLoading) return <Loader />
@@ -104,7 +90,7 @@ export default function UserDetail() {
     { key: 'time', label: 'Plan time', render: (r) => `${dateTime(r.from)} → ${dateTime(r.to)}` },
     {
       key: 'refund', label: '',
-      render: (r) => isOwner && r.status === 'paid' && r.paid > 0 && !r.test && r.through.includes('Razorpay') && (
+      render: (r) => canRefund && r.status === 'paid' && r.paid > 0 && !r.test && r.through.includes('Razorpay') && (
         <Button variant="danger" onClick={() => open({ action: 'refund', title: `Refund ${inr(r.paid)}`, note: `The whole ${inr(r.paid)} goes back through Razorpay to the original method, and the ${r.plan} pass it bought ends.`, payload: { paymentId: r.id }, danger: true })}>Refund</Button>
       ),
     },
@@ -126,13 +112,6 @@ export default function UserDetail() {
   const aiRows = u.ai.periods[period]
   const aiDaily = u.ai.daily.slice(-periodDays)
 
-  const needsHours = dialog && ['extend', 'complimentary'].includes(dialog.action)
-  const submit = (e) => {
-    e.preventDefault()
-    if (dialog.action === 'delete' && confirmText !== 'DELETE') return
-    const payload = { reason, ...dialog.payload, ...extra }
-    run.mutate({ action: dialog.action, payload })
-  }
 
   return (
     <div className="space-y-6">
@@ -150,7 +129,7 @@ export default function UserDetail() {
             ? <Button variant="secondary" onClick={() => open({ action: 'reactivate', title: 'Reactivate user' })}>Reactivate</Button>
             : <Button variant="secondary" onClick={() => open({ action: 'suspend', title: 'Suspend user', danger: true })}>Suspend</Button>}
           <Button variant="secondary" onClick={() => open({ action: 'logout', title: 'Log out everywhere' })}>Log out everywhere</Button>
-          {isOwner && <Button variant="secondary" onClick={() => open({ action: 'market', title: 'Change market' }, { market: u.market })}>Change market</Button>}
+          {owner && <Button variant="secondary" onClick={() => open({ action: 'market', title: 'Change market' }, { market: u.market })}>Change market</Button>}
           <Button variant="danger" onClick={() => open({ action: 'delete', title: 'Delete account', note: 'Done the same way as when the user deletes their own account: signed out everywhere, data removed or anonymised.', danger: true })}>Delete account</Button>
         </div>
       )}
@@ -180,11 +159,11 @@ export default function UserDetail() {
         <ExportFooter rows={u.payments} file={`payments-${u.id}.csv`} />
       </Card>
 
-      {!deleted && isOwner && (
+      {!deleted && canPasses && (
         <Card title="Pass actions (reason required, logged)">
           <div className="grid max-w-xl gap-2">
             <Button variant="secondary" disabled={!live} onClick={() => open({ action: 'extend', title: 'Extend the live pass' }, { hours: 24 })}>Extend by … hours</Button>
-            <Button variant="secondary" onClick={() => open({ action: 'complimentary', title: 'Give a complimentary pass' }, { plan: 'Plus', hours: 24 })}>Give a complimentary pass</Button>
+            <Button variant="secondary" onClick={() => open({ action: 'complimentary', title: 'Give a complimentary pass' }, {})}>Give a complimentary pass</Button>
             <Button variant="danger" disabled={!live} onClick={() => open({ action: 'endPass', title: 'End the live pass', danger: true })}>End the live pass</Button>
           </div>
           <p className="mt-3 text-xs text-slate-500">Refunds go back through Razorpay to the original method (Payments above). Card and UPI details are never stored by us.</p>
@@ -207,31 +186,7 @@ export default function UserDetail() {
         <ExportFooter rows={aiRows} file={`ai-use-${period}-${u.id}.csv`} />
       </Card>
 
-      <Modal open={!!dialog} onClose={close} title={dialog?.title ?? ''}>
-        {dialog && (
-          <form className="space-y-3" onSubmit={submit}>
-            {dialog.action === 'market' && (
-              <Select label="Market" options={['India', 'Overseas']} value={extra.market} onChange={(e) => setExtra({ ...extra, market: e.target.value })} />
-            )}
-            {dialog.action === 'complimentary' && (
-              <Select label="Plan" options={PLAN_NAMES.filter((p) => p !== 'Free')} value={extra.plan} onChange={(e) => setExtra({ ...extra, plan: e.target.value })} />
-            )}
-            {needsHours && (
-              <Input label="Hours" type="number" min="1" required value={extra.hours} onChange={(e) => setExtra({ ...extra, hours: e.target.value })} />
-            )}
-            {dialog.note && <p className="text-sm text-slate-600">{dialog.note}</p>}
-            <Textarea label="Reason (required, logged)" required rows={3} value={reason} onChange={(e) => setReason(e.target.value)} />
-            {dialog.action === 'delete' && (
-              <Input label="Type DELETE to confirm" required value={confirmText} onChange={(e) => setConfirmText(e.target.value)} />
-            )}
-            {run.isError && <p role="alert" className="text-sm text-red-600">{run.error.message}</p>}
-            <div className="flex justify-end gap-2 pt-2">
-              <Button type="button" variant="secondary" onClick={close}>Cancel</Button>
-              <Button type="submit" variant={dialog.danger ? 'danger' : 'primary'} disabled={run.isPending || !reason.trim() || (dialog.action === 'delete' && confirmText !== 'DELETE')}>Confirm</Button>
-            </div>
-          </form>
-        )}
-      </Modal>
+      <UserActionDialog userId={u.id} market={u.market} dialog={dialog} onClose={close} />
       {deleted && <p className="text-sm text-slate-500">This account is deleted, so no further actions are available. <button className="underline" onClick={() => navigate('/users')}>Back to users</button></p>}
     </div>
   )

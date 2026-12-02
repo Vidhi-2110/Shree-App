@@ -3,57 +3,80 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Card from '../components/ui/Card.jsx'
 import Table from '../components/ui/Table.jsx'
 import Button from '../components/ui/Button.jsx'
-import { Select } from '../components/ui/Input.jsx'
-import { REPORTS, FORMATS } from '../config/reports.js'
-import { getDownloads, createExport, downloadExport } from '../services/endpoints.js'
-import { dateTime } from '../utils/format.js'
+import Loader from '../components/ui/Loader.jsx'
+import { Chip } from '../components/ui/FilterBar.jsx'
+import { useAuth } from '../context/AuthContext.jsx'
+import { DOWNLOAD_REPORTS } from '../config/downloads.js'
+import { downloadReport, getDownloadInfo } from '../services/endpoints.js'
+import { canAccess } from '../utils/roles.js'
+
+const MARKETS = [['all', 'All'], ['india', 'India'], ['overseas', 'Overseas']]
+const RANGES = [['today', 'Today'], ['7d', '7 days'], ['30d', '30 days'], ['month', 'This month']]
+const shift = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10)
+const resolve = (range, through) => ({
+  today: [through, through], '7d': [shift(through, -6), through], '30d': [shift(through, -29), through], month: [`${through.slice(0, 8)}01`, through],
+}[range])
 
 export default function Downloads() {
   const qc = useQueryClient()
-  const [form, setForm] = useState({ report: REPORTS[0].value, format: 'CSV' })
-  const [error, setError] = useState('')
+  const { user } = useAuth()
+  const [market, setMarket] = useState('all')
+  const [range, setRange] = useState('30d')
+  const [custom, setCustom] = useState({ from: '', to: '' }) // what is typed
+  const [applied, setApplied] = useState(null) // { from, to } once Show is pressed
+  const [message, setMessage] = useState(null) // { id, ok, text }
 
-  const { data, isLoading } = useQuery({ queryKey: ['downloads'], queryFn: getDownloads })
-
-  const exportMut = useMutation({
-    mutationFn: async (values) => {
-      const entry = await createExport(values)
-      await downloadExport(entry)
-    },
-    onSuccess: () => setError(''),
-    onError: (e) => setError(e.message),
-    onSettled: () => qc.invalidateQueries({ queryKey: ['downloads'] }),
+  const { data: info, isLoading } = useQuery({ queryKey: ['download-info'], queryFn: getDownloadInfo })
+  const get = useMutation({
+    mutationFn: ({ id, params }) => downloadReport(id, params),
+    onSuccess: (res, { id }) => setMessage({ id, ok: true, text: `Downloaded ${res.rows} rows.` }),
+    onError: (e, { id }) => setMessage({ id, ok: false, text: e.message }),
+    onSettled: () => { for (const k of ['download-info', 'audit-log']) qc.invalidateQueries({ queryKey: [k] }) },
   })
 
-  const download = async (row) => {
-    try { setError(''); await downloadExport(row) } catch (e) { setError(e.message) }
-  }
+  if (isLoading) return <Loader />
+  const [from, to] = applied && range === 'custom' ? [applied.from, applied.to] : resolve(range, info.through)
+  const reports = DOWNLOAD_REPORTS.filter((r) => canAccess(user, r.access))
+  const left = Math.max(0, info.limit - info.used)
 
   const columns = [
     { key: 'name', label: 'Report', sortable: true },
-    { key: 'format', label: 'Format', sortable: true },
-    { key: 'date', label: 'Exported', sortable: true, render: (r) => dateTime(r.date) },
-    { key: 'size', label: 'Size' },
-    { key: 'action', label: '', render: (r) => <Button variant="secondary" onClick={() => download(r)}>Download</Button> },
+    {
+      key: 'action', label: '',
+      render: (r) => (
+        <div className="flex items-center justify-end gap-3">
+          {message?.id === r.id && <span role={message.ok ? 'status' : 'alert'} className={`text-xs ${message.ok ? 'text-green-600' : 'text-red-600'}`}>{message.text}</span>}
+          <Button variant="secondary" disabled={get.isPending || left === 0 || !from || !to} onClick={() => { setMessage(null); get.mutate({ id: r.id, params: { market, from, to } }) }}>
+            {get.isPending && get.variables.id === r.id ? 'Preparing…' : 'Download'}
+          </Button>
+        </div>
+      ),
+    },
   ]
 
   return (
-    <div className="space-y-6">
-      <Card title="Export a report">
-        <div className="grid gap-3 sm:grid-cols-3 sm:items-end">
-          <Select label="Report" options={REPORTS} value={form.report}
-            onChange={(e) => setForm({ ...form, report: e.target.value })} />
-          <Select label="Format" options={FORMATS} value={form.format}
-            onChange={(e) => setForm({ ...form, format: e.target.value })} />
-          <Button onClick={() => exportMut.mutate(form)} disabled={exportMut.isPending}>
-            {exportMut.isPending ? 'Exporting...' : 'Export'}
-          </Button>
-        </div>
-        {error && <p className="mt-3 text-sm text-red-600" role="alert">{error}</p>}
-      </Card>
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
+        <div className="flex gap-2">{MARKETS.map(([v, l]) => <Chip key={v} active={market === v} onClick={() => setMarket(v)}>{l}</Chip>)}</div>
+        <div className="flex gap-2">{RANGES.map(([v, l]) => <Chip key={v} active={range === v} onClick={() => setRange(v)}>{l}</Chip>)}</div>
+        <form className="flex items-center gap-2 text-sm text-slate-500" onSubmit={(e) => { e.preventDefault(); if (custom.from && custom.to) { setApplied(custom); setRange('custom') } }}>
+          or
+          <input type="date" aria-label="From" max={info.through} value={custom.from} onChange={(e) => setCustom({ ...custom, from: e.target.value })} className="rounded-md border border-slate-300 px-2 py-1 text-slate-700" />
+          to
+          <input type="date" aria-label="To" max={info.through} value={custom.to} onChange={(e) => setCustom({ ...custom, to: e.target.value })} className="rounded-md border border-slate-300 px-2 py-1 text-slate-700" />
+          <Button type="submit" variant="secondary" disabled={!custom.from || !custom.to || custom.from > custom.to}>Show</Button>
+        </form>
+      </div>
 
-      <Card title="Past exports">
-        <Table columns={columns} rows={data} loading={isLoading} emptyTitle="No exports yet" />
+      <div role="note" className="rounded-lg border border-yellow-200 bg-yellow-50 px-4 py-3 text-sm text-yellow-800">
+        CSV files (open in Excel). No chat text or full emails. Every download is in the audit log; {info.limit} an hour ({left} left).
+      </div>
+
+      <p className="text-xs text-slate-500">For {from} to {to} · {MARKETS.find(([v]) => v === market)[1]} · data runs to {info.through}</p>
+
+      <Card>
+        <Table columns={columns} rows={reports} searchable={false} pageSize={50} emptyTitle="No reports for you" />
+        <p className="mt-3 text-xs text-slate-500">{reports.length} rows · click a heading to sort</p>
       </Card>
     </div>
   )

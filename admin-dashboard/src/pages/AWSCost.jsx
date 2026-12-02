@@ -13,6 +13,7 @@ import { Input } from '../components/ui/Input.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import { getAWSCost, updateAWSBudget } from '../services/endpoints.js'
 import { toCsv, saveFile } from '../utils/file.js'
+import { canChange } from '../utils/roles.js'
 
 const COLORS = ['#6366f1', '#ec4899', '#f59e0b', '#10b981', '#3b82f6', '#a855f7', '#94a3b8', '#78716c']
 const ENVS = [['production', 'Production'], ['staging', 'Staging']]
@@ -21,7 +22,7 @@ const usd = (v) => `$${Number(v).toLocaleString('en-IN', { minimumFractionDigits
 export default function AWSCost() {
   const qc = useQueryClient()
   const { user } = useAuth()
-  const isAdmin = String(user?.role).toLowerCase() === 'admin'
+  const isAdmin = canChange(user, 'settings') // the AWS budget lives in Settings
   const [env, setEnv] = useState('production')
   const [month, setMonth] = useState('')
   const [open, setOpen] = useState(false)

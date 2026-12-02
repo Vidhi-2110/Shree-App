@@ -1,11 +1,274 @@
 [
-  { "id": 1, "user": "Admin", "action": "Login", "target": "Admin console", "date": "2026-11-30T09:01:00" },
-  { "id": 2, "user": "Moderator", "action": "Open conversation", "target": "Report #3 (sneha.i@example.com)", "date": "2026-11-29T16:40:00" },
-  { "id": 3, "user": "Moderator", "action": "Review", "target": "Report #4", "date": "2026-11-29T16:52:00" },
-  { "id": 4, "user": "Admin", "action": "Update", "target": "Plus plan price", "date": "2026-11-29T11:05:00" },
-  { "id": 5, "user": "Support", "action": "Suspend", "target": "User nikhil.s@example.com", "date": "2026-11-27T14:10:00" },
-  { "id": 6, "user": "Moderator", "action": "Open conversation", "target": "Report #5 (rahul.m@example.com)", "date": "2026-11-26T10:22:00" },
-  { "id": 7, "user": "Moderator", "action": "Resolve", "target": "Report #5", "date": "2026-11-26T10:30:00" },
-  { "id": 8, "user": "Admin", "action": "Update", "target": "Settings: persona", "date": "2026-11-25T12:00:00" },
-  { "id": 9, "user": "Admin", "action": "Invite", "target": "support@example.com", "date": "2026-11-24T17:10:00" }
+ {
+  "id": 1,
+  "at": "2026-11-27T17:52:00Z",
+  "who": "Dev",
+  "action": "sign-in",
+  "target": {
+   "type": "team",
+   "id": 4
+  },
+  "changes": [],
+  "reason": "",
+  "ip": "103.21.58.22"
+ },
+ {
+  "id": 2,
+  "at": "2026-11-27T17:52:30Z",
+  "who": "Dev",
+  "action": "open-ticket",
+  "target": {
+   "type": "report",
+   "id": 2
+  },
+  "changes": [],
+  "reason": "",
+  "ip": "103.21.58.22"
+ },
+ {
+  "id": 3,
+  "at": "2026-11-27T17:53:10Z",
+  "who": "Dev",
+  "action": "work-ticket",
+  "target": {
+   "type": "report",
+   "id": 2
+  },
+  "changes": [
+   {
+    "field": "status",
+    "before": "Assigned",
+    "after": "In progress"
+   },
+   {
+    "field": "prompt fix",
+    "before": "no",
+    "after": "yes"
+   }
+  ],
+  "reason": "Looking at the prompt",
+  "ip": "103.21.58.22"
+ },
+ {
+  "id": 4,
+  "at": "2026-11-27T17:54:00Z",
+  "who": "Admin",
+  "action": "sign-in",
+  "target": {
+   "type": "team",
+   "id": 1
+  },
+  "changes": [],
+  "reason": "",
+  "ip": "103.21.58.14"
+ },
+ {
+  "id": 5,
+  "at": "2026-11-27T18:05:00Z",
+  "who": "Admin",
+  "action": "give-pass",
+  "target": {
+   "type": "user",
+   "id": "d74a6340-43be-7ce8-a807-c74fa47ffdea",
+   "userId": "d74a6340-43be-7ce8-a807-c74fa47ffdea"
+  },
+  "changes": [
+   {
+    "field": "plan",
+    "before": "Free",
+    "after": "1 day"
+   },
+   {
+    "field": "ends at",
+    "before": "—",
+    "after": "2026-11-28T17:52:00Z"
+   }
+  ],
+  "reason": "Sorry for the outage on Monday",
+  "ip": "103.21.58.14"
+ },
+ {
+  "id": 6,
+  "at": "2026-11-27T18:10:00Z",
+  "who": "Admin",
+  "action": "add-cost",
+  "target": {
+   "type": "cost",
+   "id": 4
+  },
+  "changes": [
+   {
+    "field": "name",
+    "before": "—",
+    "after": "Instagram ads"
+   },
+   {
+    "field": "month",
+    "before": "—",
+    "after": "2026-11"
+   },
+   {
+    "field": "category",
+    "before": "—",
+    "after": "marketing"
+   },
+   {
+    "field": "amount (₹)",
+    "before": "—",
+    "after": 500000
+   }
+  ],
+  "reason": "",
+  "ip": "103.21.58.14"
+ },
+ {
+  "id": 7,
+  "at": "2026-11-27T18:11:00Z",
+  "who": "Admin",
+  "action": "add-cost",
+  "target": {
+   "type": "cost",
+   "id": 5
+  },
+  "changes": [
+   {
+    "field": "name",
+    "before": "—",
+    "after": "Domain and email"
+   },
+   {
+    "field": "month",
+    "before": "—",
+    "after": "2026-11"
+   },
+   {
+    "field": "category",
+    "before": "—",
+    "after": "tools"
+   },
+   {
+    "field": "amount (₹)",
+    "before": "—",
+    "after": 120000
+   }
+  ],
+  "reason": "",
+  "ip": "103.21.58.14"
+ },
+ {
+  "id": 8,
+  "at": "2026-11-28T09:20:00Z",
+  "who": "Asha",
+  "action": "change-plan",
+  "target": {
+   "type": "plan",
+   "id": 3
+  },
+  "changes": [
+   {
+    "field": "price",
+    "before": 70,
+    "after": 80
+   },
+   {
+    "field": "version",
+    "before": 1,
+    "after": 2
+   }
+  ],
+  "reason": "Festival pricing ended",
+  "ip": "103.21.58.31"
+ },
+ {
+  "id": 9,
+  "at": "2026-11-28T11:00:00Z",
+  "who": "Asha",
+  "action": "suspend",
+  "target": {
+   "type": "user",
+   "id": "5961f7d9-71ce-7302-abaa-d3d20108dd27",
+   "userId": "5961f7d9-71ce-7302-abaa-d3d20108dd27"
+  },
+  "changes": [
+   {
+    "field": "status",
+    "before": "Active",
+    "after": "Suspended"
+   }
+  ],
+  "reason": "Abuse reports from three users",
+  "ip": "103.21.58.31"
+ },
+ {
+  "id": 10,
+  "at": "2026-11-29T10:15:00Z",
+  "who": "Admin",
+  "action": "change-setting",
+  "target": {
+   "type": "setting",
+   "id": "replyWait"
+  },
+  "changes": [
+   {
+    "field": "reply wait",
+    "before": 500,
+    "after": 350
+   }
+  ],
+  "reason": "Replies felt slow",
+  "ip": "103.21.58.14"
+ },
+ {
+  "id": 11,
+  "at": "2026-11-29T10:20:00Z",
+  "who": "Admin",
+  "action": "invite",
+  "target": {
+   "type": "team",
+   "id": 5
+  },
+  "changes": [
+   {
+    "field": "email",
+    "before": "—",
+    "after": "vik@example.com"
+   },
+   {
+    "field": "role",
+    "before": "—",
+    "after": "viewer"
+   }
+  ],
+  "reason": "",
+  "ip": "103.21.58.14"
+ },
+ {
+  "id": 12,
+  "at": "2026-11-30T08:30:00Z",
+  "who": "Maya",
+  "action": "download",
+  "target": {
+   "type": "report file",
+   "id": "payments"
+  },
+  "changes": [
+   {
+    "field": "report",
+    "before": "—",
+    "after": "Payments: GST, fees and net per order"
+   },
+   {
+    "field": "market",
+    "before": "—",
+    "after": "all"
+   },
+   {
+    "field": "rows",
+    "before": "—",
+    "after": 15
+   }
+  ],
+  "reason": "",
+  "ip": "103.21.58.47"
+ }
 ]

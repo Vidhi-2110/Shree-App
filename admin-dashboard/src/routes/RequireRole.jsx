@@ -3,10 +3,10 @@ import { ShieldAlert } from 'lucide-react'
 import { useAuth } from '../context/AuthContext.jsx'
 import { canAccess } from '../utils/roles.js'
 
-// Renders children only if the user's role is allowed; otherwise a "no access" message.
-export default function RequireRole({ roles, children }) {
+// Renders children only if the user may open this menu item; otherwise a "no access" message.
+export default function RequireRole({ item, children }) {
   const { user } = useAuth()
-  if (canAccess(user, { roles })) return children
+  if (canAccess(user, item)) return children
 
   return (
     <div className="flex flex-col items-center gap-2 p-16 text-center">

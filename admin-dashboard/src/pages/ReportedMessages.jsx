@@ -6,111 +6,216 @@ import Badge from '../components/ui/Badge.jsx'
 import Button from '../components/ui/Button.jsx'
 import Modal from '../components/ui/Modal.jsx'
 import Loader from '../components/ui/Loader.jsx'
-import { Select } from '../components/ui/Input.jsx'
-import { REPORT_REASONS, REPORT_STATUSES } from '../config/reports.js'
-import { getReportedMessages, getReportDetail, updateMessageStatus } from '../services/endpoints.js'
-import { dateOnly } from '../utils/format.js'
+import { Chip } from '../components/ui/FilterBar.jsx'
+import { Select, Textarea } from '../components/ui/Input.jsx'
+import { useAuth } from '../context/AuthContext.jsx'
+import { REPORT_CLOSED, REPORT_STATUSES } from '../config/reports.js'
+import { getReportedMessages, getReportDetail, getTeam, reopenReport, updateReport } from '../services/endpoints.js'
+import { dateOnly, dateTime } from '../utils/format.js'
+import { canChange as canChangeScreen } from '../utils/roles.js'
+import { saveFile, toCsv } from '../utils/file.js'
 
-// Opening this dialog loads the conversation, which is recorded in the audit log.
-function ReportDialog({ report, onClose }) {
-  const qc = useQueryClient()
-  const { data, isLoading } = useQuery({
-    queryKey: ['report', report.id],
-    queryFn: () => getReportDetail(report.id),
-    gcTime: 0,
-    refetchOnWindowFocus: false, // each fetch is an audit entry, so do not refetch in the background
+const MARKETS = [['all', 'All'], ['india', 'India'], ['overseas', 'Overseas']]
+const STATUS_FILTERS = [
+  { value: '', label: 'All statuses' }, { value: 'Open', label: 'Open (not closed)' }, { value: 'Resolved', label: 'Resolved (closed)' },
+  ...REPORT_STATUSES,
+]
+
+function Facts({ rows }) {
+  return (
+    <dl className="space-y-1.5 text-sm">
+      {rows.map(([k, v]) => (
+        <div key={k} className="flex gap-4">
+          <dt className="shrink-0 text-slate-500" style={{ width: '8rem' }}>{k}</dt>
+          <dd className="min-w-0 break-words font-medium">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+const Quote = ({ title, text }) => (
+  <div>
+    <h4 className="mb-1 text-sm font-semibold text-slate-700">{title}</h4>
+    <p className="rounded-md border-l-4 border-indigo-400 bg-slate-50 px-3 py-2 text-sm">{text || <span className="text-slate-400">(nothing written)</span>}</p>
+  </div>
+)
+
+function WorkOnIt({ ticket, team, onSaved }) {
+  const [assignedTo, setAssignedTo] = useState(ticket.assignedTo ?? '')
+  const [status, setStatus] = useState(ticket.status)
+  const [promptFix, setPromptFix] = useState(ticket.promptFix)
+  const [comment, setComment] = useState('')
+  const closing = REPORT_CLOSED.includes(status)
+
+  const save = useMutation({
+    mutationFn: () => updateReport(ticket.id, {
+      assignedTo: assignedTo || undefined,
+      status: status === ticket.status ? undefined : status, // assigning a New ticket moves it to Assigned by itself
+      promptFix, comment,
+    }),
+    onSuccess: onSaved,
   })
-
-  const setStatus = useMutation({
-    mutationFn: (status) => updateMessageStatus(report.id, status),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['reported-messages'] })
-      qc.invalidateQueries({ queryKey: ['audit-log'] })
-      onClose()
-    },
-  })
-
-  const status = data?.status ?? report.status
 
   return (
-    <Modal
-      open
-      onClose={onClose}
-      title={`Report #${report.id}`}
-      footer={
-        <>
-          <Button variant="secondary" onClick={onClose}>Close</Button>
-          {status === 'Open' && (
-            <Button variant="secondary" disabled={setStatus.isPending} onClick={() => setStatus.mutate('Reviewed')}>
-              Mark reviewed
-            </Button>
-          )}
-          {status !== 'Resolved' && (
-            <Button disabled={setStatus.isPending} onClick={() => setStatus.mutate('Resolved')}>Resolve</Button>
-          )}
-        </>
-      }
-    >
-      <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
-        <span className="text-slate-500">{report.user}</span>
-        <Badge status={report.reason} />
-        <Badge status={status} />
-        <span className="text-slate-500">{dateOnly(report.date)}</span>
+    <form className="space-y-3 rounded-lg border border-slate-200 p-3" onSubmit={(e) => { e.preventDefault(); save.mutate() }}>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Select label="Assigned to" value={assignedTo} onChange={(e) => setAssignedTo(e.target.value)}
+          options={[{ value: '', label: '— nobody —' }, ...team.map((m) => ({ value: m.name, label: `${m.name} (${m.role})` }))]} />
+        <Select label="Status" value={status} onChange={(e) => setStatus(e.target.value)}
+          options={REPORT_STATUSES.filter((s) => s !== 'New' || ticket.status === 'New')} />
+      </div>
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" checked={promptFix} onChange={(e) => setPromptFix(e.target.checked)} /> Needs a prompt fix
+      </label>
+      <p className="text-xs text-slate-500">
+        Assigning emails them a link (never the message). Fixed or Won't fix needs a comment saying what was done; it becomes the
+        resolution and emails whoever assigned it.
+      </p>
+      <Textarea label="Comment (team only): what you did, found or need" rows={3} value={comment} required={closing}
+        onChange={(e) => setComment(e.target.value)} />
+      {save.isError && <p role="alert" className="text-sm text-red-600">{save.error.message}</p>}
+      <Button type="submit" disabled={save.isPending}>Save</Button>
+    </form>
+  )
+}
+
+function Ticket({ id, canChange, onClose }) {
+  const qc = useQueryClient()
+  const [reopen, setReopen] = useState(false)
+  const [form, setForm] = useState({ reason: '', assignedTo: '' })
+  // Opening a ticket is an audit entry, so never refetch in the background; saves update the cache instead.
+  const { data: t, isLoading } = useQuery({
+    queryKey: ['report', id], queryFn: () => getReportDetail(id), gcTime: 0, refetchOnWindowFocus: false, staleTime: Infinity,
+  })
+  const { data: team = [] } = useQuery({ queryKey: ['team'], queryFn: getTeam })
+  const assignees = team.filter((m) => m.status === 'active' && m.permissions.reports === 'change')
+
+  const refresh = (updated) => {
+    qc.setQueryData(['report', id], updated)
+    qc.invalidateQueries({ queryKey: ['reported-messages'] })
+    qc.invalidateQueries({ queryKey: ['audit-log'] })
+  }
+  const reopenIt = useMutation({
+    mutationFn: () => reopenReport(id, form),
+    onSuccess: (u) => { refresh(u); setReopen(false) },
+  })
+
+  if (isLoading) return <Card><Loader /></Card>
+  const closed = REPORT_CLOSED.includes(t.status)
+
+  return (
+    <Card>
+      <div className="mb-3 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-slate-700">Ticket #{t.id}</h3><Badge status={t.status} />
+        </div>
+        <button className="text-sm text-indigo-600 underline" onClick={onClose}>Close ✕</button>
+      </div>
+      <div className="space-y-4">
+        <div className="rounded-lg border border-slate-200 p-3">
+          <Facts rows={[
+            ['Reason', t.reason], ['Reported', dateTime(t.reportedAt)], ['Model', t.model], ['Persona', t.persona],
+            ['Assigned to', t.assignedTo ? `${t.assignedTo} · since ${dateTime(t.assignedAt)}` : 'nobody yet'],
+            ['Closed', t.closedAt ? dateTime(t.closedAt) : 'not yet'],
+          ]} />
+        </div>
+        <Quote title="Shree's message" text={t.shreeMessage} />
+        <Quote title="The user's note" text={t.userNote} />
+
+        {closed ? (
+          <div className="rounded-lg border border-green-200 bg-green-50 p-3 text-sm">
+            <h4 className="mb-1 font-semibold text-green-800">Resolved · {t.status}</h4>
+            <p>{t.resolution}</p>
+            <p className="mt-1 text-xs text-slate-500">Closed {dateTime(t.closedAt)} · reopened {t.reopened} time{t.reopened === 1 ? '' : 's'}</p>
+            {canChange && (
+              <div className="mt-3"><Button variant="secondary" onClick={() => { setForm({ reason: '', assignedTo: t.assignedTo ?? '' }); reopenIt.reset(); setReopen(true) }}>Reopen ticket</Button></div>
+            )}
+          </div>
+        ) : canChange ? (
+          <div>
+            <h4 className="mb-1 text-sm font-semibold text-slate-700">Work on it</h4>
+            <WorkOnIt key={`${t.id}-${t.history.length}`} ticket={t} team={assignees} onSaved={refresh} />
+          </div>
+        ) : null}
+
+        <div>
+          <h4 className="mb-1 text-sm font-semibold text-slate-700">Full history</h4>
+          <ol className="space-y-1.5 text-sm">
+            {[...t.history].reverse().map((h, i) => (
+              <li key={i} className="flex gap-3">
+                <span className="w-32 shrink-0 text-xs text-slate-500">{dateTime(h.at)}</span><span>{h.text}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
 
-      {isLoading ? <Loader /> : (
-        <ol className="max-h-72 space-y-2 overflow-y-auto">
-          {data.conversation.map((m, i) => (
-            <li
-              key={i}
-              className={`rounded-lg px-3 py-2 text-sm ${
-                m.flagged ? 'border border-red-300 bg-red-50' : m.role === 'user' ? 'bg-slate-100' : 'bg-indigo-50'
-              }`}
-            >
-              <span className="mb-0.5 block text-xs font-medium text-slate-500">
-                {m.role === 'user' ? 'User' : 'Shree'}{m.flagged && ' · flagged reply'}
-              </span>
-              {m.text}
-            </li>
-          ))}
-        </ol>
-      )}
-      <p className="mt-3 text-xs text-slate-500">Viewing this conversation has been recorded in the audit log.</p>
-    </Modal>
+      <Modal open={reopen} onClose={() => setReopen(false)} title="Reopen ticket">
+        <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); reopenIt.mutate() }}>
+          <Textarea label="Why is it being reopened? (required)" required rows={3} value={form.reason}
+            onChange={(e) => setForm({ ...form, reason: e.target.value })} />
+          <Select label="Assign to" value={form.assignedTo} onChange={(e) => setForm({ ...form, assignedTo: e.target.value })}
+            options={[{ value: '', label: 'Choose…' }, ...assignees.map((m) => ({ value: m.name, label: `${m.name} (${m.role})` }))]} />
+          {reopenIt.isError && <p role="alert" className="text-sm text-red-600">{reopenIt.error.message}</p>}
+          <div className="flex justify-end gap-2 pt-2">
+            <Button type="button" variant="secondary" onClick={() => setReopen(false)}>Cancel</Button>
+            <Button type="submit" disabled={reopenIt.isPending || !form.reason.trim() || !form.assignedTo}>Reopen</Button>
+          </div>
+        </form>
+      </Modal>
+    </Card>
   )
 }
 
 export default function ReportedMessages() {
+  const { user } = useAuth()
+  const canChange = canChangeScreen(user, 'reports') // Reports: change (backend enforces too)
   const [selected, setSelected] = useState(null)
-  const [filters, setFilters] = useState({ status: '', reason: '' })
+  const [market, setMarket] = useState('all')
+  const [mine, setMine] = useState(false)
+  const [status, setStatus] = useState('')
+  const params = { market, mine: mine || undefined, status: status || undefined }
   const { data, isLoading } = useQuery({
-    queryKey: ['reported-messages', filters],
-    queryFn: () => getReportedMessages(filters),
+    queryKey: ['reported-messages', params], queryFn: () => getReportedMessages(params), placeholderData: (p) => p,
   })
+  const rows = data ?? []
 
   const columns = [
-    { key: 'id', label: '#', sortable: true },
-    { key: 'user', label: 'User', sortable: true },
-    { key: 'reason', label: 'Reason', sortable: true, render: (r) => <Badge status={r.reason} /> },
-    { key: 'date', label: 'Date', sortable: true, render: (r) => dateOnly(r.date) },
-    { key: 'status', label: 'Status', sortable: true, render: (r) => <Badge status={r.status} /> },
-    { key: 'view', label: '', render: (r) => <Button variant="secondary" onClick={() => setSelected(r)}>View conversation</Button> },
+    { key: 'reportedAt', label: 'Reported', sortable: true, render: (r) => <span className="whitespace-nowrap">{dateOnly(r.reportedAt)}</span> },
+    { key: 'reason', label: 'Reason', sortable: true, render: (r) => <span className="whitespace-nowrap"><Badge status={r.reason} /></span> },
+    { key: 'status', label: 'Status', sortable: true, render: (r) => <span className="whitespace-nowrap"><Badge status={r.status} /></span> },
+    { key: 'assignedTo', label: 'Assigned', sortable: true, render: (r) => r.assignedTo ?? '—' },
+    { key: 'reopened', label: 'Reopens', sortable: true },
+    { key: 'model', label: 'Model', render: (r) => <span className="whitespace-nowrap">{r.model.replace(/^.*:/, '')}</span> },
+    { key: 'promptFix', label: 'Fix', render: (r) => (r.promptFix ? 'yes' : '—') },
   ]
 
   return (
-    <div className="space-y-6">
-      <Card>
-        <div className="grid max-w-md gap-3 sm:grid-cols-2">
-          <Select label="Status" value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-            options={[{ value: '', label: 'All statuses' }, ...REPORT_STATUSES]} />
-          <Select label="Reason" value={filters.reason} onChange={(e) => setFilters({ ...filters, reason: e.target.value })}
-            options={[{ value: '', label: 'All reasons' }, ...REPORT_REASONS]} />
-        </div>
-      </Card>
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-end gap-3">
+        <div className="flex gap-2">{MARKETS.map(([v, l]) => <Chip key={v} active={market === v} onClick={() => setMarket(v)}>{l}</Chip>)}</div>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} /> Assigned to me</label>
+        <select aria-label="Status" value={status} onChange={(e) => setStatus(e.target.value)} className="rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm">
+          {STATUS_FILTERS.map((o) => { const v = typeof o === 'string' ? o : o.value; return <option key={v} value={v}>{typeof o === 'string' ? o : o.label}</option> })}
+        </select>
+      </div>
 
-      <Card><Table columns={columns} rows={data} loading={isLoading} emptyTitle="No reported messages" /></Card>
+      <div role="note" className="rounded-lg border border-yellow-200 bg-yellow-50 px-4 py-3 text-sm text-yellow-800">
+        Each report is a ticket: assign it to a developer, who moves it to In progress and closes it as Fixed or Won't fix with a note.
+        Who reported it is never shown.
+      </div>
 
-      {selected && <ReportDialog key={selected.id} report={selected} onClose={() => setSelected(null)} />}
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+        <Card>
+          <Table columns={columns} rows={rows} loading={isLoading} searchable={false} onRowClick={(r) => setSelected(r.id)} emptyTitle="No reports" />
+          <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
+            <span>{rows.length} rows · click a heading to sort · click a row to open it</span>
+            <Button variant="secondary" onClick={() => saveFile('reported-messages.csv', toCsv(rows))}>Export CSV</Button>
+          </div>
+        </Card>
+        {selected && <Ticket key={selected} id={selected} canChange={canChange} onClose={() => setSelected(null)} />}
+      </div>
     </div>
   )
 }
