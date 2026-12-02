@@ -9,7 +9,7 @@ import Button from '../components/ui/Button.jsx'
 import Loader from '../components/ui/Loader.jsx'
 import FilterBar, { useFilters } from '../components/ui/FilterBar.jsx'
 import { MiniBars, dayLabel } from '../components/charts/mini.jsx'
-import { BarBreakdown, Donut } from '../components/charts/charts.jsx'
+// import { BarBreakdown, Donut } from '../components/charts/charts.jsx' // used by the hidden "Peak chat hours" and "Usage by AI model" cards
 import { getAIUsage } from '../services/endpoints.js'
 import { toCsv, saveFile } from '../utils/file.js'
 import { num, compact } from '../utils/format.js'
@@ -124,12 +124,14 @@ export default function AIUsage() {
             <ExportFooter rows={data.costByPurpose} file="cost-by-purpose.csv" />
           </Card>
 
+          {/* Hidden for now: "Peak chat hours" and "Usage by AI model". Uncomment this block and the import at the top to bring them back.
           <div className="grid gap-4 lg:grid-cols-2">
             <BarBreakdown title="Peak chat hours (messages by hour of day)" data={data.peakHours}
               xKey="hour" barKey="messages" label="Messages" format={num} />
             <Donut title="Usage by AI model (messages today)" data={data.byModel}
               nameKey="model" valueKey="messages" format={num} />
           </div>
+          */}
 
           <Card title="Heaviest users: top 20 by cost (for fair use and plans)">
             <Table columns={userColumns} rows={data.heaviestUsers} searchable={false} pageSize={20} onRowClick={(r) => navigate(`/users/${r.id}`)} />
