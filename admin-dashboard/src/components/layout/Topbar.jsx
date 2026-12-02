@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
-import { Bell, ChevronDown, ChevronLeft, ChevronRight, Home, KeyRound, LogOut, Menu, Settings } from 'lucide-react'
+import { Bell, ChevronDown, ChevronLeft, ChevronRight, Home, KeyRound, LogOut, Menu, Settings, UserRound } from 'lucide-react'
 import { menu } from '../../config/menu.js'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { canAccess } from '../../utils/roles.js'
@@ -18,7 +18,7 @@ function useTrail() {
 }
 
 // The header of the page area: title with the breadcrumb under it on the left; bell, settings and your menu on the right.
-export default function Topbar({ onMenuClick, onChangePassword }) {
+export default function Topbar({ onMenuClick, onChangePassword, onProfile }) {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const { key } = useLocation()
@@ -103,6 +103,12 @@ export default function Topbar({ onMenuClick, onChangePassword }) {
                 <p className="text-sm font-medium">{user?.name}</p>
                 <p className="truncate text-xs text-slate-500">{user?.role} · {user?.email}</p>
               </div>
+              <button
+                onClick={() => { setUserMenuOpen(false); onProfile() }}
+                className="flex w-full items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+              >
+                <UserRound size={16} /> Profile
+              </button>
               <button
                 onClick={() => { setUserMenuOpen(false); onChangePassword() }}
                 className="flex w-full items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"

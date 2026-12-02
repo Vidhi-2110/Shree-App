@@ -531,8 +531,23 @@ export const getSettings = () =>
     },
     () => api.get('/settings'),
   )
-export const updateProfile = (data) =>
-  call(() => Object.assign(db.settings.account.profile, data), () => api.put('/settings/profile', data))
+// Your own profile: only the name can be changed (the email is your sign-in). data = { name } -> { name, email }
+export const updateProfile = ({ name }) =>
+  call(
+    () => {
+      let email = ''
+      try { email = JSON.parse(localStorage.getItem('auth'))?.user?.email ?? '' } catch { /* ignore */ }
+      const m = db.team.find((x) => x.email.toLowerCase() === email.toLowerCase())
+      if (!m) throw new Error('Sign in again first.')
+      if (!name.trim()) throw new Error('Enter your name.')
+      const was = m.name
+      m.name = name.trim()
+      db.settings.account.profile.name = m.name
+      addAudit('change-profile', { type: 'team', id: m.id }, { changes: [{ field: 'name', before: was, after: m.name }] })
+      return { name: m.name, email: m.email }
+    },
+    () => api.put('/auth/profile', { name }),
+  )
 // Under your name: the current password and a new one (12+ characters).
 export const changePassword = ({ currentPassword, newPassword }) =>
   call(

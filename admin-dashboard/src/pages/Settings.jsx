@@ -5,7 +5,7 @@ import Button from '../components/ui/Button.jsx'
 import Modal from '../components/ui/Modal.jsx'
 import Loader from '../components/ui/Loader.jsx'
 import { Input, Textarea } from '../components/ui/Input.jsx'
-import { getSettings, publishTerms, saveSetting, updateProfile } from '../services/endpoints.js'
+import { getSettings, publishTerms, saveSetting } from '../services/endpoints.js'
 import { markdownToHtml } from '../utils/markdown.js'
 import { dateTime, num } from '../utils/format.js'
 import { canChange } from '../utils/roles.js'
@@ -195,30 +195,6 @@ function TermsCard({ terms, readOnly }) {
   )
 }
 
-// ---- your own admin account ----
-function useSave(fn) {
-  const qc = useQueryClient()
-  return useMutation({ mutationFn: fn, onSuccess: () => qc.invalidateQueries({ queryKey: ['audit-log'] }) })
-}
-function SaveStatus({ m }) {
-  if (m.isError) return <span className="text-sm text-red-600" role="alert">{m.error.message}</span>
-  return m.isSuccess ? <span className="text-sm text-green-600">Saved</span> : null
-}
-function AccountForms({ profile }) {
-  const [form, setForm] = useState(profile)
-  const saveProfile = useSave(updateProfile)
-  return (
-    <Card title="Profile">
-      <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveProfile.mutate(form) }}>
-        <Input label="Name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-        <Input label="Email" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
-        <div className="flex items-center gap-3"><Button type="submit" disabled={saveProfile.isPending}>Save</Button><SaveStatus m={saveProfile} /></div>
-        <p className="text-xs text-slate-500">To change your password, open the menu under your name at the top right.</p>
-      </form>
-    </Card>
-  )
-}
-
 export default function Settings() {
   const { user } = useAuth()
   const readOnly = !canChange(user, 'settings') // Settings: view only
@@ -360,11 +336,6 @@ export default function Settings() {
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">Terms and Privacy</h2>
         <div className="grid gap-4 lg:grid-cols-2"><TermsCard terms={data.terms} readOnly={readOnly} /></div>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Your account</h2>
-        <div className="grid items-start gap-4 lg:grid-cols-2"><AccountForms profile={data.account.profile} /></div>
       </section>
 
       <p className="text-xs text-slate-500">Not here: the reply model is per plan (Plans &amp; Passes); the fallback and memory models are server settings.</p>

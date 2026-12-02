@@ -5,6 +5,7 @@ export const AUDIT_ACTIONS = [
   { value: 'accept-invite', label: 'Accepted the invite' },
   { value: 'set-new-password', label: 'Set a new password' },
   { value: 'change-password', label: 'Changed their password' },
+  { value: 'change-profile', label: 'Changed their name' },
   { value: 'open-ticket', label: 'Opened a ticket' },
   { value: 'work-ticket', label: 'Worked on a ticket' },
   { value: 'reopen-ticket', label: 'Reopened a ticket' },

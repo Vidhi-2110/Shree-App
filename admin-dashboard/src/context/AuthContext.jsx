@@ -32,6 +32,15 @@ export function AuthProvider({ children }) {
     setAuth(next)
   }
 
+  // Change something about the signed-in person (for example their name) without signing in again.
+  const updateUser = (patch) => {
+    setAuth((current) => {
+      const next = { ...current, user: { ...current.user, ...patch } }
+      localStorage.setItem('auth', JSON.stringify(next))
+      return next
+    })
+  }
+
   const logout = useCallback((why) => {
     localStorage.removeItem('auth')
     if (why === 'idle') { try { sessionStorage.setItem('signedOutIdle', '1') } catch { /* ignore */ } }
@@ -51,7 +60,7 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ user: auth?.user, token: auth?.token, isAuthenticated: !!auth?.token, startSignIn, sendNewCode, finishSignIn, logout }}
+      value={{ user: auth?.user, token: auth?.token, isAuthenticated: !!auth?.token, startSignIn, sendNewCode, finishSignIn, updateUser, logout }}
     >
       {children}
     </AuthContext.Provider>
