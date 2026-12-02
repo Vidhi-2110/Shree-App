@@ -8,7 +8,8 @@ import Loader from '../ui/Loader.jsx'
 import EmptyState from '../ui/EmptyState.jsx'
 import { compact } from '../../utils/format.js'
 
-export const COLORS = ['#4f46e5', '#ef4444', '#16a34a', '#f59e0b', '#06b6d4']
+// Soft pastel colours, the same family as the rest of the dashboard.
+export const COLORS = ['#b9aee0', '#e8a3bf', '#9fd4bd', '#f2d894', '#a9c7e8']
 
 function ChartCard({ title, loading, empty, children }) {
   return (
@@ -27,7 +28,7 @@ export function LineTrend({ title, data = [], xKey = 'month', lines, loading, fo
   return (
     <ChartCard title={title} loading={loading} empty={!data.length}>
       <LineChart data={data}>
-        <CartesianGrid strokeDasharray="3 3" />
+        <CartesianGrid strokeDasharray="3 3" stroke="#eee9f6" />
         <XAxis dataKey={xKey} />
         <YAxis tickFormatter={compact} />
         <Tooltip formatter={format} />
@@ -45,7 +46,7 @@ export function BarBreakdown({ title, data = [], xKey, barKey, label, color = CO
   return (
     <ChartCard title={title} loading={loading} empty={!data.length}>
       <BarChart data={data}>
-        <CartesianGrid strokeDasharray="3 3" />
+        <CartesianGrid strokeDasharray="3 3" stroke="#eee9f6" />
         <XAxis dataKey={xKey} />
         <YAxis tickFormatter={compact} />
         <Tooltip formatter={format} />

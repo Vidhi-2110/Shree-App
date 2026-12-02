@@ -159,13 +159,13 @@ export default function RevenueProfit() {
         <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#eee9f6" vertical={false} />
               <XAxis dataKey="month" tick={{ fontSize: 11 }} />
-              <YAxis tickFormatter={compact} />
+              <YAxis tickFormatter={compact} tick={{ fontSize: 11, fill: "#9aa0b8" }} tickLine={false} axisLine={false} />
               <Tooltip formatter={(v) => inr(v)} />
-              <Legend />
-              <Bar dataKey="netRevenue" name="Net revenue" fill="#a597d3" radius={[3, 3, 0, 0]} />
-              <Line dataKey="profit" name="Profit" stroke="#16a34a" strokeWidth={2} dot={false} />
+              <Legend formatter={(v) => <span style={{ color: '#6b6e8a', fontSize: 12 }}>{v}</span>} />
+              <Bar dataKey="netRevenue" name="Net revenue" fill="#c4b8e6" radius={[3, 3, 0, 0]} />
+              <Line dataKey="profit" name="Profit" stroke="#5eb08f" strokeWidth={2} dot={false} />
             </ComposedChart>
           </ResponsiveContainer>
         </div>

@@ -104,11 +104,11 @@ export default function AWSCost() {
         <div className="h-72">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data.daily}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#eee9f6" vertical={false} />
               <XAxis dataKey="date" tick={{ fontSize: 11 }} interval="preserveStartEnd" />
-              <YAxis tickFormatter={(v) => `$${v}`} />
+              <YAxis tickFormatter={(v) => `$${v}`} tick={{ fontSize: 11, fill: "#9aa0b8" }} tickLine={false} axisLine={false} />
               <Tooltip formatter={(v) => usd(v)} />
-              <Legend />
+              <Legend formatter={(v) => <span style={{ color: '#6b6e8a', fontSize: 12 }}>{v}</span>} />
               {data.services.map((n) => <Bar key={n} dataKey={n} stackId="c" fill={colorOf(n)} />)}
             </BarChart>
           </ResponsiveContainer>

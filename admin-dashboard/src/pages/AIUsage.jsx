@@ -91,14 +91,14 @@ export default function AIUsage() {
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={data.tokensPerDay}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#eee9f6" vertical={false} />
                       <XAxis dataKey="date" tickFormatter={dayLabel} tick={{ fontSize: 11 }} interval="preserveStartEnd" />
-                      <YAxis tickFormatter={compact} />
+                      <YAxis tickFormatter={compact} tick={{ fontSize: 11, fill: "#9aa0b8" }} tickLine={false} axisLine={false} />
                       <Tooltip labelFormatter={dayLabel} formatter={(v) => num(v)} />
-                      <Legend />
-                      <Bar dataKey="uncached" name="Input (not cached)" stackId="t" fill="#a597d3" />
-                      <Bar dataKey="cached" name="Cached input" stackId="t" fill="#10b981" />
-                      <Bar dataKey="output" name="Output" stackId="t" fill="#f59e0b" />
+                      <Legend formatter={(v) => <span style={{ color: '#6b6e8a', fontSize: 12 }}>{v}</span>} />
+                      <Bar dataKey="uncached" name="Input (not cached)" stackId="t" fill="#b9aee0" />
+                      <Bar dataKey="cached" name="Cached input" stackId="t" fill="#9fd4bd" />
+                      <Bar dataKey="output" name="Output" stackId="t" fill="#f2d894" />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

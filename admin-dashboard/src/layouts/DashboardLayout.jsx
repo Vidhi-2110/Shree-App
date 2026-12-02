@@ -4,7 +4,8 @@ import Sidebar from '../components/layout/Sidebar.jsx'
 import Topbar from '../components/layout/Topbar.jsx'
 import ChangePasswordModal from '../components/ChangePasswordModal.jsx'
 
-// The whole app is one rounded panel floating on the page: coloured sidebar on the left, header and content on the right.
+// One container that fills the browser window: the sidebar on the left, the header and the page on the right.
+// Only the page area scrolls, so nothing inside is ever cut off.
 export default function DashboardLayout() {
   const [drawerOpen, setDrawerOpen] = useState(false) // mobile drawer
   const [collapsed, setCollapsed] = useState(false) // desktop: hide the sidebar
@@ -14,15 +15,13 @@ export default function DashboardLayout() {
   const toggleMenu = () => (window.matchMedia('(min-width: 768px)').matches ? setCollapsed((c) => !c) : setDrawerOpen(true))
 
   return (
-    <div className="min-h-screen md:p-2">
-      <div className="flex h-screen overflow-hidden bg-surface text-slate-800 md:h-[calc(100vh-1rem)] md:rounded-[28px] md:shadow-[0_10px_40px_rgba(90,70,150,0.18)]">
-        <Sidebar open={drawerOpen} collapsed={collapsed} onClose={() => setDrawerOpen(false)} onChangePassword={() => setPwOpen(true)} />
-        <div className="flex min-w-0 flex-1 flex-col">
-          <Topbar onMenuClick={toggleMenu} onChangePassword={() => setPwOpen(true)} />
-          <main className="flex-1 overflow-y-auto px-4 pb-6 pt-2 md:px-8">
-            <Outlet />
-          </main>
-        </div>
+    <div className="flex h-screen bg-surface text-slate-800">
+      <Sidebar open={drawerOpen} collapsed={collapsed} onClose={() => setDrawerOpen(false)} onChangePassword={() => setPwOpen(true)} />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Topbar onMenuClick={toggleMenu} onChangePassword={() => setPwOpen(true)} />
+        <main className="flex-1 overflow-y-auto px-4 pb-6 pt-2 md:px-8">
+          <Outlet />
+        </main>
       </div>
       <ChangePasswordModal open={pwOpen} onClose={() => setPwOpen(false)} />
     </div>
