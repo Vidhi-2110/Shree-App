@@ -17,3 +17,6 @@ export function canAccess(user, item) {
   if (item.screen) return levelOf(user, item.screen) !== 'none'
   return true
 }
+
+// Who may choose the person a ticket is assigned to: owners and admins. (Developers work on tickets but can't assign them.)
+export const canAssign = (user) => ['owner', 'admin'].includes(String(user?.role).toLowerCase())

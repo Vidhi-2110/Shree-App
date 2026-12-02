@@ -24,7 +24,7 @@ const DONUT = [PURPLE, PINK, AMBER]
 const MARKET_COLORS = ['bg-brand-mint', 'bg-brand-peach']
 
 // 43600 -> 43.6k
-const thousands = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/.0$/, '')}k` : String(n))
+const thousands = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(n))
 const pct = (v) => (v == null ? '—' : `${v.toFixed(1)}%`)
 // A soft coloured pill with the percentage, then how many people that is: "41.2% (486)".
 const PILLS = { day1: ['#e5def5', '#6b58b0'], day7: ['#f8dbe7', '#c3567f'], day30: ['#d7efe4', '#2f8a63'] }

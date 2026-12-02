@@ -283,7 +283,13 @@ export const userAction = (id, action, payload) =>
 // opening one (getReportDetail) returns them and is logged in the audit log.
 // filters = { market, mine, status ('Open' | 'Resolved' | one status), reason }
 const ticketRow = ({ shreeMessage, userNote, history, resolution, persona, ...rest }) => rest // eslint-disable-line no-unused-vars
+// Only owners and admins may assign a ticket to someone (the real backend must check this too).
+const mayAssign = () => { try { return ['owner', 'admin'].includes(String(JSON.parse(localStorage.getItem('auth'))?.user?.role).toLowerCase()) } catch { return false } }
+// A developer sees only the tickets assigned to them; owners and admins see all of them. (The real backend must enforce this.)
 const me = () => { try { return JSON.parse(localStorage.getItem('auth'))?.user?.name || 'Admin' } catch { return 'Admin' } }
+const myRole = () => { try { return String(JSON.parse(localStorage.getItem('auth'))?.user?.role).toLowerCase() } catch { return '' } }
+// null = every ticket; a name = only the tickets assigned to that person
+const ticketScope = () => (['developer', 'moderator'].includes(myRole()) ? me() : null)
 const stamp = () => new Date().toISOString().slice(0, 19) + 'Z'
 
 export const getReportedMessages = (filters = {}) =>
@@ -291,6 +297,7 @@ export const getReportedMessages = (filters = {}) =>
     () => db.reportedMessages
       .filter((r) => (
         (!filters.market || filters.market === 'all' || r.market.toLowerCase() === filters.market)
+        && (!ticketScope() || r.assignedTo === ticketScope())
         && (!filters.mine || r.assignedTo === me())
         && (!filters.reason || r.reason === filters.reason)
         && (!filters.status
@@ -303,6 +310,7 @@ export const getReportDetail = (id) =>
   call(
     () => {
       const r = db.reportedMessages.find((x) => x.id === id)
+      if (!r || (ticketScope() && r.assignedTo !== ticketScope())) throw new Error('That ticket is not assigned to you.')
       addAudit('open-ticket', { type: 'report', id })
       return r
     },
@@ -317,6 +325,7 @@ export const updateReport = (id, data) =>
       const who = me(), at = stamp(), comment = (data.comment ?? '').trim()
       const closing = REPORT_CLOSED.includes(data.status)
       if (REPORT_CLOSED.includes(r.status)) throw new Error('This ticket is closed. Reopen it first.')
+      if (data.assignedTo && data.assignedTo !== r.assignedTo && !mayAssign()) throw new Error('Only owners and admins can assign a ticket.')
       if (closing && !comment) throw new Error(`${data.status} needs a comment saying what was done.`)
       if (closing && !data.assignedTo && !r.assignedTo) throw new Error('Assign it to someone before closing it.')
       const events = []
@@ -348,6 +357,7 @@ export const reopenReport = (id, data) =>
       const r = db.reportedMessages.find((x) => x.id === id)
       if (!REPORT_CLOSED.includes(r.status)) throw new Error('Only a closed ticket can be reopened.')
       if (!data.reason?.trim() || !data.assignedTo) throw new Error('A reason and who to assign it to are required.')
+      if (!mayAssign()) throw new Error('Only owners and admins can reopen a ticket.')
       const was = { status: r.status, 'assigned to': r.assignedTo ?? '—' }
       r.status = 'Assigned'; r.reopened += 1; r.assignedTo = data.assignedTo; r.assignedAt = stamp(); r.closedAt = null; r.resolution = null
       r.history.push({ at: stamp(), text: `${me()} reopened it (${data.reason.trim()}) and assigned it to ${data.assignedTo}` })
@@ -507,7 +517,7 @@ export async function downloadReport(id, params) {
   await delay(300)
   db.downloadLog = db.downloadLog.filter((t) => Date.now() - t < 36e5)
   if (db.downloadLog.length >= DOWNLOAD_LIMIT) throw new Error(`You have reached ${DOWNLOAD_LIMIT} downloads in the last hour. Try again later.`)
-  const rows = BUILDERS[id](params, { dashboard, aiUsage, revenue: revenueData, buildRevenue, db })
+  const rows = BUILDERS[id]({ ...params, onlyAssignedTo: ticketScope() }, { dashboard, aiUsage, revenue: revenueData, buildRevenue, db })
   if (!rows.length) throw new Error('There is nothing in those dates for this market.')
   db.downloadLog.push(Date.now())
   addAudit('download', { type: 'report file', id }, { changes: fresh({ report: report.name, market: params.market, from: params.from, to: params.to, rows: rows.length }) })

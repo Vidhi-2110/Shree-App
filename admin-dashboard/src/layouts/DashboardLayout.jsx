@@ -18,7 +18,7 @@ export default function DashboardLayout() {
 
   return (
     <div className="flex h-screen bg-surface text-slate-800">
-      <Sidebar open={drawerOpen} collapsed={collapsed} onClose={() => setDrawerOpen(false)} onChangePassword={() => setPwOpen(true)} />
+      <Sidebar open={drawerOpen} collapsed={collapsed} onClose={() => setDrawerOpen(false)} />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar onMenuClick={toggleMenu} onChangePassword={() => setPwOpen(true)} onProfile={() => setProfileOpen(true)} />
         <main className="flex-1 overflow-y-auto px-4 pb-6 pt-2 md:px-8">

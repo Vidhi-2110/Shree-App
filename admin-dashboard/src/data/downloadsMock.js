@@ -75,7 +75,7 @@ export const BUILDERS = {
 
   // No message text, no note, and never who reported it.
   reports: (f, { db }) => db.reportedMessages
-    .filter((r) => inRange(r.reportedAt, f) && marketOk(r.market, f.market))
+    .filter((r) => inRange(r.reportedAt, f) && marketOk(r.market, f.market) && (!f.onlyAssignedTo || r.assignedTo === f.onlyAssignedTo))
     .map(({ id, reason, status, reportedAt, assignedTo, reopened, model, promptFix }) => ({
       id, reported: reportedAt, reason, status, assigned_to: assignedTo ?? '', reopened, model, prompt_fix: promptFix ? 'yes' : 'no',
     })),

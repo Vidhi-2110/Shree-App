@@ -1,11 +1,11 @@
 import { NavLink } from 'react-router'
-import { KeyRound, LogOut, Sparkles, X } from 'lucide-react'
+import { Sparkles, X } from 'lucide-react'
 import { menu } from '../../config/menu.js'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { canAccess } from '../../utils/roles.js'
 
-export default function Sidebar({ open, collapsed, onClose, onChangePassword }) {
-  const { user, logout } = useAuth()
+export default function Sidebar({ open, collapsed, onClose }) {
+  const { user } = useAuth()
   return (
     <>
       {/* Backdrop (mobile only) */}
@@ -54,13 +54,9 @@ export default function Sidebar({ open, collapsed, onClose, onChangePassword }) 
           ))}
         </nav>
 
-        {/* Small links at the bottom */}
+        {/* Who is signed in. Password, profile and log out are in the menu under the avatar. */}
         <div className="shrink-0 px-8 pb-6 pt-3 text-xs text-white/85">
-          <p className="mb-2 truncate text-white/70">{user?.name} · {user?.role}</p>
-          <div className="flex gap-4">
-            <button onClick={onChangePassword} className="flex items-center gap-1 underline-offset-2 hover:text-white hover:underline"><KeyRound size={12} /> Password</button>
-            <button onClick={() => logout()} className="flex items-center gap-1 underline-offset-2 hover:text-white hover:underline"><LogOut size={12} /> Log out</button>
-          </div>
+          <p className="truncate text-white/70">{user?.name} · {user?.role}</p>
         </div>
       </aside>
     </>
