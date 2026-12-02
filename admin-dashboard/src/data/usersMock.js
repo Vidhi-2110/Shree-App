@@ -102,3 +102,17 @@ export function userDetail(users, id) {
     ai: aiUse(u),
   }
 }
+
+// The users who cost the most, for fair use and plan design. Masked emails only; tokens and cost for 30 days and all time.
+export function heaviest(users, n = 20) {
+  return users.filter((u) => u.messages > 0).map((u) => {
+    let m30 = 0
+    for (const [d, c] of perDay(u)) if (d > TODAY - 30) m30 += c
+    const share = m30 / u.messages
+    return {
+      id: u.id, user: maskEmail(u.email), plan: u.plan,
+      input30: Math.round(u.inputTokens * share), output30: Math.round(u.outputTokens * share), cost30d: cost30(u),
+      inputAll: u.inputTokens, outputAll: u.outputTokens, costAll: u.costAll,
+    }
+  }).sort((a, b) => b.costAll - a.costAll).slice(0, n)
+}

@@ -6,14 +6,14 @@ import api from './api.js'
 import { REPORT_OPEN, REPORT_CLOSED } from '../config/reports.js'
 import { DOWNLOAD_LIMIT, DOWNLOAD_REPORTS } from '../config/downloads.js'
 import { BUILDERS, lastDataDay } from '../data/downloadsMock.js'
-import { presetFor, TEAM_ROLES } from '../config/permissions.js'
+import { TEAM_ROLES } from '../config/permissions.js'
 import { toCsv, saveFile } from '../utils/file.js'
 
 import dashboard from '../data/mock/dashboard.json'
 import { buildDashboard } from '../data/dashboardMock.js'
 import aiUsage from '../data/mock/ai-usage.json'
 import { buildAIUsage } from '../data/aiUsageMock.js'
-import { listUsers, userDetail } from '../data/usersMock.js'
+import { listUsers, userDetail, activityGroup, heaviest } from '../data/usersMock.js'
 import { passStatus, listPasses, listPlans, extendPass, givePass, endLivePass, recompute } from '../data/passesMock.js'
 import { buildRevenue } from '../data/revenueMock.js'
 import { buildAWSCost } from '../data/awsCostMock.js'
@@ -25,7 +25,9 @@ import plans from '../data/mock/plans.json'
 import team from '../data/mock/team.json'
 import auditLog from '../data/mock/audit-log.json'
 import settings from '../data/mock/settings.json'
-import auth from '../data/mock/auth.json'
+
+// AWS counts in the profit only once AWS is connected (the AWS Cost screen says when).
+const revenueData = { ...revenue, awsConnected: awsCost.connected }
 
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK !== 'false'
 
@@ -33,12 +35,21 @@ const clone = (x) => structuredClone(x)
 const delay = (ms) => new Promise((r) => setTimeout(r, ms))
 const nextId = (list) => Math.max(0, ...list.map((i) => i.id)) + 1
 
+// Mock only: every team member starts with this password until they set their own from an invite or reset link.
+export const MOCK_PASSWORD = 'ChangeMe-12345'
+const LOCK_AFTER = 5 // failed attempts
+const LOCK_MINUTES = 15
+const CODE_MINUTES = 5
+const randomToken = (prefix) => `${prefix}_${Array.from({ length: 28 }, () => 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 57)]).join('')}`
+const maskMail = (e) => `${e[0]}•••@${e.split('@')[1]}`
+
 // In-memory copies so create/edit/delete work in mock mode
 const db = {
   users: clone(users),
   reportedMessages: clone(reportedMessages),
   plans: clone(plans),
-  team: clone(team),
+  team: clone(team).map((m) => ({ password: MOCK_PASSWORD, ...m })), // mock only: the real backend stores password hashes
+  authState: { fails: {}, codes: {} }, // failed attempts per email, and the 6-digit codes waiting to be used
   downloadLog: [], // times of this session's downloads, for the 20 an hour limit
   auditLog: clone(auditLog),
   settings: clone(settings),
@@ -76,28 +87,104 @@ async function call(mockFn, realFn) {
 }
 
 // ---- Auth ----
-// The sign-in returns the person's role and their permissions (what they may see and change).
-export const login = (email, password) =>
+// Only invited people can sign in: no public sign-up, no public password reset.
+// 1. signIn({ email, password }) checks the password, then a 6-digit code is emailed (5 minutes, used once).
+//    -> { maskedEmail, testCode? }. testCode is only sent by a test server without email, so the page can show it.
+// 2. confirmCode({ email, code }) -> { token, user: { name, email, role, permissions } }
+// Repeated failures lock the account for a while. Every sign-in and failed sign-in is in the audit log.
+export const signIn = ({ email, password }) =>
   call(
     () => {
-      // Mock only: an email starting with viewer, developer or admin signs in with that role, anything else is an owner.
-      const member = db.team.find((m) => m.email.toLowerCase() === email.toLowerCase())
-      const role = member?.role ?? ['viewer', 'developer', 'admin'].find((r) => email.toLowerCase().startsWith(r)) ?? auth.user.role
-      if (member?.status === 'off') throw new Error('This account is turned off. Ask an owner.')
-      addAudit('sign-in', { type: 'team', id: member?.id ?? email }, { who: member?.name ?? auth.user.name })
-      return { ...auth, user: { ...auth.user, name: member?.name ?? auth.user.name, email, role, permissions: member?.permissions ?? presetFor(role) } }
+      const key = email.trim().toLowerCase()
+      const f = db.authState.fails[key] ?? { count: 0, until: 0 }
+      if (f.until > Date.now()) throw new Error(`Too many failed attempts. Try again in ${Math.ceil((f.until - Date.now()) / 6e4)} minutes.`)
+      const m = db.team.find((x) => x.email.toLowerCase() === key)
+      if (!m || m.status === 'off' || !m.password || m.password !== password) {
+        f.count += 1
+        if (f.count >= LOCK_AFTER) { f.until = Date.now() + LOCK_MINUTES * 6e4; f.count = 0 }
+        db.authState.fails[key] = f
+        addAudit('sign-in-failed', { type: 'team', id: m?.id ?? key }, { who: m?.name ?? key })
+        throw new Error('Wrong email or password.')
+      }
+      db.authState.fails[key] = { count: 0, until: 0 }
+      const code = String(100000 + Math.floor(Math.random() * 900000))
+      db.authState.codes[key] = { code, expires: Date.now() + CODE_MINUTES * 6e4, tries: 0 }
+      return { maskedEmail: maskMail(m.email), testCode: code }
     },
-    () => api.post('/auth/login', { email, password }), // -> { token, user: { name, email, role, permissions } }
+    () => api.post('/auth/login', { email, password }),
+  )
+// Sends a fresh code to someone who already passed the password step.
+export const resendCode = ({ email }) =>
+  call(
+    () => {
+      const key = email.trim().toLowerCase()
+      if (!db.authState.codes[key]) throw new Error('Sign in with your password first.')
+      const code = String(100000 + Math.floor(Math.random() * 900000))
+      db.authState.codes[key] = { code, expires: Date.now() + CODE_MINUTES * 6e4, tries: 0 }
+      return { maskedEmail: maskMail(key), testCode: code }
+    },
+    () => api.post('/auth/code/resend', { email }),
+  )
+export const confirmCode = ({ email, code }) =>
+  call(
+    () => {
+      const key = email.trim().toLowerCase()
+      const m = db.team.find((x) => x.email.toLowerCase() === key)
+      const c = db.authState.codes[key]
+      if (!c || c.expires < Date.now()) { delete db.authState.codes[key]; throw new Error('That code has expired. Send a new code.') }
+      if (c.code !== code.trim()) {
+        c.tries += 1
+        addAudit('sign-in-failed', { type: 'team', id: m.id }, { who: m.name })
+        if (c.tries >= LOCK_AFTER) { delete db.authState.codes[key]; throw new Error('Too many wrong codes. Sign in again.') }
+        throw new Error('That code is not right.')
+      }
+      delete db.authState.codes[key] // a code works once
+      m.lastSignIn = new Date().toISOString()
+      addAudit('sign-in', { type: 'team', id: m.id }, { who: m.name })
+      return { token: 'mock-token', user: { name: m.name, email: m.email, role: m.role, permissions: m.permissions } }
+    },
+    () => api.post('/auth/code', { email, code }),
+  )
+// The emailed invite (or reset) link carries the token. Name and a new password of 12+ characters.
+export const setupAccount = ({ token, name, password }) =>
+  call(
+    () => {
+      const m = db.team.find((x) => x.inviteToken && x.inviteToken === token.trim())
+      if (!m) throw new Error('That link is not valid. Ask an owner to send a new one.')
+      if (m.inviteExpires < Date.now()) throw new Error('That link has expired (they last 48 hours). Ask an owner to send a new one.')
+      if (!name.trim()) throw new Error('Enter your name.')
+      if (password.length < 12) throw new Error('The password needs 12 or more characters.')
+      const reset = m.inviteToken.startsWith('rs_')
+      m.name = name.trim(); m.password = password; m.inviteToken = null; m.inviteExpires = null; m.status = 'active'
+      db.authState.fails[m.email.toLowerCase()] = { count: 0, until: 0 }
+      addAudit(reset ? 'set-new-password' : 'accept-invite', { type: 'team', id: m.id }, { who: m.name })
+      return { ok: true }
+    },
+    () => api.post('/auth/setup', { token, name, password }),
   )
 
 // ---- Read-only modules ----
+// Passes running now (live) and passes sold in these dates; users by their last message, as of now. Both follow the market.
 export const getDashboard = (filters = {}) =>
-  call(() => buildDashboard(dashboard, filters), () => api.get('/dashboard', { params: filters }))
+  call(
+    () => {
+      const d = buildDashboard(dashboard, filters)
+      const users = db.users.filter((u) => !filters.market || filters.market === 'all' || u.market.toLowerCase() === filters.market)
+      const payments = users.flatMap((u) => u.payments)
+      const sold = payments.filter((p) => p.paid > 0 && p.status !== 'refunded' && p.when.slice(0, 10) >= d.from && p.when.slice(0, 10) <= d.to).length
+      const running = payments.filter((p) => passStatus(p) === 'live').length
+      d.kpis = d.kpis.map((k) => (k.title === 'Passes running' ? { ...k, value: String(running), sub: `${sold} sold in these dates` } : k))
+      const groups = [['active', 'Active', '≤ 7 days'], ['cooling', 'Cooling', '8–30 days'], ['inactive', 'Inactive', '31–90 days'], ['dormant', 'Dormant', '90+ days'], ['never started', 'Never started', 'under 3 messages']]
+      d.lastMessage = groups.map(([group, label, hint]) => ({ group, label, hint, value: users.filter((u) => activityGroup(u) === group).length }))
+      return d
+    },
+    () => api.get('/dashboard', { params: filters }),
+  )
 export const getAIUsage = (filters = {}) =>
-  call(() => buildAIUsage(aiUsage, filters), () => api.get('/ai-usage', { params: filters }))
+  call(() => ({ ...buildAIUsage(aiUsage, filters), heaviestUsers: heaviest(db.users, 20) }), () => api.get('/ai-usage', { params: filters }))
 // filters = { month: 'YYYY-MM', market: 'all' | 'india' | 'overseas' }
 export const getRevenue = (filters = {}) =>
-  call(() => buildRevenue(revenue, db, filters), () => api.get('/revenue', { params: filters }))
+  call(() => buildRevenue(revenueData, db, filters), () => api.get('/revenue', { params: filters }))
 
 // Costs that are not AI or AWS (tools, marketing...), and the monthly dollar-to-rupee rate.
 const currentUser = () => {
@@ -337,7 +424,8 @@ export const getPasses = (filters = {}) =>
 // ---- Team (owners only; the backend must check) ----
 // member = { id, name, email, role, status: 'active' | 'invited' | 'off', lastSignIn, permissions: { screen: 'none' | 'view' | 'change' } }
 // A role is only a starting point; the permissions decide what the person may use.
-export const getTeam = () => call(() => db.team, () => api.get('/team'))
+const teamView = ({ password, inviteToken, inviteExpires, ...m }) => m // eslint-disable-line no-unused-vars
+export const getTeam = () => call(() => db.team.map(teamView), () => api.get('/team'))
 const teamMember = (id) => db.team.find((x) => x.id === id)
 // data = { email, name, role, permissions }. The email carries a one-time link (48 hours) to choose a password.
 export const inviteMember = ({ email, name, role, permissions }) =>
@@ -345,10 +433,10 @@ export const inviteMember = ({ email, name, role, permissions }) =>
     () => {
       if (!TEAM_ROLES.includes(role)) throw new Error('Choose a role.')
       if (db.team.some((m) => m.email.toLowerCase() === email.toLowerCase())) throw new Error('That email is already on the team.')
-      const member = { id: nextId(db.team), name: name.trim(), email: email.trim(), role, status: 'invited', lastSignIn: null, permissions }
+      const member = { id: nextId(db.team), name: name.trim(), email: email.trim(), role, status: 'invited', lastSignIn: null, permissions, password: null, inviteToken: randomToken('iv'), inviteExpires: Date.now() + 48 * 36e5 }
       db.team.push(member)
       addAudit('invite', { type: 'team', id: member.id }, { changes: fresh({ email: member.email, role }) })
-      return member
+      return { ...teamView(member), testToken: member.inviteToken } // testToken: only a test server without email returns it
     },
     () => api.post('/team/invite', { email, name, role, permissions }),
   )
@@ -382,9 +470,10 @@ export const resetMember = (id) =>
     () => {
       const m = teamMember(id)
       const was = m.status
-      m.status = 'invited'
+      m.status = 'invited'; m.password = null // the old password stops working
+      m.inviteToken = randomToken('rs'); m.inviteExpires = Date.now() + 48 * 36e5
       addAudit('reset-password', { type: 'team', id }, { changes: [{ field: 'status', before: was, after: 'invited' }] })
-      return m
+      return { ...teamView(m), testToken: m.inviteToken }
     },
     () => api.post(`/team/${id}/reset`),
   )
@@ -418,7 +507,7 @@ export async function downloadReport(id, params) {
   await delay(300)
   db.downloadLog = db.downloadLog.filter((t) => Date.now() - t < 36e5)
   if (db.downloadLog.length >= DOWNLOAD_LIMIT) throw new Error(`You have reached ${DOWNLOAD_LIMIT} downloads in the last hour. Try again later.`)
-  const rows = BUILDERS[id](params, { dashboard, aiUsage, revenue, buildRevenue, db })
+  const rows = BUILDERS[id](params, { dashboard, aiUsage, revenue: revenueData, buildRevenue, db })
   if (!rows.length) throw new Error('There is nothing in those dates for this market.')
   db.downloadLog.push(Date.now())
   addAudit('download', { type: 'report file', id }, { changes: fresh({ report: report.name, market: params.market, from: params.from, to: params.to, rows: rows.length }) })
@@ -444,8 +533,22 @@ export const getSettings = () =>
   )
 export const updateProfile = (data) =>
   call(() => Object.assign(db.settings.account.profile, data), () => api.put('/settings/profile', data))
-export const changePassword = (data) =>
-  call(() => ({ ok: true }), () => api.put('/settings/password', data))
+// Under your name: the current password and a new one (12+ characters).
+export const changePassword = ({ currentPassword, newPassword }) =>
+  call(
+    () => {
+      let email = ''
+      try { email = JSON.parse(localStorage.getItem('auth'))?.user?.email ?? '' } catch { /* ignore */ }
+      const m = db.team.find((x) => x.email.toLowerCase() === email.toLowerCase())
+      if (!m) throw new Error('Sign in again first.')
+      if (m.password !== currentPassword) throw new Error('The current password is not right.')
+      if (newPassword.length < 12) throw new Error('The new password needs 12 or more characters.')
+      m.password = newPassword
+      addAudit('change-password', { type: 'team', id: m.id })
+      return { ok: true }
+    },
+    () => api.put('/auth/password', { currentPassword, newPassword }),
+  )
 
 const whole = (v, min, max, name) => {
   const n = Number(v)

@@ -55,13 +55,13 @@ function PermGrid({ value, onChange, disabled }) {
 }
 
 // Invite someone (member = null) or change someone's role and permissions.
-function MemberModal({ member, onClose }) {
+function MemberModal({ member, onClose, onSaved }) {
   const qc = useQueryClient()
   const isNew = !member
   const [f, setF] = useState({ email: '', name: '', role: member?.role ?? 'viewer', permissions: member?.permissions ?? presetFor('viewer') })
   const save = useMutation({
     mutationFn: () => (isNew ? inviteMember(f) : updateMember(member.id, { role: f.role, permissions: f.permissions })),
-    onSuccess: () => { for (const k of ['team', 'audit-log']) qc.invalidateQueries({ queryKey: [k] }); onClose() },
+    onSuccess: (res) => { for (const k of ['team', 'audit-log']) qc.invalidateQueries({ queryKey: [k] }); onSaved?.(res); onClose() },
   })
   const owner = f.role === 'owner'
   const pickRole = (role) => setF({ ...f, role, permissions: presetFor(role) }) // a role is the starting point; adjust below
@@ -101,6 +101,8 @@ export default function Team() {
   const [showOff, setShowOff] = useState(false)
   const [modal, setModal] = useState(null) // 'invite' | member being edited
   const [confirm, setConfirm] = useState(null) // { kind: 'off' | 'reset', member }
+  const [link, setLink] = useState(null) // { name, token }: the invite or reset link, shown only on a test server without email
+  const showLink = (res) => { if (res?.testToken) setLink({ name: res.name, token: res.testToken }) }
 
   const { data, isLoading } = useQuery({ queryKey: ['team'], queryFn: getTeam })
   const rows = (data ?? []).filter((m) => showOff || m.status !== 'off')
@@ -108,7 +110,7 @@ export default function Team() {
 
   const act = useMutation({
     mutationFn: ({ kind, member }) => (kind === 'reset' ? resetMember(member.id) : setMemberOn(member.id, kind === 'on')),
-    onSuccess: () => { refresh(); setConfirm(null) },
+    onSuccess: (res) => { refresh(); setConfirm(null); showLink(res) },
   })
 
   const columns = [
@@ -150,6 +152,14 @@ export default function Team() {
         </div>
       </div>
 
+      {link && (
+        <div role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <p>Test server without email. The one-time link for {link.name} (48 hours):</p>
+          <p className="mt-1 break-all font-mono text-xs">{window.location.origin}/login?token={link.token}</p>
+          <button className="mt-1 text-xs underline" onClick={() => setLink(null)}>Hide</button>
+        </div>
+      )}
+
       <Card>
         <Table columns={columns} rows={rows} loading={isLoading} searchable={false} pageSize={50} emptyTitle="No team members" />
         {act.isError && <p role="alert" className="mt-2 text-sm text-red-600">{act.error.message}</p>}
@@ -159,7 +169,7 @@ export default function Team() {
         </div>
       </Card>
 
-      {modal && <MemberModal key={modal === 'invite' ? 'new' : modal.id} member={modal === 'invite' ? null : modal} onClose={() => setModal(null)} />}
+      {modal && <MemberModal key={modal === 'invite' ? 'new' : modal.id} member={modal === 'invite' ? null : modal} onClose={() => setModal(null)} onSaved={showLink} />}
       <ConfirmModal
         open={!!confirm}
         onClose={() => setConfirm(null)}

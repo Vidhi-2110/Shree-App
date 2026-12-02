@@ -1,7 +1,10 @@
-import { createContext, useContext, useState } from 'react'
-import { login as loginRequest } from '../services/endpoints.js'
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { confirmCode, resendCode, signIn } from '../services/endpoints.js'
 
 const AuthContext = createContext(null)
+
+// The session ends after this long without any activity. (Dev override: localStorage 'shree-idle-ms'.)
+const idleMs = () => Number(localStorage.getItem('shree-idle-ms')) || 30 * 60 * 1000
 
 const load = () => {
   try {
@@ -18,22 +21,37 @@ const load = () => {
 export function AuthProvider({ children }) {
   const [auth, setAuth] = useState(load) // { token, user } or null
 
-  // Throws on failure
-  const login = async (email, password) => {
-    const { token, user } = await loginRequest(email, password)
+  // Step 1: email and password. Resolves { maskedEmail, testCode? } once a 6-digit code has been emailed. Throws on failure.
+  const startSignIn = (email, password) => signIn({ email, password })
+  const sendNewCode = (email) => resendCode({ email })
+  // Step 2: the code from the email. Signs you in. Throws on failure.
+  const finishSignIn = async (email, code) => {
+    const { token, user } = await confirmCode({ email, code })
     const next = { token, user }
     localStorage.setItem('auth', JSON.stringify(next))
     setAuth(next)
   }
 
-  const logout = () => {
+  const logout = useCallback((why) => {
     localStorage.removeItem('auth')
+    if (why === 'idle') { try { sessionStorage.setItem('signedOutIdle', '1') } catch { /* ignore */ } }
     setAuth(null)
-  }
+  }, [])
+
+  // End the session after inactivity.
+  useEffect(() => {
+    if (!auth?.token) return undefined
+    let timer
+    const arm = () => { clearTimeout(timer); timer = setTimeout(() => logout('idle'), idleMs()) }
+    const events = ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart']
+    events.forEach((e) => window.addEventListener(e, arm, { passive: true }))
+    arm()
+    return () => { clearTimeout(timer); events.forEach((e) => window.removeEventListener(e, arm)) }
+  }, [auth?.token, logout])
 
   return (
     <AuthContext.Provider
-      value={{ user: auth?.user, token: auth?.token, isAuthenticated: !!auth?.token, login, logout }}
+      value={{ user: auth?.user, token: auth?.token, isAuthenticated: !!auth?.token, startSignIn, sendNewCode, finishSignIn, logout }}
     >
       {children}
     </AuthContext.Provider>

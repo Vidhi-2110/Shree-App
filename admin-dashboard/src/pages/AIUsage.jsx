@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, CartesianGrid, ResponsiveContainer } from 'recharts'
 import Card from '../components/ui/Card.jsx'
@@ -27,9 +28,11 @@ const purposeColumns = [
 const userColumns = [
   { key: 'user', label: 'User', sortable: true },
   { key: 'plan', label: 'Plan', sortable: true, render: (r) => <Badge tone="blue">{r.plan}</Badge> },
-  { key: 'input', label: 'Input (all)', sortable: true, render: (r) => num(r.input) },
-  { key: 'output', label: 'Output (all)', sortable: true, render: (r) => num(r.output) },
+  { key: 'input30', label: 'Input 30 d', sortable: true, render: (r) => num(r.input30) },
+  { key: 'output30', label: 'Output 30 d', sortable: true, render: (r) => num(r.output30) },
   { key: 'cost30d', label: 'Cost 30 d', sortable: true, render: (r) => usd(r.cost30d) },
+  { key: 'inputAll', label: 'Input all', sortable: true, render: (r) => num(r.inputAll) },
+  { key: 'outputAll', label: 'Output all', sortable: true, render: (r) => num(r.outputAll) },
   { key: 'costAll', label: 'Cost all', sortable: true, render: (r) => usd(r.costAll) },
 ]
 
@@ -53,6 +56,7 @@ function Signal({ label, children }) {
 
 export default function AIUsage() {
   const filters = useFilters()
+  const navigate = useNavigate()
   const { data, isLoading, isFetching } = useQuery({
     queryKey: ['ai-usage', filters.params],
     queryFn: () => getAIUsage(filters.params),
@@ -75,6 +79,7 @@ export default function AIUsage() {
                 <div key={a.label}>
                   <p className="text-xs text-slate-500">{a.label}</p>
                   <p className="mt-0.5 text-lg font-semibold">{a.value}</p>
+                  {a.hint && <p className="text-xs text-slate-400">{a.hint}</p>}
                 </div>
               ))}
             </div>
@@ -102,7 +107,6 @@ export default function AIUsage() {
             <Card title="Quality signals">
               <div className="divide-y divide-slate-100">
                 <Signal label="Replies">{num(data.quality.replies)}</Signal>
-                <Signal label="Avg conversation length">{data.quality.avgLength} msgs</Signal>
                 <Signal label="Fallback model used">{data.quality.fallbackPct}%</Signal>
                 <Signal label="Errors">{data.quality.errorPct}%</Signal>
                 <Signal label="Replies cut at the length cap">{data.quality.cutoffPct}%</Signal>
@@ -127,8 +131,8 @@ export default function AIUsage() {
               nameKey="model" valueKey="messages" format={num} />
           </div>
 
-          <Card title="Heaviest users (for fair use and plans)">
-            <Table columns={userColumns} rows={data.heaviestUsers} searchable={false} />
+          <Card title="Heaviest users: top 20 by cost (for fair use and plans)">
+            <Table columns={userColumns} rows={data.heaviestUsers} searchable={false} pageSize={20} onRowClick={(r) => navigate(`/users/${r.id}`)} />
             <ExportFooter rows={data.heaviestUsers} file="heaviest-users.csv" />
           </Card>
         </>

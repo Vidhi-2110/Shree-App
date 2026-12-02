@@ -1,6 +1,10 @@
 // Audit log actions, in words. The backend writes one entry per sign-in, change and download; nobody can edit or delete them.
 export const AUDIT_ACTIONS = [
   { value: 'sign-in', label: 'Signed in' },
+  { value: 'sign-in-failed', label: 'Failed sign-in' },
+  { value: 'accept-invite', label: 'Accepted the invite' },
+  { value: 'set-new-password', label: 'Set a new password' },
+  { value: 'change-password', label: 'Changed their password' },
   { value: 'open-ticket', label: 'Opened a ticket' },
   { value: 'work-ticket', label: 'Worked on a ticket' },
   { value: 'reopen-ticket', label: 'Reopened a ticket' },

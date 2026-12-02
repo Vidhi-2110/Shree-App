@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import StatCard from '../components/ui/StatCard.jsx'
 import Card from '../components/ui/Card.jsx'
@@ -9,18 +10,25 @@ import { MiniBars, Segments } from '../components/charts/mini.jsx'
 import { getDashboard } from '../services/endpoints.js'
 import { toCsv, saveFile } from '../utils/file.js'
 import { num } from '../utils/format.js'
+import { useAuth } from '../context/AuthContext.jsx'
+import { levelOf } from '../utils/roles.js'
 
 const pct = (v) => (v == null ? '—' : `${v.toFixed(1)}%`)
+// "41.2% (486)": the share of that week's sign-ups who came back, and how many people that is.
+const back = (r, k) => (r[k] == null ? '—' : `${pct(r[k])} (${num(Math.round((r.users * r[k]) / 100))})`)
 const retentionColumns = [
   { key: 'week', label: 'Week' },
   { key: 'users', label: 'Users', sortable: true, render: (r) => num(r.users) },
-  { key: 'day1', label: 'Day 1', sortable: true, render: (r) => pct(r.day1) },
-  { key: 'day7', label: 'Day 7', sortable: true, render: (r) => pct(r.day7) },
-  { key: 'day30', label: 'Day 30', sortable: true, render: (r) => pct(r.day30) },
+  { key: 'day1', label: 'Day 1', sortable: true, render: (r) => back(r, 'day1') },
+  { key: 'day7', label: 'Day 7', sortable: true, render: (r) => back(r, 'day7') },
+  { key: 'day30', label: 'Day 30', sortable: true, render: (r) => back(r, 'day30') },
 ]
 
 export default function Dashboard() {
   const filters = useFilters()
+  const navigate = useNavigate()
+  const { user } = useAuth()
+  const seesRevenue = levelOf(user, 'revenue') !== 'none' // the profit tile needs Revenue: view
   const { data, isLoading, isFetching } = useQuery({
     queryKey: ['dashboard', filters.params],
     queryFn: () => getDashboard(filters.params),
@@ -34,7 +42,7 @@ export default function Dashboard() {
       {isLoading ? <Loader /> : (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-            {data.kpis.map((k) => <StatCard key={k.title} {...k} />)}
+            {data.kpis.filter((k) => seesRevenue || k.title !== 'Profit this month').map((k) => <StatCard key={k.title} {...k} />)}
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -45,8 +53,9 @@ export default function Dashboard() {
           </div>
 
           <Card title="Users by last message">
-            <p className="mb-3 text-xs text-slate-500">As of now (not the dates above).</p>
-            <Segments items={data.lastMessage} />
+            <p className="mb-3 text-xs text-slate-500">As of now (not the dates above). Click a group to see its users.</p>
+            <Segments items={data.lastMessage}
+              onSelect={(g) => navigate(`/users?group=${encodeURIComponent(g.group)}${filters.market !== 'all' ? `&market=${filters.market}` : ''}`)} />
           </Card>
 
           <div className="grid gap-4 lg:grid-cols-3">

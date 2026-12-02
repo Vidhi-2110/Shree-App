@@ -38,17 +38,18 @@ export function buildDashboard(raw, { market = 'all', range, from, to } = {}) {
 
   return {
     asOf: last,
+    from, to, // the dates the tiles and charts cover
     kpis: [
       { title: 'Total users', value: num(total), sub: split('users') },
       { title: 'New sign-ups', value: num(sum(days.map((d) => d.signups))), sub: 'in these dates' },
       { title: 'Daily active users', value: num(today.dau), sub: 'on the last day' },
       { title: 'Monthly active users', value: num(t('mau')), sub: split('mau') },
       { title: 'Messages today', value: num(today.messages), sub: 'on the last day' },
-      { title: 'Messages / active user', value: today.dau ? (today.messages / today.dau).toFixed(1) : '—', sub: 'today' },
+      { title: 'Messages per active user', value: today.dau ? (today.messages / today.dau).toFixed(1) : '—', sub: 'today' },
       { title: 'Avg session', value: `${(sum(keys.map((k) => raw.totals[k].avgSession)) / keys.length).toFixed(1)} min`, sub: 'in these dates' },
       { title: 'AI cost today', value: usd(today.aiCost, 2), sub: 'on the last day' },
-      { title: 'AI cost / active user', value: today.dau ? usd(today.aiCost / today.dau) : '—', sub: 'today' },
-      { title: 'Paid users', value: num(t('paid')), sub: split('paid') },
+      { title: 'AI cost per active user', value: today.dau ? usd(today.aiCost / today.dau) : '—', sub: 'today' },
+      { title: 'Passes running', value: '—', sub: '' }, // filled in from the passes by the caller
       { title: 'Profit this month', value: inr(profit), sub: `margin ${t('revenue') ? Math.round((profit / t('revenue')) * 1000) / 10 : 0}%`, negative: profit < 0 },
     ],
     charts: {

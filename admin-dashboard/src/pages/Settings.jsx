@@ -5,7 +5,7 @@ import Button from '../components/ui/Button.jsx'
 import Modal from '../components/ui/Modal.jsx'
 import Loader from '../components/ui/Loader.jsx'
 import { Input, Textarea } from '../components/ui/Input.jsx'
-import { changePassword, getSettings, publishTerms, saveSetting, updateProfile } from '../services/endpoints.js'
+import { getSettings, publishTerms, saveSetting, updateProfile } from '../services/endpoints.js'
 import { markdownToHtml } from '../utils/markdown.js'
 import { dateTime, num } from '../utils/format.js'
 import { canChange } from '../utils/roles.js'
@@ -207,36 +207,15 @@ function SaveStatus({ m }) {
 function AccountForms({ profile }) {
   const [form, setForm] = useState(profile)
   const saveProfile = useSave(updateProfile)
-  const [pw, setPw] = useState({ current: '', next: '', confirm: '' })
-  const [pwError, setPwError] = useState('')
-  const savePw = useSave(() => changePassword({ currentPassword: pw.current, newPassword: pw.next }))
-  const setPwField = (k) => (e) => setPw({ ...pw, [k]: e.target.value })
-  const submitPw = (e) => {
-    e.preventDefault()
-    if (pw.next.length < 8) return setPwError('New password must be at least 8 characters.')
-    if (pw.next !== pw.confirm) return setPwError('Passwords do not match.')
-    setPwError('')
-    savePw.mutate(undefined, { onSuccess: () => setPw({ current: '', next: '', confirm: '' }) })
-  }
   return (
-    <>
-      <Card title="Profile">
-        <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveProfile.mutate(form) }}>
-          <Input label="Name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-          <Input label="Email" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
-          <div className="flex items-center gap-3"><Button type="submit" disabled={saveProfile.isPending}>Save</Button><SaveStatus m={saveProfile} /></div>
-        </form>
-      </Card>
-      <Card title="Change password">
-        <form className="space-y-3" onSubmit={submitPw}>
-          <Input label="Current password" type="password" required value={pw.current} onChange={setPwField('current')} />
-          <Input label="New password" type="password" required value={pw.next} onChange={setPwField('next')} />
-          <Input label="Confirm new password" type="password" required value={pw.confirm} onChange={setPwField('confirm')} />
-          {pwError && <p className="text-sm text-red-600" role="alert">{pwError}</p>}
-          <div className="flex items-center gap-3"><Button type="submit" disabled={savePw.isPending}>Update password</Button>{!pwError && <SaveStatus m={savePw} />}</div>
-        </form>
-      </Card>
-    </>
+    <Card title="Profile">
+      <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); saveProfile.mutate(form) }}>
+        <Input label="Name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+        <Input label="Email" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+        <div className="flex items-center gap-3"><Button type="submit" disabled={saveProfile.isPending}>Save</Button><SaveStatus m={saveProfile} /></div>
+        <p className="text-xs text-slate-500">To change your password, open the menu under your name at the top right.</p>
+      </form>
+    </Card>
   )
 }
 

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import Card from '../components/ui/Card.jsx'
 import Table from '../components/ui/Table.jsx'
@@ -38,9 +38,11 @@ const columns = [
 
 export default function Users() {
   const navigate = useNavigate()
-  const [market, setMarket] = useState('all')
-  const [draft, setDraft] = useState(empty)
-  const [applied, setApplied] = useState(empty)
+  const [sp] = useSearchParams() // e.g. /users?group=active&market=india, from the Dashboard
+  const start = { ...empty, group: GROUPS.includes(sp.get('group')) ? sp.get('group') : '' }
+  const [market, setMarket] = useState(['india', 'overseas'].includes(sp.get('market')) ? sp.get('market') : 'all')
+  const [draft, setDraft] = useState(start)
+  const [applied, setApplied] = useState(start)
   const set = (k) => (e) => setDraft({ ...draft, [k]: e.target.value })
 
   const params = { ...applied, market }

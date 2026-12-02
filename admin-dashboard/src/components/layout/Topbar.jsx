@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router'
-import { Bell, LogOut, Menu, Search } from 'lucide-react'
+import { Bell, KeyRound, LogOut, Menu, Search } from 'lucide-react'
 import { menu } from '../../config/menu.js'
 import { useAuth } from '../../context/AuthContext.jsx'
+import ChangePasswordModal from '../ChangePasswordModal.jsx'
 
 export default function Topbar({ onMenuClick }) {
   const { user, logout } = useAuth()
   const { pathname } = useLocation()
   const [userMenuOpen, setUserMenuOpen] = useState(false)
+  const [pwOpen, setPwOpen] = useState(false)
   const userMenuRef = useRef(null)
 
   const title = menu.find((m) => m.path === pathname || (m.path !== '/' && pathname.startsWith(`${m.path}/`)))?.label ?? ''
@@ -53,13 +55,19 @@ export default function Topbar({ onMenuClick }) {
             {initial}
           </button>
           {userMenuOpen && (
-            <div className="absolute right-0 mt-2 w-48 rounded-md border border-slate-200 bg-white py-1 shadow-lg">
+            <div className="absolute right-0 mt-2 w-56 rounded-md border border-slate-200 bg-white py-1 shadow-lg">
               <div className="border-b border-slate-100 px-3 py-2">
                 <p className="text-sm font-medium">{user?.name}</p>
-                <p className="truncate text-xs text-slate-500">{user?.email}</p>
+                <p className="truncate text-xs text-slate-500">{user?.role} · {user?.email}</p>
               </div>
               <button
-                onClick={logout}
+                onClick={() => { setUserMenuOpen(false); setPwOpen(true) }}
+                className="flex w-full items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+              >
+                <KeyRound size={16} /> Change password
+              </button>
+              <button
+                onClick={() => logout()}
                 className="flex w-full items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
               >
                 <LogOut size={16} /> Log out
@@ -68,6 +76,7 @@ export default function Topbar({ onMenuClick }) {
           )}
         </div>
       </div>
+      <ChangePasswordModal open={pwOpen} onClose={() => setPwOpen(false)} />
     </header>
   )
 }
