@@ -176,7 +176,7 @@ export default function UserDetail() {
       </Card>
 
       <Card title="AI use and cost to us">
-        <div className="mb-3 flex flex-wrap gap-2">
+        <div className="chip-group mb-3">
           {PERIODS.map(([k, l]) => <Chip key={k} active={period === k} onClick={() => setPeriod(k)}>{l}</Chip>)}
         </div>
         <MiniBars title={`Cost per day · ${periodLabel}`} data={aiDaily} format={usd} height="h-36" />

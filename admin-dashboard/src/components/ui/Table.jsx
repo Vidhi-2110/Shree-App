@@ -54,13 +54,13 @@ export default function Table({
       )}
 
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-slate-200 text-slate-500">
+        <table className="w-full border-separate border-spacing-y-2 text-left text-sm">
+          <thead className="text-slate-400">
             <tr>
               {columns.map((c) => (
-                <th key={c.key} className="px-3 py-2 font-medium">
+                <th key={c.key} className="bg-[#efe9f7] px-2.5 py-3 text-[11px] font-semibold uppercase tracking-wide first:rounded-l-2xl last:rounded-r-2xl">
                   {c.sortable ? (
-                    <button onClick={() => toggleSort(c.key)} className="flex items-center gap-1 hover:text-slate-900">
+                    <button onClick={() => toggleSort(c.key)} className="flex items-center gap-1 uppercase hover:text-slate-700">
                       {c.label}
                       {sort.key === c.key && (sort.dir === 'asc' ? <ChevronUp size={14} /> : <ChevronDown size={14} />)}
                     </button>
@@ -71,10 +71,12 @@ export default function Table({
           </thead>
           <tbody>
             {visible.map((row, i) => (
-              <tr key={row.id ?? i} onClick={onRowClick ? () => onRowClick(row) : undefined}
-                className={`border-b border-slate-100 last:border-0 ${onRowClick ? 'cursor-pointer hover:bg-slate-50' : ''}`}>
+              <tr key={row.id ?? i} onClick={onRowClick ? () => onRowClick(row) : undefined} className={`group ${onRowClick ? 'cursor-pointer' : ''}`}>
                 {columns.map((c) => (
-                  <td key={c.key} className="px-3 py-2">{c.render ? c.render(row) : row[c.key]}</td>
+                  <td key={c.key}
+                    className={`border-y border-[#f0eaf7] bg-white px-2.5 py-3.5 transition-colors first:rounded-l-2xl first:border-l last:rounded-r-2xl last:border-r ${onRowClick ? 'group-hover:border-[#d9cff0] group-hover:bg-[#f3eefb]' : 'group-hover:bg-[#faf8fd]'}`}>
+                    {c.render ? c.render(row) : row[c.key]}
+                  </td>
                 ))}
               </tr>
             ))}
@@ -89,20 +91,26 @@ export default function Table({
         )}
       </div>
 
-      {sorted.length > pageSize && (
-        <div className="flex items-center justify-between text-sm text-slate-500">
-          <span>{sorted.length} results</span>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setPage(current - 1)} disabled={current === 1}
-              className="rounded border border-slate-300 px-2 py-1 disabled:opacity-40"
-            >Prev</button>
-            <span>Page {current} of {pages}</span>
-            <button
-              onClick={() => setPage(current + 1)} disabled={current === pages}
-              className="rounded border border-slate-300 px-2 py-1 disabled:opacity-40"
-            >Next</button>
-          </div>
+      {sorted.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span>Showing {(current - 1) * pageSize + 1}–{Math.min(current * pageSize, sorted.length)} of {sorted.length}</span>
+          {pages > 1 && (
+            <div className="flex items-center gap-1">
+              <button onClick={() => setPage(current - 1)} disabled={current === 1} aria-label="Previous page"
+                className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-slate-100 disabled:opacity-30">‹</button>
+              {Array.from({ length: pages }, (_, n) => n + 1)
+                .filter((n) => n === 1 || n === pages || Math.abs(n - current) <= 1)
+                .flatMap((n, idx, arr) => (idx > 0 && n - arr[idx - 1] > 1 ? ['…', n] : [n]))
+                .map((n, idx) => (n === '…'
+                  ? <span key={`gap${idx}`} className="px-1">…</span>
+                  : (
+                    <button key={n} onClick={() => setPage(n)} aria-current={n === current ? 'page' : undefined}
+                      className={`flex h-7 w-7 items-center justify-center rounded-full ${n === current ? 'bg-brand-navy font-semibold text-white' : 'hover:bg-slate-100'}`}>{n}</button>
+                  )))}
+              <button onClick={() => setPage(current + 1)} disabled={current === pages} aria-label="Next page"
+                className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-slate-100 disabled:opacity-30">›</button>
+            </div>
+          )}
         </div>
       )}
     </div>

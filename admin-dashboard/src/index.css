@@ -1,1 +1,51 @@
 @import "tailwindcss";
+
+/* Pastel look: lilac, rose, sky, mint and butter on a soft lavender page, with dark navy for the strong pills and buttons.
+   The "indigo" scale is remapped to lilac so every existing link, spinner and focus ring follows it. */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-indigo-50: #f6f3fb;
+  --color-indigo-100: #ece6f7;
+  --color-indigo-200: #dbd0ef;
+  --color-indigo-300: #c5b6e4;
+  --color-indigo-400: #ad9bd7;
+  --color-indigo-500: #9783ca;
+  --color-indigo-600: #8873c6;
+  --color-indigo-700: #7059b0;
+  --color-indigo-800: #594890;
+  --color-indigo-900: #3f3468;
+
+  /* Palette taken from the design */
+  --color-brand-pink: #e8a3bf;
+  --color-brand-purple: #a597d3;
+  --color-brand-sky: #a9c7e8;
+  --color-brand-amber: #f2d894;
+  --color-brand-mint: #9fd4bd;
+  --color-brand-peach: #f0b997;
+  /* Deeper versions of the same colours, for text, icons and the last (highlighted) bar of a chart */
+  --color-brand-pink-strong: #d9789f;
+  --color-brand-purple-strong: #8873c6;
+  --color-brand-sky-strong: #6a9ad4;
+  --color-brand-mint-strong: #5eb08f;
+  --color-brand-amber-strong: #e0b351;
+  --color-brand-navy: #1f2147;
+
+  --color-page: #ece3f2;
+  --color-surface: #f6f1fa; /* the panel: header, page area */
+
+  --shadow-card: 0 6px 24px rgba(120, 100, 170, 0.1);
+}
+
+body {
+  background: linear-gradient(135deg, #ead8ec 0%, #eee7f6 50%, #e3e8f6 100%) fixed;
+  color: #3a3d5c;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A group of tabs: a soft white capsule with the chosen one as a navy pill. */
+.chip-group {
+  display: inline-flex; align-items: center; gap: 0.125rem; padding: 0.25rem; border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.75); box-shadow: 0 1px 4px rgba(90, 70, 150, 0.08);
+}

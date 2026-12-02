@@ -103,7 +103,7 @@ export default function RevenueProfit() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <div className="flex gap-2">
+        <div className="chip-group">
           {MARKETS.map(([v, l]) => <Chip key={v} active={market === v} onClick={() => setMarket(v)}>{l}</Chip>)}
         </div>
         <label className="flex items-center gap-2 text-sm text-slate-500">
@@ -164,7 +164,7 @@ export default function RevenueProfit() {
               <YAxis tickFormatter={compact} />
               <Tooltip formatter={(v) => inr(v)} />
               <Legend />
-              <Bar dataKey="netRevenue" name="Net revenue" fill="#6366f1" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="netRevenue" name="Net revenue" fill="#a597d3" radius={[3, 3, 0, 0]} />
               <Line dataKey="profit" name="Profit" stroke="#16a34a" strokeWidth={2} dot={false} />
             </ComposedChart>
           </ResponsiveContainer>

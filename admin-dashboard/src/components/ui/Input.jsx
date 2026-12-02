@@ -1,4 +1,4 @@
-const base = 'w-full rounded-md border border-slate-300 px-3 py-2 text-sm'
+const base = 'w-full rounded-xl border border-[#e2d9ef] bg-white px-3.5 py-2.5 text-sm text-slate-700 outline-none transition focus:border-brand-purple focus:ring-2 focus:ring-brand-purple/20'
 
 export function Input({ label, className = '', ...props }) {
   return (

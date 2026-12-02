@@ -1,9 +1,12 @@
+// Soft pastel pills: a light background with a deeper text colour. (Names are kept; gray is the neutral one.)
 const tones = {
-  gray: 'bg-slate-100 text-slate-700',
-  green: 'bg-green-100 text-green-700',
-  red: 'bg-red-100 text-red-700',
-  yellow: 'bg-yellow-100 text-yellow-700',
-  blue: 'bg-blue-100 text-blue-700',
+  gray: { background: '#eceaf3', color: '#6b6e8a' },
+  green: { background: '#d7efe4', color: '#2f8a63' },
+  red: { background: '#fbdde5', color: '#c9446a' },
+  yellow: { background: '#fbeecb', color: '#a47b17' },
+  blue: { background: '#dbe9f7', color: '#3d72aa' },
+  purple: { background: '#e5def5', color: '#6b58b0' },
+  pink: { background: '#f8dbe7', color: '#c3567f' },
 }
 
 // Common status labels -> tone. Add new statuses here.
@@ -44,5 +47,5 @@ const statusTones = {
 export default function Badge({ status, tone, children }) {
   const label = children ?? status
   const t = tone ?? statusTones[String(status ?? '').toLowerCase()] ?? 'gray'
-  return <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${tones[t]}`}>{label}</span>
+  return <span style={tones[t]} className="inline-block whitespace-nowrap rounded-full px-3 py-0.5 text-[11px] font-semibold">{label}</span>
 }

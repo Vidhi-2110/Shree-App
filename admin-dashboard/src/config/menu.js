@@ -24,7 +24,7 @@ export const menu = [
   { label: 'Dashboard',         path: '/',                  icon: LayoutDashboard, component: Dashboard, screen: 'dashboard' },
   { label: 'AI Usage',          path: '/ai-usage',          icon: Bot,             component: AIUsage, screen: 'ai-usage' },
   { label: 'Revenue & Profit',  path: '/revenue',           icon: IndianRupee,     component: RevenueProfit, screen: 'revenue' },
-  { label: 'Users',             path: '/users',             icon: UserRound,       component: UsersPage, screen: 'users', detail: { path: ':id', component: UserDetail } },
+  { label: 'Users',             path: '/users',             icon: UserRound,       component: UsersPage, screen: 'users', detail: { path: ':id', label: 'User details', component: UserDetail } },
   { label: 'AWS Cost',          path: '/aws-cost',          icon: Cloud,           component: AWSCost, screen: 'revenue' },
   { label: 'Plans & Passes',    path: '/plans',             icon: Tag,             component: PlansPasses, screen: 'plans' },
   { label: 'Reported Messages', path: '/reported-messages', icon: Flag,            component: ReportedMessages, screen: 'reports' },

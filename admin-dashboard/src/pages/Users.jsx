@@ -24,8 +24,8 @@ const empty = { q: '', group: '', status: '', gender: '', plan: '', from: '', to
 
 const columns = [
   { key: 'email', label: 'User', sortable: true },
-  { key: 'signedUp', label: 'Signed up', sortable: true, render: (r) => dateOnly(r.signedUp) },
-  { key: 'lastActive', label: 'Last active', sortable: true, render: (r) => (r.lastActive ? dateTime(r.lastActive) : '—') },
+  { key: 'signedUp', label: 'Signed up', sortable: true, render: (r) => <span className="whitespace-nowrap">{dateOnly(r.signedUp)}</span> },
+  { key: 'lastActive', label: 'Last active', sortable: true, render: (r) => <span className="whitespace-nowrap">{r.lastActive ? dateTime(r.lastActive) : '—'}</span> },
   { key: 'activity', label: 'Activity', sortable: true },
   { key: 'plan', label: 'Plan', sortable: true, render: (r) => <Badge tone="blue">{r.plan}</Badge> },
   { key: 'messages', label: 'Messages', sortable: true, render: (r) => num(r.messages) },
@@ -55,7 +55,7 @@ export default function Users() {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-end gap-2">
+      <div className="chip-group">
         {MARKETS.map(([v, l]) => <Chip key={v} active={market === v} onClick={() => setMarket(v)}>{l}</Chip>)}
       </div>
 

@@ -96,7 +96,7 @@ export default function AIUsage() {
                       <YAxis tickFormatter={compact} />
                       <Tooltip labelFormatter={dayLabel} formatter={(v) => num(v)} />
                       <Legend />
-                      <Bar dataKey="uncached" name="Input (not cached)" stackId="t" fill="#6366f1" />
+                      <Bar dataKey="uncached" name="Input (not cached)" stackId="t" fill="#a597d3" />
                       <Bar dataKey="cached" name="Cached input" stackId="t" fill="#10b981" />
                       <Bar dataKey="output" name="Output" stackId="t" fill="#f59e0b" />
                     </BarChart>

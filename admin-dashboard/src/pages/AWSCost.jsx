@@ -15,7 +15,7 @@ import { getAWSCost, updateAWSBudget } from '../services/endpoints.js'
 import { toCsv, saveFile } from '../utils/file.js'
 import { canChange } from '../utils/roles.js'
 
-const COLORS = ['#6366f1', '#ec4899', '#f59e0b', '#10b981', '#3b82f6', '#a855f7', '#94a3b8', '#78716c']
+const COLORS = ['#a597d3', '#e8a3bf', '#f2d894', '#9fd4bd', '#a9c7e8', '#f0b997', '#c9c0d8', '#b7b2c4']
 const ENVS = [['production', 'Production'], ['staging', 'Staging']]
 const usd = (v) => `$${Number(v).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
@@ -68,7 +68,7 @@ export default function AWSCost() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <div className="flex gap-2">
+        <div className="chip-group">
           {ENVS.map(([v, l]) => <Chip key={v} active={env === v} onClick={() => setEnv(v)}>{l}</Chip>)}
         </div>
         <label className="flex items-center gap-2 text-sm text-slate-500">

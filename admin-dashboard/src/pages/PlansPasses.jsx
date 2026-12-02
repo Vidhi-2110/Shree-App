@@ -111,7 +111,7 @@ function PlansTab({ market, canChange, creating, setCreating }) {
   const columns = [
     {
       key: 'name', label: 'Plan', sortable: true,
-      render: (p) => (<span className="whitespace-nowrap">{p.name} <span className="text-slate-400">({p.code})</span></span>),
+      render: (p) => (<div className="leading-tight"><span className="whitespace-nowrap">{p.name}</span><span className="block text-xs text-slate-400">{p.code}</span></div>),
     },
     { key: 'status', label: 'Status', sortable: true, render: (p) => <Badge status={p.status} /> },
     { key: 'inApp', label: 'In app', render: (p) => <Badge status={p.inApp ? 'shown' : 'hidden'} /> },
@@ -277,10 +277,10 @@ export default function PlansPasses() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-end gap-3">
-        <div className="flex gap-2">{[['plans', 'Plans'], ['passes', 'Passes']].map(([v, l]) => <Chip key={v} active={tab === v} onClick={() => setTab(v)}>{l}</Chip>)}</div>
-        <div className="flex gap-2">{MARKETS.map(([v, l]) => <Chip key={v} active={market === v} onClick={() => setMarket(v)}>{l}</Chip>)}</div>
-        {tab === 'plans' && canChange && <Button onClick={() => setCreating(true)}>New plan</Button>}
+      <div className="flex flex-wrap items-center justify-start gap-3">
+        <div className="chip-group">{[['plans', 'Plans'], ['passes', 'Passes']].map(([v, l]) => <Chip key={v} active={tab === v} onClick={() => setTab(v)}>{l}</Chip>)}</div>
+        <div className="chip-group">{MARKETS.map(([v, l]) => <Chip key={v} active={market === v} onClick={() => setMarket(v)}>{l}</Chip>)}</div>
+        {tab === 'plans' && canChange && <Button className="ml-auto" onClick={() => setCreating(true)}>New plan</Button>}
       </div>
       {tab === 'plans'
         ? <PlansTab market={market} canChange={canChange} creating={creating} setCreating={setCreating} />

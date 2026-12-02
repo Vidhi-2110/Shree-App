@@ -1,25 +1,27 @@
 // Compact charts shared by Dashboard and AI Usage.
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
+import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import Card from '../ui/Card.jsx'
 import { num } from '../../utils/format.js'
 
-const BAR_COLORS = ['bg-indigo-500', 'bg-emerald-500', 'bg-amber-400', 'bg-rose-400', 'bg-slate-400']
+export const SEGMENT_COLORS = ['bg-brand-pink', 'bg-brand-purple', 'bg-brand-sky', 'bg-brand-amber', 'bg-[#c9c0d8]']
 
 export const dayLabel = (iso) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 
-// Simple one-series bar chart. data: [{ date, value }]
-export function MiniBars({ title, data, format = num, height = 'h-32', note = true }) {
+// Simple one-series bar chart. data: [{ date, value }]. Bars are a soft colour; the last one is the deeper colour.
+// color / strong: the two hex colours. note: the small line under the title.
+export function MiniBars({ title, data, format = num, height = 'h-32', note = true, color = '#c4b8e6', strong = '#8f7bc4' }) {
   const max = Math.max(0, ...data.map((d) => d.value))
   return (
-    <Card title={title}>
-      {note && <p className="-mt-2 mb-2 text-xs text-slate-500">most in a day: {format(max)}</p>}
+    <Card title={title} subtitle={note ? `most in a day: ${format(max)}` : undefined}>
       <div className={height}>
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} margin={{ top: 0, right: 0, left: 0, bottom: 0 }}>
-            <XAxis dataKey="date" tickFormatter={dayLabel} tick={{ fontSize: 10 }} interval="preserveStartEnd" tickLine={false} />
+          <BarChart data={data} margin={{ top: 0, right: 0, left: 0, bottom: 0 }} barCategoryGap="18%">
+            <XAxis dataKey="date" tickFormatter={dayLabel} tick={{ fontSize: 10, fill: '#9aa0b8' }} interval="preserveStartEnd" tickLine={false} axisLine={false} />
             <YAxis hide domain={[0, 'auto']} />
-            <Tooltip labelFormatter={dayLabel} formatter={(v) => format(v)} />
-            <Bar dataKey="value" fill="#6366f1" radius={[2, 2, 0, 0]} />
+            <Tooltip labelFormatter={dayLabel} formatter={(v) => format(v)} cursor={{ fill: 'rgba(165,151,211,0.12)' }} />
+            <Bar dataKey="value" radius={[3, 3, 0, 0]} isAnimationActive={false}>
+              {data.map((d, i) => <Cell key={d.date ?? i} fill={i === data.length - 1 ? strong : color} />)}
+            </Bar>
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -29,22 +31,24 @@ export function MiniBars({ title, data, format = num, height = 'h-32', note = tr
 
 // Stacked horizontal bar + legend. items: [{ label, value, hint? }]
 // onSelect(item): makes each segment and legend entry clickable (for example to open a filtered list).
-export function Segments({ items, suffix = '', onSelect }) {
+// colors: Tailwind background classes, one per item (defaults to the pastel set).
+export function Segments({ items, suffix = '', onSelect, colors = SEGMENT_COLORS }) {
   const total = items.reduce((a, b) => a + b.value, 0) || 1
   const Tag = onSelect ? 'button' : 'div'
   const act = (s) => (onSelect ? { type: 'button', onClick: () => onSelect(s) } : {})
+  const color = (i) => colors[i % colors.length]
   return (
     <>
-      <div className="flex h-5 overflow-hidden rounded-full bg-slate-100">
+      <div className="flex h-6 gap-0.5 overflow-hidden rounded-full bg-slate-100">
         {items.map((s, i) => (
-          <Tag key={s.label} {...act(s)} className={`${BAR_COLORS[i % BAR_COLORS.length]} ${onSelect ? 'cursor-pointer hover:brightness-110' : ''}`}
+          <Tag key={s.label} {...act(s)} className={`${color(i)} ${onSelect ? 'cursor-pointer hover:brightness-95' : ''}`}
             style={{ width: `${(s.value / total) * 100}%` }} title={`${s.label}: ${num(s.value)}`} aria-label={`${s.label}: ${num(s.value)}`} />
         ))}
       </div>
-      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
+      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-slate-500">
         {items.map((s, i) => (
-          <Tag key={s.label} {...act(s)} className={`flex items-center gap-1.5 ${onSelect ? 'cursor-pointer hover:text-slate-900 hover:underline' : ''}`}>
-            <span className={`h-2.5 w-2.5 rounded-sm ${BAR_COLORS[i % BAR_COLORS.length]}`} />
+          <Tag key={s.label} {...act(s)} className={`flex items-center gap-1.5 ${onSelect ? 'cursor-pointer hover:text-brand-navy hover:underline' : ''}`}>
+            <span className={`h-2.5 w-2.5 rounded-full ${color(i)}`} />
             {s.label}{s.hint ? ` ${s.hint}` : ''} · {num(s.value)}{suffix}
           </Tag>
         ))}

@@ -56,14 +56,14 @@ export default function Downloads() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
-        <div className="flex gap-2">{MARKETS.map(([v, l]) => <Chip key={v} active={market === v} onClick={() => setMarket(v)}>{l}</Chip>)}</div>
-        <div className="flex gap-2">{RANGES.map(([v, l]) => <Chip key={v} active={range === v} onClick={() => setRange(v)}>{l}</Chip>)}</div>
+      <div className="flex flex-wrap items-center justify-start gap-x-4 gap-y-2">
+        <div className="chip-group">{MARKETS.map(([v, l]) => <Chip key={v} active={market === v} onClick={() => setMarket(v)}>{l}</Chip>)}</div>
+        <div className="chip-group">{RANGES.map(([v, l]) => <Chip key={v} active={range === v} onClick={() => setRange(v)}>{l}</Chip>)}</div>
         <form className="flex items-center gap-2 text-sm text-slate-500" onSubmit={(e) => { e.preventDefault(); if (custom.from && custom.to) { setApplied(custom); setRange('custom') } }}>
           or
-          <input type="date" aria-label="From" max={info.through} value={custom.from} onChange={(e) => setCustom({ ...custom, from: e.target.value })} className="rounded-md border border-slate-300 px-2 py-1 text-slate-700" />
+          <input type="date" aria-label="From" max={info.through} value={custom.from} onChange={(e) => setCustom({ ...custom, from: e.target.value })} className="rounded-xl border-0 bg-white px-3 py-2 text-sm text-slate-600 shadow-sm" />
           to
-          <input type="date" aria-label="To" max={info.through} value={custom.to} onChange={(e) => setCustom({ ...custom, to: e.target.value })} className="rounded-md border border-slate-300 px-2 py-1 text-slate-700" />
+          <input type="date" aria-label="To" max={info.through} value={custom.to} onChange={(e) => setCustom({ ...custom, to: e.target.value })} className="rounded-xl border-0 bg-white px-3 py-2 text-sm text-slate-600 shadow-sm" />
           <Button type="submit" variant="secondary" disabled={!custom.from || !custom.to || custom.from > custom.to}>Show</Button>
         </form>
       </div>

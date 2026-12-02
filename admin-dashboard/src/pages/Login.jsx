@@ -7,7 +7,7 @@ import { MOCK_PASSWORD, USE_MOCK, setupAccount } from '../services/endpoints.js'
 const field =
   'w-full rounded-lg bg-slate-100/80 px-4 py-3 text-sm text-slate-800 outline-none ring-1 ring-transparent placeholder:text-slate-400 focus:bg-white focus:ring-indigo-300'
 const primary =
-  'w-full rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 py-3 text-sm font-medium text-white shadow-md shadow-indigo-300/50 transition hover:brightness-105 disabled:opacity-60'
+  'w-full rounded-lg bg-brand-navy py-3 text-sm font-medium text-white shadow-md shadow-pink-300/50 transition hover:brightness-105 disabled:opacity-60'
 const linkBtn = 'text-sm text-indigo-600 hover:underline'
 
 function PasswordInput({ value, onChange, placeholder, autoComplete, minLength }) {
@@ -79,19 +79,19 @@ export default function Login() {
   }[mode]
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-white via-sky-50 to-blue-200">
+    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-white via-pink-50 to-purple-200">
       {/* Soft background glows and wave */}
-      <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-sky-200/50 blur-3xl" />
-      <div className="pointer-events-none absolute -right-20 bottom-0 h-[28rem] w-[28rem] rounded-full bg-indigo-300/50 blur-3xl" />
+      <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-pink-200/50 blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 bottom-0 h-[28rem] w-[28rem] rounded-full bg-purple-300/50 blur-3xl" />
       <svg
         className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 w-full"
         viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"
       >
         <defs>
           <linearGradient id="wave" x1="0" x2="1">
-            <stop offset="0" stopColor="#bfdbfe" stopOpacity="0.1" />
-            <stop offset="0.6" stopColor="#a5b4fc" stopOpacity="0.55" />
-            <stop offset="1" stopColor="#818cf8" stopOpacity="0.5" />
+            <stop offset="0" stopColor="#fbcfe8" stopOpacity="0.1" />
+            <stop offset="0.6" stopColor="#d8b4fe" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#c084fc" stopOpacity="0.5" />
           </linearGradient>
         </defs>
         <path d="M0 260 C 300 120 600 360 900 230 S 1300 120 1440 200 V400 H0 Z" fill="url(#wave)" />
@@ -107,14 +107,14 @@ export default function Login() {
         {/* Big wordmark (desktop) */}
         <div className="hidden lg:block">
           <p className="mb-1 text-xs font-medium uppercase tracking-[0.4em] text-slate-400">Admin</p>
-          <h2 className="text-8xl font-semibold tracking-tight text-indigo-900">shree</h2>
+          <h2 className="text-8xl font-semibold tracking-tight text-brand-purple-strong">shree</h2>
           <p className="mt-2 text-xs font-medium uppercase tracking-[0.4em] text-slate-400">Control center</p>
         </div>
 
         {/* Card */}
         <form
           onSubmit={{ signin: submitPassword, code: submitCode, setup: submitSetup }[mode]}
-          className="w-full max-w-md space-y-5 rounded-2xl border border-white/70 bg-white/70 p-8 shadow-xl shadow-indigo-200/40 backdrop-blur-md"
+          className="w-full max-w-md space-y-5 rounded-2xl border border-white/70 bg-white/70 p-8 shadow-xl shadow-pink-200/40 backdrop-blur-md"
         >
           <div>
             <h1 className="text-xl font-semibold text-slate-800">{titles[0]}</h1>
