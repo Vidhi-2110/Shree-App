@@ -1,6 +1,6 @@
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import Card from '@/components/ui/Card'
-import ExportFooter from '@/components/ui/ExportFooter'
+import TableFooter from '@/components/ui/TableFooter'
 import { DEEP_COLORS, SERVICE_COLORS, usd } from '@/features/aws-cost/components/awsFormat'
 
 const deeper = (hex) => DEEP_COLORS[Math.max(0, SERVICE_COLORS.indexOf(hex))]
@@ -26,7 +26,6 @@ function CostTip({ active, payload, label }) {
 // Stacked by service, one bar per day.
 export default function CostPerDayCard({ data, env }) {
   const colorOf = (name) => SERVICE_COLORS[data.services.indexOf(name) % SERVICE_COLORS.length]
-  const exportRows = data.daily.map(({ day, ...r }) => r) // eslint-disable-line no-unused-vars
 
   return (
     <Card title="Cost per day">
@@ -43,7 +42,7 @@ export default function CostPerDayCard({ data, env }) {
           </BarChart>
         </ResponsiveContainer>
       </div>
-      <ExportFooter rows={exportRows} file={`aws-cost-${env}-${data.month}.csv`} />
+      <TableFooter rows={data.daily}>{data.daily.length} days in {env}</TableFooter>
     </Card>
   )
 }

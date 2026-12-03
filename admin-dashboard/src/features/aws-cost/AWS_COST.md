@@ -19,9 +19,11 @@ Tiles, cost per day (with a hover card), cost by service, notices (for example w
 | `hooks/` | `useAwsCost`, `useUpdateAwsBudget` |
 | `api.js` / `mock.js` | `getAWSCost(filters)`, `updateAWSBudget(env, data)` |
 
+Changing the budget needs **Settings: change**, because the budget is the `aws_budget` setting.
+
 ## Backend calls
 
-`GET /aws-cost`, `PUT /aws-cost/budget/:env`
+`GET /aws-cost?environment=&month=`, and for the budget `GET /settings` then `PATCH /settings/aws_budget` (`{ value, reason }`)
 
 ## Good to know
 

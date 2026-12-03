@@ -21,10 +21,10 @@ Filters (market and month), alerts (a missing dollar rate, or sales through Goog
 
 ## Backend calls
 
-`GET /revenue`, `POST /revenue/costs`, `DELETE /revenue/costs/:id`, `PUT /revenue/rates`
+`GET /revenue?market=&month=`, `GET /other-costs`, `GET /fx-rates`, `POST /other-costs`, `DELETE /other-costs/:id`, `PUT /fx-rates/:month`
 
 ## Good to know
 
-- The calculation lives in `lib/mock/revenue.js` (`buildRevenue`). The real backend should return the same shape.
+- The server does the calculation; `api.js` turns its answer (amounts in paise and cents) into the cards' shape. The mock's version is `lib/mock/revenue.js` (`buildRevenue`).
 - Payments come from the shared mock database, so refunds on the Users page change the numbers here.
-- Adding or deleting a cost and setting a rate are written to the audit log.
+- Adding or deleting a cost and setting a rate need a reason and are written to the audit log.

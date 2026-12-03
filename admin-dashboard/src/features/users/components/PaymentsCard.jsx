@@ -2,21 +2,26 @@ import Card from '@/components/ui/Card'
 import Table from '@/components/ui/Table'
 import Badge from '@/components/ui/Badge'
 import Button from '@/components/ui/Button'
-import ExportFooter from '@/components/ui/ExportFooter'
+import TableFooter from '@/components/ui/TableFooter'
+import QueryBoundary from '@/components/ui/QueryBoundary'
 import { useAuth } from '@/context/AuthContext'
-import { canChange } from '@/lib/permissions'
-import { dateTime, inr } from '@/lib/format'
+import { useUserPayments } from '@/features/users/hooks/useUserPayments'
+import { canChange, levelOf } from '@/lib/permissions'
+import { dateTime } from '@/lib/format'
 
-// Each payment: when, pass, paid, through, status (refunded by whom, test marked) and pass time.
-// A refund (people who may change Revenue) is only for a paid payment through our own checkout.
+// Each payment: when, pass, paid, through, status (refunded by whom, test marked) and pass time. People who may see
+// Revenue see this card; a refund (Revenue: change) is only for a payment the server marks refundable (our own checkout).
 export default function PaymentsCard({ user, onAction }) {
   const { user: me } = useAuth()
+  const allowed = levelOf(me, 'revenue') !== 'none'
+  const query = useUserPayments(user.id, allowed)
+  if (!allowed) return null
   const canRefund = canChange(me, 'revenue')
 
   const columns = [
     { key: 'when', label: 'When', sortable: true, render: (r) => dateTime(r.when) },
     { key: 'plan', label: 'Plan' },
-    { key: 'paid', label: 'Paid', render: (r) => inr(r.paid) },
+    { key: 'paid', label: 'Paid' },
     { key: 'through', label: 'Through' },
     {
       key: 'status', label: 'Status',
@@ -28,13 +33,13 @@ export default function PaymentsCard({ user, onAction }) {
         </span>
       ),
     },
-    { key: 'time', label: 'Plan time', render: (r) => `${dateTime(r.from)} → ${dateTime(r.to)}` },
+    { key: 'time', label: 'Pass time', render: (r) => (r.from ? <span>{dateTime(r.from)} → {dateTime(r.to)} <Badge status={r.pass} /></span> : '—') },
     {
       key: 'refund', label: '',
-      render: (r) => canRefund && r.status === 'paid' && r.paid > 0 && !r.test && r.through.includes('Razorpay') && (
+      render: (r) => canRefund && r.canRefund && (
         <Button variant="danger" onClick={() => onAction({
-          action: 'refund', title: `Refund ${inr(r.paid)}`, danger: true, payload: { paymentId: r.id },
-          note: `The whole ${inr(r.paid)} goes back through Razorpay to the original method, and the ${r.plan} pass it bought ends.`,
+          action: 'refund', title: `Refund ${r.paid}`, danger: true, payload: { paymentId: r.id },
+          note: `The whole ${r.paid} goes back through Razorpay to the original method, and the ${r.plan} pass it bought is removed.`,
         })}>Refund</Button>
       ),
     },
@@ -42,8 +47,14 @@ export default function PaymentsCard({ user, onAction }) {
 
   return (
     <Card title="Payments">
-      <Table columns={columns} rows={user.payments} searchable={false} emptyTitle="No payments" />
-      <ExportFooter rows={user.payments} file={`payments-${user.id}.csv`} />
+      <QueryBoundary query={query}>
+        {(rows) => (
+          <>
+            <Table columns={columns} rows={rows} searchable={false} emptyTitle="No payments" />
+            <TableFooter rows={rows} />
+          </>
+        )}
+      </QueryBoundary>
     </Card>
   )
 }

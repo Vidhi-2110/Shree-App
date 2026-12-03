@@ -1,12 +1,11 @@
 // Mock only: the real backend records audit entries itself (who, when and from which IP), and nobody can edit or delete them.
-import { db, nextId } from '@/lib/mock/db'
+import { db, me, nextId } from '@/lib/mock/db'
 
 const MOCK_IP = '103.21.58.14'
 
 // action: a code from config/audit.js. target: { type, id, userId? }. changes: [{ field, before, after }].
 export function addAudit(action, target = {}, { changes = [], reason = '', who } = {}) {
-  let name = who ?? 'Admin'
-  if (!who) { try { name = JSON.parse(localStorage.getItem('auth'))?.user?.name || name } catch { /* ignore */ } }
+  const name = who ?? me()
   db.auditLog.push({ id: nextId(db.auditLog), at: new Date().toISOString(), who: name, action, target, changes, reason: reason.trim(), ip: MOCK_IP })
 }
 

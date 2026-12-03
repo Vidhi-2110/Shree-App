@@ -7,17 +7,17 @@ export default function AppSection({ cards, readOnly }) {
   const card = (cardKey, props) => <SettingCard key={cardKey} cardKey={cardKey} data={cards[cardKey]} readOnly={readOnly} {...props} />
   return (
     <Section title="The app">
-      {card('appVersion', {
-        title: 'App version', wide: true,
-        desc: 'Per platform: the oldest allowed version (older apps must update; older than the newest may be asked, not forced) and the newest. It is checked when the app starts.',
+      {card('app_version', {
+        wide: true,
         fields: (d, set) => (
           <div className="grid gap-3 sm:grid-cols-2">
             {[['android', 'Android'], ['ios', 'iPhone']].map(([k, label]) => (
               <div key={k} className="space-y-3">
-                <Input label={`${label}: newest version`} value={d[k].newest} onChange={(e) => set({ [k]: { ...d[k], newest: e.target.value } })} />
-                <Input label={`${label}: oldest version allowed`} value={d[k].oldest} onChange={(e) => set({ [k]: { ...d[k], oldest: e.target.value } })} />
+                <Input label={`${label}: newest version`} value={d[k].latest_version} onChange={(e) => set({ [k]: { ...d[k], latest_version: e.target.value } })} />
+                <Hint>Older apps are asked (not forced) to update.</Hint>
+                <Input label={`${label}: oldest version allowed`} value={d[k].min_version} onChange={(e) => set({ [k]: { ...d[k], min_version: e.target.value } })} />
                 <Hint>Older apps must update before they can be used.</Hint>
-                <Input label={`${label}: store link`} placeholder="optional" value={d[k].storeLink} onChange={(e) => set({ [k]: { ...d[k], storeLink: e.target.value } })} />
+                <Input label={`${label}: store link`} placeholder="optional" value={d[k].store_url ?? ''} onChange={(e) => set({ [k]: { ...d[k], store_url: e.target.value || null } })} />
                 <Hint>https://… Where the update button sends people.</Hint>
               </div>
             ))}
@@ -25,32 +25,28 @@ export default function AppSection({ cards, readOnly }) {
         ),
       })}
       {card('features', {
-        title: 'App features', desc: 'Switches in the app: report a message, voice input.',
         fields: (d, set) => (
           <div className="space-y-3">
-            <Toggle checked={d.reportMessage} onChange={(v) => set({ reportMessage: v })} label="Report a message" hint="Users can report one of Shree's messages." />
-            <Toggle checked={d.voiceInput} onChange={(v) => set({ voiceInput: v })} label="Voice input" hint="The microphone in the message box." />
+            <Toggle checked={d.report_message} onChange={(v) => set({ report_message: v })} label="Report a message" hint="Users can report one of Shree's messages." />
+            <Toggle checked={d.voice_input} onChange={(v) => set({ voice_input: v })} label="Voice input" hint="The microphone in the message box." />
           </div>
         ),
       })}
       {card('maintenance', {
-        title: 'Maintenance', desc: "On every app call it answers 'back soon', the app shows its maintenance screen, and open chats close at once.",
         fields: (d, set) => <Toggle checked={d.on} onChange={(v) => set({ on: v })} label="Maintenance on" hint="The app shows its own maintenance screen." />,
       })}
-      {card('shareText', {
-        title: 'Share text', desc: 'The text when a user shares the app.',
+      {card('share', {
         fields: (d, set) => (
           <>
-            <Textarea label="Share text" rows={3} value={d.text} onChange={(e) => set({ text: e.target.value })} />
+            <Textarea label="Share text" rows={3} maxLength={300} value={d.message} onChange={(e) => set({ message: e.target.value })} />
             <Hint>Must contain {'{link}'}, which becomes the store link.</Hint>
           </>
         ),
       })}
-      {card('supportEmail', {
-        title: 'Support email', desc: "'Contact support' in Settings and on the suspended-account message.",
+      {card('support_email', {
         fields: (d, set) => (
           <>
-            <Input label="Support email" type="email" value={d.email} onChange={(e) => set({ email: e.target.value })} />
+            <Input label="Support email" type="email" maxLength={254} value={d ?? ''} onChange={(e) => set(e.target.value || null)} />
             <Hint>Left empty: no &apos;Contact support&apos; button.</Hint>
           </>
         ),

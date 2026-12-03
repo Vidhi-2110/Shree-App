@@ -14,6 +14,3 @@ export function saveFile(filename, content, type = 'text/csv') {
   a.click()
   URL.revokeObjectURL(url)
 }
-
-// A copy of an object without the listed keys (for leaving columns out of a CSV).
-export const omit = (obj, keys) => Object.fromEntries(Object.entries(obj).filter(([k]) => !keys.includes(k)))

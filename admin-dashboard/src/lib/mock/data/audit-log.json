@@ -3,9 +3,9 @@
   "id": 1,
   "at": "2026-11-27T17:52:00Z",
   "who": "Dev",
-  "action": "sign-in",
+  "action": "admin.login",
   "target": {
-   "type": "team",
+   "type": "admin",
    "id": 4
   },
   "changes": [],
@@ -16,7 +16,7 @@
   "id": 2,
   "at": "2026-11-27T17:52:30Z",
   "who": "Dev",
-  "action": "open-ticket",
+  "action": "report.open",
   "target": {
    "type": "report",
    "id": 2
@@ -29,7 +29,7 @@
   "id": 3,
   "at": "2026-11-27T17:53:10Z",
   "who": "Dev",
-  "action": "work-ticket",
+  "action": "report.review",
   "target": {
    "type": "report",
    "id": 2
@@ -53,9 +53,9 @@
   "id": 4,
   "at": "2026-11-27T17:54:00Z",
   "who": "Admin",
-  "action": "sign-in",
+  "action": "admin.login",
   "target": {
-   "type": "team",
+   "type": "admin",
    "id": 1
   },
   "changes": [],
@@ -66,7 +66,7 @@
   "id": 5,
   "at": "2026-11-27T18:05:00Z",
   "who": "Admin",
-  "action": "give-pass",
+  "action": "pass.give",
   "target": {
    "type": "user",
    "id": "d74a6340-43be-7ce8-a807-c74fa47ffdea",
@@ -91,7 +91,7 @@
   "id": 6,
   "at": "2026-11-27T18:10:00Z",
   "who": "Admin",
-  "action": "add-cost",
+  "action": "cost.add",
   "target": {
    "type": "cost",
    "id": 4
@@ -125,7 +125,7 @@
   "id": 7,
   "at": "2026-11-27T18:11:00Z",
   "who": "Admin",
-  "action": "add-cost",
+  "action": "cost.add",
   "target": {
    "type": "cost",
    "id": 5
@@ -159,7 +159,7 @@
   "id": 8,
   "at": "2026-11-28T09:20:00Z",
   "who": "Asha",
-  "action": "change-plan",
+  "action": "plan.version",
   "target": {
    "type": "plan",
    "id": 3
@@ -183,7 +183,7 @@
   "id": 9,
   "at": "2026-11-28T11:00:00Z",
   "who": "Asha",
-  "action": "suspend",
+  "action": "user.suspend",
   "target": {
    "type": "user",
    "id": "5961f7d9-71ce-7302-abaa-d3d20108dd27",
@@ -203,7 +203,7 @@
   "id": 10,
   "at": "2026-11-29T10:15:00Z",
   "who": "Admin",
-  "action": "change-setting",
+  "action": "setting.change",
   "target": {
    "type": "setting",
    "id": "replyWait"
@@ -222,9 +222,9 @@
   "id": 11,
   "at": "2026-11-29T10:20:00Z",
   "who": "Admin",
-  "action": "invite",
+  "action": "admin.invite",
   "target": {
-   "type": "team",
+   "type": "admin",
    "id": 5
   },
   "changes": [
@@ -246,9 +246,9 @@
   "id": 12,
   "at": "2026-11-30T08:30:00Z",
   "who": "Maya",
-  "action": "download",
+  "action": "export.download",
   "target": {
-   "type": "report file",
+   "type": "export",
    "id": "payments"
   },
   "changes": [

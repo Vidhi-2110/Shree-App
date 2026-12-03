@@ -1,26 +1,28 @@
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
+import { useNavigate } from 'react-router'
 import { useAuth } from '@/context/AuthContext'
-import { useSetupAccount } from '@/features/auth/hooks/useSetupAccount'
 
-// The steps of signing in. mode: 'signin' (email and password) -> 'code' (the emailed 6 digits), or 'setup' (an invite or reset link).
+const SIGNED_OUT = {
+  idle: 'You were signed out after a period of inactivity. Sign in again.',
+  expired: 'Your session has ended. Sign in again.',
+}
+
+// The steps of signing in. mode: 'signin' (email and password) -> 'code' (the emailed 6 digits).
 export function useLoginFlow(from) {
   const { startSignIn, sendNewCode, finishSignIn } = useAuth()
   const navigate = useNavigate()
-  const [params] = useSearchParams()
-  const setupAccount = useSetupAccount()
 
-  const [mode, setMode] = useState(params.get('token') ? 'setup' : 'signin')
+  const [mode, setMode] = useState('signin')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [code, setCode] = useState('')
-  const [sent, setSent] = useState(null) // { maskedEmail, testCode? } once a code is on its way
-  const [setup, setSetup] = useState({ token: params.get('token') ?? '', name: '', password: '' })
+  const [sent, setSent] = useState(null) // { loginToken, maskedEmail, testCode } once a code is on its way
   const [notice, setNotice] = useState(() => {
     try {
-      if (sessionStorage.getItem('signedOutIdle')) { sessionStorage.removeItem('signedOutIdle'); return 'You were signed out after a period of inactivity. Sign in again.' }
-    } catch { /* ignore */ }
-    return ''
+      const why = sessionStorage.getItem('signedOut')
+      sessionStorage.removeItem('signedOut')
+      return SIGNED_OUT[why] ?? ''
+    } catch { return '' }
   })
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -28,7 +30,7 @@ export function useLoginFlow(from) {
   const run = (fn) => async (e) => {
     e?.preventDefault()
     setError(''); setLoading(true)
-    try { await fn() } catch (err) { setError(err.response?.data?.message || err.message || 'Something went wrong.') } finally { setLoading(false) }
+    try { await fn() } catch (err) { setError(err.message || 'Something went wrong.') } finally { setLoading(false) }
   }
 
   const submitPassword = run(async () => {
@@ -36,21 +38,16 @@ export function useLoginFlow(from) {
     setPassword(''); setCode(''); setNotice(''); setMode('code')
   })
   const submitCode = run(async () => {
-    await finishSignIn(email, code)
+    await finishSignIn(sent.loginToken, code)
     navigate(from, { replace: true })
   })
   const resend = run(async () => {
-    setSent(await sendNewCode(email)); setCode(''); setNotice('A new code is on its way.')
+    setSent(await sendNewCode(sent.loginToken)); setCode(''); setNotice('A new code is on its way.')
   })
-  const submitSetup = run(async () => {
-    await setupAccount.mutateAsync(setup)
-    setSetup({ token: '', name: '', password: '' })
-    setNotice('Your account is ready. Sign in with your email and new password.'); setMode('signin')
-  })
-  const backToSignIn = () => { setError(''); setNotice(''); setMode('signin') }
+  const backToSignIn = () => { setError(''); setNotice(''); setSent(null); setMode('signin') }
 
   return {
-    mode, email, setEmail, password, setPassword, code, setCode, sent, setup, setSetup, notice, error, loading,
-    submitPassword, submitCode, submitSetup, resend, backToSignIn,
+    mode, email, setEmail, password, setPassword, code, setCode, sent, notice, error, loading,
+    submitPassword, submitCode, resend, backToSignIn,
   }
 }
