@@ -13,7 +13,7 @@ export default function BudgetCard({ budget, env }) {
   const { user } = useAuth()
   const canEdit = canChange(user, 'settings') // the AWS budget lives in Settings
   const [open, setOpen] = useState(false)
-  const [form, setForm] = useState({ monthly: '', alertPct: '' })
+  const [form, setForm] = useState({ monthly: '', alertPct: '', reason: '' })
   const save = useUpdateAwsBudget(env)
 
   return (
@@ -32,16 +32,18 @@ export default function BudgetCard({ budget, env }) {
       </p>
       {canEdit && (
         <div className="mt-3">
-          <Button onClick={() => { setForm({ monthly: budget.monthly, alertPct: budget.alertPct }); save.reset(); setOpen(true) }}>Change budget</Button>
+          <Button onClick={() => { setForm({ monthly: budget.monthly, alertPct: budget.alertPct, reason: '' }); save.reset(); setOpen(true) }}>Change budget</Button>
         </div>
       )}
 
       <Modal open={open} onClose={() => setOpen(false)} title={`Change ${env} budget`}>
         <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); save.mutate(form, { onSuccess: () => setOpen(false) }) }}>
-          <Input label="Monthly budget ($)" type="number" min="1" step="1" required value={form.monthly}
+          <Input label="Monthly budget ($)" type="number" min="1" max="100000" step="1" required value={form.monthly}
             onChange={(e) => setForm({ ...form, monthly: e.target.value })} />
-          <Input label="Alert at (% of the budget)" type="number" min="1" max="100" required value={form.alertPct}
+          <Input label="Alert at (% of the budget, for production and staging)" type="number" min="1" max="100" required value={form.alertPct}
             onChange={(e) => setForm({ ...form, alertPct: e.target.value })} />
+          <Input label="Reason (goes in the audit log)" required minLength={5} maxLength={500} value={form.reason}
+            onChange={(e) => setForm({ ...form, reason: e.target.value })} />
           {save.isError && <p role="alert" className="text-sm text-red-600">{save.error.message}</p>}
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>

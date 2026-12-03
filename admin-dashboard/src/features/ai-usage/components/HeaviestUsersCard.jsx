@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router'
 import Card from '@/components/ui/Card'
 import Table from '@/components/ui/Table'
 import Badge from '@/components/ui/Badge'
-import ExportFooter from '@/components/ui/ExportFooter'
+import TableFooter from '@/components/ui/TableFooter'
 import { num } from '@/lib/format'
 
 const usd = (v) => `$${Number(v).toFixed(4)}`
@@ -24,7 +24,7 @@ export default function HeaviestUsersCard({ rows }) {
   return (
     <Card title="Heaviest users: top 20 by cost (for fair use and plans)">
       <Table columns={columns} rows={rows} searchable={false} pageSize={20} onRowClick={(r) => navigate(`/users/${r.id}`)} emptyTitle="No users yet" />
-      <ExportFooter rows={rows} file="heaviest-users.csv" />
+      <TableFooter rows={rows} />
     </Card>
   )
 }

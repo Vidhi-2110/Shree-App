@@ -1,15 +1,22 @@
 import api, { call, USE_MOCK } from '@/lib/api'
+import { marketParam } from '@/lib/adapt'
 import { saveFile } from '@/lib/file'
 import * as mock from '@/features/downloads/mock'
 
-// CSV files for the chosen market and dates. No chat text or full emails. 20 an hour per person; every download is in the audit log.
-// getDownloadInfo -> { through: 'YYYY-MM-DD' (newest day with data), used: downloads in the last hour, limit }
-export const getDownloadInfo = () => call(() => mock.getDownloadInfo(), () => api.get('/downloads/info'))
+// CSV files for the chosen market and dates, made by the server on the spot. No chat text or full emails. The server
+// lists only the reports this person may download, allows 20 an hour, and puts every download in the audit log.
+// getDownloadInfo -> { reports: [{ id, name }], through: 'YYYY-MM-DD' (today, India time), used: this hour, limit }
+export const getDownloadInfo = () => call(() => mock.getDownloadInfo(), () => api.get('/exports'), (d) => ({
+  reports: d.items.map((r) => ({ id: r.report_type, name: r.title })), through: d.data_through, used: d.used_this_hour, limit: d.per_hour,
+}))
 
-// id: a report id from config/constants.js. params = { market: 'all' | 'india' | 'overseas', from, to } (YYYY-MM-DD)
-// The real backend answers GET /downloads/:id?market=&from=&to= with the CSV file, checks access, and audits it.
+const fileName = (disposition) => /filename="([^"]+)"/.exec(disposition ?? '')?.[1]
+
+// id: a report from getDownloadInfo. params = { market: 'all' | 'india' | 'overseas', from, to } (YYYY-MM-DD)
 export async function downloadReport(id, params) {
   if (USE_MOCK) return mock.downloadReport(id, params)
-  const { data } = await api.get(`/downloads/${id}`, { params, responseType: 'blob' })
-  return saveFile(`${id}-${params.from}-to-${params.to}.csv`, data)
+  const { data, headers } = await api.get(`/exports/${id}`, {
+    params: { market: marketParam(params.market), from: params.from, to: params.to }, responseType: 'blob',
+  })
+  saveFile(fileName(headers['content-disposition']) ?? `shree-${id}-${params.from}-${params.to}.csv`, data)
 }

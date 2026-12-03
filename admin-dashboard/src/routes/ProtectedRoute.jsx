@@ -1,11 +1,14 @@
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { useAuth } from '@/context/AuthContext'
+import Loader from '@/components/ui/Loader'
 
-// Sends you to the login page when you are not signed in.
+// Waits for the server to say who is signed in, then: not signed in (or still on the temporary password) goes to
+// /login, remembering where you wanted to go.
 export default function ProtectedRoute() {
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated, loading, user } = useAuth()
   const location = useLocation()
-  return isAuthenticated
+  if (loading) return <Loader label="Checking your session..." />
+  return isAuthenticated && !user.mustChangePassword
     ? <Outlet />
     : <Navigate to="/login" replace state={{ from: location.pathname }} />
 }

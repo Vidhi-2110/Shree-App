@@ -4,7 +4,7 @@ import Table from '@/components/ui/Table'
 import Button from '@/components/ui/Button'
 import Modal from '@/components/ui/Modal'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
-import ExportFooter from '@/components/ui/ExportFooter'
+import TableFooter from '@/components/ui/TableFooter'
 import { Input, Select } from '@/components/ui/Input'
 import { useAddCost, useDeleteCost } from '@/features/revenue/hooks/useRevenueMutations'
 import { inr } from '@/features/revenue/components/revenueFormat'
@@ -32,13 +32,14 @@ export default function OtherCostsCard({ rows, month, canEdit }) {
     <Card title="Other costs this month">
       {canEdit && <div className="mb-3"><Button onClick={() => setOpen(true)}>Add a cost</Button></div>}
       <Table columns={columns} rows={rows} searchable={false} emptyTitle="No other costs this month" />
-      <ExportFooter rows={rows} file={`other-costs-${month}.csv`} />
+      <TableFooter rows={rows} />
 
       <Modal open={open} onClose={() => setOpen(false)} title={`Add a cost (${month})`}>
         <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); add.mutate({ ...cost, month }, { onSuccess: () => { setOpen(false); setCost(emptyCost) } }) }}>
           <Input label="Name" required value={cost.name} onChange={(e) => setCost({ ...cost, name: e.target.value })} />
           <Select label="Category" options={CATEGORIES} value={cost.category} onChange={(e) => setCost({ ...cost, category: e.target.value })} />
-          <Input label="Amount (₹)" type="number" min="0" step="0.01" required value={cost.amount} onChange={(e) => setCost({ ...cost, amount: e.target.value })} />
+          <Input label="Amount (₹)" type="number" min="0.01" step="0.01" required value={cost.amount} onChange={(e) => setCost({ ...cost, amount: e.target.value })} />
+          {add.isError && <p role="alert" className="text-sm text-red-600">{add.error.message}</p>}
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
             <Button type="submit" disabled={add.isPending}>Add cost</Button>

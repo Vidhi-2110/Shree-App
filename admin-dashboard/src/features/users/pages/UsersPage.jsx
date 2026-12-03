@@ -13,7 +13,7 @@ export default function UsersPage() {
     <div className="space-y-4">
       <UserFilters filters={filters} />
       <QueryBoundary query={query}>
-        {(rows) => <UsersTable rows={rows} updating={query.isFetching} />}
+        {() => <UsersTable query={query} />}
       </QueryBoundary>
     </div>
   )

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import Card from '@/components/ui/Card'
 import EmptyState from '@/components/ui/EmptyState'
+import ErrorState from '@/components/ui/ErrorState'
 import QueryBoundary from '@/components/ui/QueryBoundary'
 import { useUser } from '@/features/users/hooks/useUser'
 import UserHeader from '@/features/users/components/UserHeader'
@@ -20,8 +21,8 @@ export default function UserDetailPage() {
   const [dialog, setDialog] = useState(null) // { action, title, payload?, danger?, note?, defaults? }
   const open = (d, defaults) => setDialog({ ...d, defaults })
 
-  // A user that doesn't exist is a normal "not found", not an error.
-  if (query.isError) {
+  // A user that doesn't exist (or a link that isn't a user ID) is a normal "not found", not an error.
+  if (query.isError && [404, 422].includes(query.error?.status)) {
     return (
       <Card>
         <EmptyState title="User not found" message="Check the ID, or go back to the list." />
@@ -29,6 +30,7 @@ export default function UserDetailPage() {
       </Card>
     )
   }
+  if (query.isError) return <ErrorState message={query.error?.message} onRetry={() => query.refetch()} />
 
   return (
     <QueryBoundary query={query}>
@@ -42,7 +44,6 @@ export default function UserDetailPage() {
           <PhonesCard user={user} />
           <AiUseCard user={user} />
           <UserActionDialog user={user} dialog={dialog} onClose={() => setDialog(null)} />
-          {user.status === 'Deleted' && <p className="text-sm text-slate-500">This account is deleted, so no further actions are available. <Link className="underline" to="/users">Back to users</Link></p>}
         </div>
       )}
     </QueryBoundary>

@@ -8,7 +8,7 @@ import PlansHeader from '@/features/plans/components/PlansHeader'
 import PlansTable from '@/features/plans/components/PlansTable'
 import PassFilters from '@/features/plans/components/PassFilters'
 import PassesTable from '@/features/plans/components/PassesTable'
-import BuyerPanel from '@/features/plans/components/BuyerPanel'
+import { BuyerPanel } from '@/features/users'
 
 // Change plans without an app update, and look after buyers. Two tabs: Plans and Passes.
 export default function PlansPage() {
@@ -17,11 +17,11 @@ export default function PlansPage() {
   const [tab, setTab] = useState('plans')
   const [market, setMarket] = useState('all')
   const [creating, setCreating] = useState(false)
-  const [passFilters, setPassFilters] = useState({ plan: '', status: '', kind: '' })
+  const [passFilters, setPassFilters] = useState({ plan: '', state: '', source: '' })
   const [buyer, setBuyer] = useState(null) // the user ID of the buyer shown beside the list
 
   const plans = usePlans(market)
-  const passes = usePasses({ market, plan: passFilters.plan || undefined, status: passFilters.status || undefined, kind: passFilters.kind || undefined })
+  const passes = usePasses({ ...passFilters, market })
 
   return (
     <div className="space-y-4">
@@ -33,10 +33,10 @@ export default function PlansPage() {
         </QueryBoundary>
       ) : (
         <div className="space-y-4">
-          <PassFilters filters={passFilters} onChange={setPassFilters} />
+          <PassFilters filters={passFilters} onChange={setPassFilters} plans={plans.data ?? []} />
           <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-            <QueryBoundary query={passes}>{(rows) => <PassesTable rows={rows} onSelect={setBuyer} />}</QueryBoundary>
-            {buyer && <BuyerPanel key={buyer} userId={buyer} canChange={canChangePlans} onClose={() => setBuyer(null)} />}
+            <QueryBoundary query={passes}>{() => <PassesTable query={passes} onSelect={setBuyer} />}</QueryBoundary>
+            {buyer && <BuyerPanel key={buyer} userId={buyer} onClose={() => setBuyer(null)} />}
           </div>
           <p className="text-xs text-slate-500">
             Live · Queued (starts when the live pass ends) · Ended · Ended early (by an admin) · Refunded. Given = a complimentary pass from an admin.

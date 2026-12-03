@@ -72,9 +72,9 @@ export function getAWSCost(filters = {}) {
   return buildAWSCost(seeds.awsCost, db, filters)
 }
 
-// Admin only (the backend must check too). data = { monthly, alertPct }
+// Settings: change (the server checks too). data = { monthly, alertPct, reason }
 export function updateAWSBudget(env, data) {
   const was = db.awsBudgets[env]
   db.awsBudgets[env] = { monthly: Number(data.monthly), alertPct: Number(data.alertPct) }
-  addAudit('change-aws-budget', { type: 'budget', id: env }, { changes: diff(was, db.awsBudgets[env]) })
+  addAudit('setting.change', { type: 'setting', id: 'aws_budget' }, { changes: diff(was, db.awsBudgets[env]), reason: data.reason })
 }

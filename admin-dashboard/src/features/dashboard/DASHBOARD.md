@@ -19,14 +19,14 @@ The filter bar at the top (market + dates, 30 days to start) is shared with othe
 | --- | --- |
 | `pages/DashboardPage.jsx` | Reads the filters, runs the query, lays out the cards |
 | `components/` | `OverviewCard`, `GenderCard`, `StatCards` (uses `GradientStat`), `TrendCharts`, `UsersByLastMessage`, `SplitsCard`, `RetentionCard`, `palette.js` (colours) |
-| `hooks/useDashboard.js` | The react-query hook, keeps old data on screen while filters change |
-| `api.js` / `mock.js` | `getDashboard(filters)` |
+| `hooks/useDashboard.js` | The react-query hook, keeps old data on screen while filters change; asks for revenue only for people who may see it |
+| `api.js` / `mock.js` | `getDashboard(filters, withRevenue)`, turning the server's answer into the cards' shape |
 
 ## Backend call
 
-`GET /dashboard?market=&from=&to=`
+`GET /dashboard?market=&from=&to=`, and `GET /revenue?market=&month=` (this month) for the profit card
 
 ## Good to know
 
-- The "Profit this month" card only appears for people who can see Revenue.
+- The "Profit this month" card only appears for people who can see Revenue, and only they ask the server for it.
 - The mock builds all numbers from `lib/mock/data/dashboard.json` plus the shared database, so a refund on a user changes the profit here.

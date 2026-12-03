@@ -8,8 +8,8 @@ A read-only record of every sign-in, change and download. Nobody can edit or del
 
 ## What it shows
 
-Newest first: when, who, action, target (a user target links to the user's page), what changed (before → after), the reason and the IP.
-Filters: who, action, from and to dates.
+Newest first: when, who, action, target (a user links to the user's page, a ticket to the ticket), what changed (before → after), the reason and the IP.
+Filters: who, action, from and to dates. **Load more** fetches the next page (cursor paging).
 
 ## Folder
 
@@ -17,15 +17,16 @@ Filters: who, action, from and to dates.
 | --- | --- |
 | `pages/AuditLogPage.jsx` | Filters, query, table |
 | `components/` | `AuditFilters`, `AuditTable` |
-| `hooks/useAuditLog.js` | `useAuditLog(filters)`, `useAuditPeople()` |
+| `hooks/useAuditLog.js` | `useAuditLog(filters)` (paged), `useAuditPeople()` |
 | `api.js` / `mock.js` | `getAuditLog(filters)`, `getAuditPeople()` |
 
 ## Backend calls
 
-`GET /audit-log?who=&action=&from=&to=`, `GET /audit-log/people`
+`GET /audit?admin_id=&action=&from=&to=&cursor=`, `GET /audit/people`
 
 ## Where entries come from
 
-The real backend writes an entry itself for each action. In the mock, other features call `addAudit(code, target, { changes, reason })` from `lib/mock/audit.js`.
-The action codes and their labels are in `config/audit.js`; add a code there when you add something that must be audited.
+The server writes an entry itself for each action. In the mock, other features call `addAudit(code, target, { changes, reason, who })` from `lib/mock/audit.js`.
+The action codes are the server's (`user.suspend`, `plan.version`, ...), with labels in `config/audit.js`; when the server adds a code, add its label there
+(an unknown code still shows, as the code itself).
 Other features refresh this page's data by invalidating the `['audit-log']` query after they change something.

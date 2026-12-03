@@ -1,57 +1,42 @@
 {
- "account": {
-  "profile": {
-   "name": "Admin",
-   "email": "admin@example.com"
-  }
- },
  "cards": {
-  "appVersion": {
-   "by": "setup",
-   "at": "2026-11-27T17:51:00Z",
-   "value": {
-    "android": {
-     "newest": "1.0.0",
-     "oldest": "1.0.0",
-     "storeLink": ""
-    },
-    "ios": {
-     "newest": "1.0.0",
-     "oldest": "1.0.0",
-     "storeLink": ""
-    }
-   }
-  },
-  "features": {
-   "by": "setup",
-   "at": "2026-11-27T17:51:00Z",
-   "value": {
-    "reportMessage": true,
-    "voiceInput": false
-   }
-  },
   "maintenance": {
+   "title": "Maintenance",
+   "about": "On: every app call answers 'back soon', the app shows its maintenance screen, and open chats close at once",
    "by": "setup",
    "at": "2026-11-27T17:51:00Z",
    "value": {
     "on": false
    }
   },
-  "shareText": {
+  "app_version": {
+   "title": "App version",
+   "about": "Per platform: older than the oldest allowed must update; older than the newest may (checked when the app starts)",
    "by": "setup",
    "at": "2026-11-27T17:51:00Z",
    "value": {
-    "text": "I've been chatting with Shree, she's like a friend who's always there 💛 {link}"
+    "android": {
+     "latest_version": "1.0.0",
+     "min_version": "1.0.0",
+     "store_url": null
+    },
+    "ios": {
+     "latest_version": "1.0.0",
+     "min_version": "1.0.0",
+     "store_url": null
+    }
    }
   },
-  "supportEmail": {
+  "support_email": {
+   "title": "Support email",
+   "about": "'Contact support' in Settings and on the suspended-account message",
    "by": "setup",
    "at": "2026-11-27T17:51:00Z",
-   "value": {
-    "email": "info@futentia.com"
-   }
+   "value": "info@futentia.com"
   },
-  "shreeProfile": {
+  "companion": {
+   "title": "Shree's profile",
+   "about": "Shree's name, label, bio and pictures in the app (display only: her replies come from the persona)",
    "by": "setup",
    "at": "2026-11-27T17:51:00Z",
    "value": {
@@ -59,46 +44,69 @@
     "label": "AI companion",
     "about": "22 · Pune · designer. Chai over coffee, momos over everything, night owl by choice.",
     "hometown": "Indore → Pune",
-    "smallPicture": null,
-    "profilePhoto": null
+    "avatar_url": "",
+    "photo_url": ""
    }
   },
-  "messagesPerMinute": {
+  "features": {
+   "title": "App features",
+   "about": "Switches in the app: report a message, voice input",
    "by": "setup",
    "at": "2026-11-27T17:51:00Z",
    "value": {
-    "value": 20
-   }
-  },
-  "longestWait": {
-   "by": "setup",
-   "at": "2026-11-27T17:51:00Z",
-   "value": {
-    "ms": 15000
-   }
-  },
-  "replyWait": {
-   "by": "setup",
-   "at": "2026-11-27T17:51:00Z",
-   "value": {
-    "ms": 350
+    "report_message": true,
+    "voice_input": false
    }
   },
   "payments": {
+   "title": "Payments",
+   "about": "How people pay on Android; iPhones always use Apple's in-app purchase",
    "by": "setup",
    "at": "2026-11-27T17:51:00Z",
    "value": {
-    "razorpayOnAndroid": true
+    "razorpay_on_android": true
    }
   },
-  "awsBudget": {
+  "aws_budget": {
+   "title": "AWS budget",
+   "about": "The most AWS should cost in a month (admin panel only, not the app): the AWS cost screen warns when the month's forecast passes the alert level",
    "by": "setup",
    "at": "2026-11-27T17:51:00Z",
    "value": {
-    "production": 175,
-    "staging": 60,
-    "alertPct": 80
+    "production_usd": 175,
+    "staging_usd": 60,
+    "alert_percent": 80
    }
+  },
+  "share": {
+   "title": "Share text",
+   "about": "The text when a user shares the app",
+   "by": "setup",
+   "at": "2026-11-27T17:51:00Z",
+   "value": {
+    "message": "I've been chatting with Shree, she's like a friend who's always there 💛 {link}"
+   }
+  },
+  "messages_per_minute": {
+   "title": "Messages per minute",
+   "about": "Messages one user may send per minute",
+   "by": "setup",
+   "at": "2026-11-27T17:51:00Z",
+   "value": 20
+  },
+  "reply_wait_ms": {
+   "title": "Reply wait",
+   "about": "How long Shree waits after the user's last message before answering them together",
+   "by": "setup",
+   "at": "2026-11-27T17:51:00Z",
+   "value": 500
+  },
+  "reply_wait_cap_ms": {
+   "title": "Longest reply wait",
+   "about": "The longest she waits while the user keeps typing (at least the reply wait)",
+   "by": "setup",
+   "at": "2026-11-27T17:51:00Z",
+   "value": 15000
   }
  },
  "terms": {
@@ -110,6 +118,6 @@
    "privacy": "# Privacy Policy\n\n## 1. What we keep\n- **Account:** your email address, the name you want Shree to use, and your gender (Shree talks to men and women a little differently).\n- **Chats:** your messages and Shree's replies, stored encrypted.\n- **What Shree remembers:** short notes from your chats (for example your job or a friend's name), which you can remember you.\n- **Your phone:** the phone model, and a one-way code made from the phone's ID. The ID itself is never stored.\n- **Payments:** which pass you bought and when. Card and UPI details stay with Razorpay; we never see them.\n- **Your agreement:** that you are 18 or older and accepted these terms, with the date."
   },
   "history": [],
-  "emailJob": null
+  "notice": null
  }
 }
