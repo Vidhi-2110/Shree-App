@@ -3,8 +3,8 @@
 How much the AI is used and what it costs: tokens, cost, reply quality and the heaviest users.
 
 - **Route:** `/ai-usage`
-- **Who can use it:** anyone with `view` on the `ai-usage` screen
-- **Permission screen:** `ai-usage`
+- **Who can use it:** anyone with `view` on the `ai_usage` screen
+- **Permission screen:** `ai_usage`
 
 ## What it shows
 
@@ -18,11 +18,11 @@ Usage tiles, "since launch" totals, tokens per day, quality signals, cost by pur
 | `pages/AiUsagePage.jsx` | Filters (market + dates), query, card layout |
 | `components/` | `UsageTiles`, `SinceLaunchCard`, `TokensPerDayCard`, `QualitySignalsCard`, `CostByPurposeCard`, `HeaviestUsersCard`, `PeakHoursCard`, `ModelUsageCard` |
 | `hooks/useAiUsage.js` | The react-query hook |
-| `api.js` / `mock.js` | `getAIUsage(filters)` |
+| `api.js` / `mock.js` | `getAIUsage(filters)`, turning the two answers into the cards' shape |
 
 ## Backend call
 
-`GET /ai-usage?market=&from=&to=`
+`GET /ai-usage?market=&from=&to=`, `GET /ai-usage/heaviest`
 
 ## Good to know
 

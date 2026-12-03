@@ -18,7 +18,7 @@ function Inner({ onClose }) {
 
   return (
     <Modal open onClose={onClose} title="Your profile">
-      <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); save.mutate({ name }, { onSuccess: (p) => updateUser({ name: p.name }) }) }}>
+      <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); save.mutate({ name }, { onSuccess: (p) => updateUser(p) }) }}>
         <Input label="Name" required value={name} onChange={(e) => { save.reset(); setName(e.target.value) }} />
         <Input label="Email" type="email" value={user?.email ?? ''} readOnly disabled />
         <p className="text-xs text-slate-500">Your email is your sign-in, so it can&apos;t be changed here. Role: {user?.role}.</p>

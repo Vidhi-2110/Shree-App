@@ -1,6 +1,6 @@
 import Card from '@/components/ui/Card'
 import Table from '@/components/ui/Table'
-import ExportFooter from '@/components/ui/ExportFooter'
+import TableFooter from '@/components/ui/TableFooter'
 import { num } from '@/lib/format'
 
 const usd = (v) => `$${Number(v).toFixed(2)}`
@@ -19,7 +19,7 @@ export default function CostByPurposeCard({ rows }) {
   return (
     <Card title="Cost by purpose and model">
       <Table columns={columns} rows={rows} searchable={false} emptyTitle="No AI calls in these dates" />
-      <ExportFooter rows={rows} file="cost-by-purpose.csv" />
+      <TableFooter rows={rows} />
     </Card>
   )
 }

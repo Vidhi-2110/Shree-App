@@ -1,7 +1,5 @@
 import Card from '@/components/ui/Card'
 import Table from '@/components/ui/Table'
-import Button from '@/components/ui/Button'
-import { toCsv, saveFile } from '@/lib/file'
 import { num } from '@/lib/format'
 
 const pct = (v) => (v == null ? '—' : `${v.toFixed(1)}%`)
@@ -27,10 +25,7 @@ export default function RetentionCard({ rows }) {
   return (
     <Card title="Retention by sign-up week" subtitle="Users and how many came back on day 1, 7 and 30">
       <Table columns={columns} rows={rows} searchable={false} emptyTitle="No sign-ups in these dates" />
-      <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
-        <span>{rows.length} rows · click a heading to sort</span>
-        <Button variant="secondary" onClick={() => saveFile('retention.csv', toCsv(rows))}>Export CSV</Button>
-      </div>
+      <p className="mt-3 text-xs text-slate-500">{rows.length} rows · click a heading to sort</p>
     </Card>
   )
 }

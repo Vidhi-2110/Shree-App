@@ -30,10 +30,10 @@ export default function RevenuePage() {
           <>
             <RevenueAlerts alerts={data.alerts} />
             <RevenueTiles kpis={data.kpis} />
-            <SalesToProfitCard rows={data.sales} note={data.salesNote} month={data.month} />
-            <MonthlyTrendCard rows={data.monthRows} />
-            <ByStoreCard rows={data.byStore} note={data.storeNote} month={data.month} />
-            <ByPlanCard rows={data.byPlan} month={data.month} />
+            <SalesToProfitCard rows={data.sales} note={data.salesNote} currency={data.currency} />
+            <MonthlyTrendCard rows={data.monthRows} currency={data.currency} />
+            <ByStoreCard rows={data.byStore} note={data.storeNote} />
+            <ByPlanCard rows={data.byPlan} />
             <OtherCostsCard rows={data.otherCosts} month={data.month} canEdit={canEdit} />
             <DollarRatesCard rows={data.rates} month={data.month} canEdit={canEdit} />
           </>

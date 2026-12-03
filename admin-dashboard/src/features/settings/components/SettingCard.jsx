@@ -6,17 +6,19 @@ import { dateTime } from '@/lib/format'
 import { useSaveSetting } from '@/features/settings/hooks/useSettingsMutations'
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
+const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
 
-// One setting card. It saves on its own, needs a reason, and shows who changed it last.
-// fields(draft, set) renders the inputs; set(patch) merges into the draft.
-export default function SettingCard({ cardKey, title, desc, data, wide = false, fields, extraInvalidate = [], readOnly = false }) {
+// One setting card. It saves on its own, needs a reason, and shows who changed it last. The title and what it changes
+// come from the server. fields(draft, set) renders the inputs; set(patch) merges into an object value, or replaces a
+// single value (a number or an email).
+export default function SettingCard({ cardKey, data, wide = false, fields, extraInvalidate = [], readOnly = false }) {
   const [draft, setDraft] = useState(data.value)
   const [reason, setReason] = useState('')
   const dirty = !same(draft, data.value)
   const save = useSaveSetting(cardKey, {
-    onSuccess: (saved) => { setDraft(saved.value); setReason('') }, // what the backend kept (trimmed, checked)
+    onSuccess: (saved) => { setDraft(saved.value); setReason('') }, // what the server kept (trimmed, checked)
   }, extraInvalidate)
-  const set = (patch) => { save.reset(); setDraft({ ...draft, ...patch }) }
+  const set = (patch) => { save.reset(); setDraft(isObject(draft) ? { ...draft, ...patch } : patch) }
   const validReason = reason.trim().length >= 5 && reason.trim().length <= 500
 
   return (
@@ -24,8 +26,8 @@ export default function SettingCard({ cardKey, title, desc, data, wide = false, 
       <form noValidate className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (dirty && validReason) save.mutate({ value: draft, reason }) }}>
         <div className="flex flex-wrap items-start justify-between gap-x-4">
           <div>
-            <h3 className="text-sm font-semibold text-slate-800">{title}</h3>
-            {desc && <p className="text-xs text-slate-500">{desc}</p>}
+            <h3 className="text-sm font-semibold text-slate-800">{data.title}</h3>
+            {data.about && <p className="text-xs text-slate-500">{data.about}.</p>}
           </div>
           <p className="text-xs text-slate-400">Last changed by {data.by} · {dateTime(data.at)}</p>
         </div>
@@ -38,7 +40,7 @@ export default function SettingCard({ cardKey, title, desc, data, wide = false, 
           <div className="flex items-center gap-3">
             <Button type="submit" disabled={!dirty || !validReason || save.isPending}>Save</Button>
             {save.isError && <span role="alert" className="text-sm text-red-600">{save.error.message}</span>}
-            {save.isSuccess && !dirty && <span className="text-sm text-green-600">Saved. It is live in the app.</span>}
+            {save.isSuccess && !dirty && <span className="text-sm text-green-600">Saved. The app uses it now.</span>}
           </div>
         )}
       </form>

@@ -1,7 +1,7 @@
 import Card from '@/components/ui/Card'
 import Table from '@/components/ui/Table'
 import Badge from '@/components/ui/Badge'
-import ExportFooter from '@/components/ui/ExportFooter'
+import TableFooter from '@/components/ui/TableFooter'
 import { dateTime } from '@/lib/format'
 
 const columns = [
@@ -16,7 +16,7 @@ export default function PhonesCard({ user }) {
   return (
     <Card title="Phones">
       <Table columns={columns} rows={user.phones.map((p, i) => ({ ...p, id: i }))} searchable={false} emptyTitle="No phones" />
-      <ExportFooter rows={user.phones} file={`phones-${user.id}.csv`} />
+      <TableFooter rows={user.phones} />
     </Card>
   )
 }

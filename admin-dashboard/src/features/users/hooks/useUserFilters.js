@@ -1,14 +1,17 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 
-export const GROUPS = ['active', 'cooling', 'inactive', 'dormant', 'never started']
-const empty = { q: '', group: '', status: '', gender: '', plan: '', from: '', to: '', sort: 'lastActive' }
+export const GROUPS = [
+  { value: 'active', label: 'Active' }, { value: 'cooling', label: 'Cooling' }, { value: 'inactive', label: 'Inactive' },
+  { value: 'dormant', label: 'Dormant' }, { value: 'never_started', label: 'Never started' },
+]
+const empty = { q: '', group: '', status: '', gender: '', plan: '', from: '', to: '', sort: 'last_active_at', order: 'desc' }
 
 // The Users filters. A market tab applies at once; the form applies when Search is pressed.
-// The Dashboard can open this page already filtered, for example /users?group=active&market=india.
+// The Dashboard can open this page already filtered, for example /users?group=never_started&market=india.
 export function useUserFilters() {
   const [sp] = useSearchParams()
-  const start = { ...empty, group: GROUPS.includes(sp.get('group')) ? sp.get('group') : '' }
+  const start = { ...empty, group: GROUPS.some((g) => g.value === sp.get('group')) ? sp.get('group') : '' }
   const [market, setMarket] = useState(['india', 'overseas'].includes(sp.get('market')) ? sp.get('market') : 'all')
   const [draft, setDraft] = useState(start)
   const [applied, setApplied] = useState(start)
