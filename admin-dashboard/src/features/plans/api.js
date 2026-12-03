@@ -27,7 +27,7 @@ const version = (d) => ({
 // market: all | india | overseas (the free plan is in both)
 export const getPlans = (market) => call(() => mock.getPlans(market),
   () => api.get('/plans', { params: { market: marketParam(market) } }), (d) => d.items.map(toPlan))
-// The approved reply models (models.yaml): [{ ref, label }]. The server lists them for people who may see Settings.
+// The reply models an admin may choose for a plan (marked in the server's models.yaml; Plans: view): [{ ref, label }].
 export const getModels = () => call(() => mock.getModels(), () => api.get('/models'),
   (d) => d.items.map((m) => ({ ref: m.model_ref, label: m.label })))
 

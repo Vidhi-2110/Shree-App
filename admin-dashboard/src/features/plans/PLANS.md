@@ -13,8 +13,9 @@ Create a draft (code and market are fixed once made), publish it, show or hide i
 new price needs the store prices changed too (the server's message says so). Every change needs a reason. Plans are never deleted;
 the free plan is in both markets, is never sold in a store, and cannot be published or retired.
 
-The reply model is chosen from the approved list (`GET /models`). That list needs **Settings: view**; without it the form keeps the
-plan's current model and says so.
+The reply model is chosen from the models we run (`GET /models`: the ones engineers marked for plans in the server's
+`models.yaml`, ADR-0052). Anyone who sees Plans can read the list; the server refuses any other model. A new model reaches the
+list only when an engineer adds it on the server.
 
 ## Passes
 
