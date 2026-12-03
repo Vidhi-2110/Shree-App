@@ -2,6 +2,7 @@
 
 The admin dashboard for the Shree AI companion app. React + Vite + Tailwind v4, with react-router, react-query, axios, recharts and lucide-react.
 It runs on mock data by default, so you can use every screen without a backend.
+To connect it to the real Shree admin API, follow **[BACKEND_INTEGRATION.md](BACKEND_INTEGRATION.md)**.
 
 ## Run it
 
