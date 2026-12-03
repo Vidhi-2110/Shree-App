@@ -75,7 +75,7 @@ export function getDashboard(filters = {}) {
   const sold = payments.filter((p) => p.paid > 0 && p.status !== 'refunded' && p.when.slice(0, 10) >= d.from && p.when.slice(0, 10) <= d.to).length
   const running = payments.filter((p) => passStatus(p) === 'live').length
   d.kpis = d.kpis.map((k) => (k.title === 'Passes running' ? { ...k, value: String(running), sub: `${sold} sold in these dates` } : k))
-  const groups = [['active', 'Active', '≤ 7 days'], ['cooling', 'Cooling', '8–30 days'], ['inactive', 'Inactive', '31–90 days'], ['dormant', 'Dormant', '90+ days'], ['never_started', 'Never started', 'under 3 messages']]
+  const groups = [['active', 'Active', '≤ 7 days'], ['cooling', 'Cooling', '8–30 days'], ['inactive', 'Inactive', '31–90 days'], ['dormant', 'Dormant', '90+ days'], ['never started', 'Never started', 'under 3 messages']]
   d.lastMessage = groups.map(([group, label, hint]) => ({ group, label, hint, value: users.filter((u) => activityGroup(u) === group).length }))
   return d
 }

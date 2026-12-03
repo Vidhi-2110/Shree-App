@@ -2,34 +2,35 @@ import { Input } from '@/components/ui/Input'
 import SettingCard from '@/features/settings/components/SettingCard'
 import { Hint, Section } from '@/features/settings/components/SettingFields'
 
-const number = (e) => (e.target.value === '' ? '' : Number(e.target.value))
-
-// Messages per minute, and the two reply waits. Each value is a single number.
+// Messages per minute, and the two reply waits.
 export default function ChatSection({ cards, readOnly }) {
   const card = (cardKey, props) => <SettingCard key={cardKey} cardKey={cardKey} data={cards[cardKey]} readOnly={readOnly} {...props} />
   return (
     <Section title="Chat and limits">
-      {card('messages_per_minute', {
+      {card('messagesPerMinute', {
+        title: 'Messages per minute', desc: 'Most messages one user may send per minute.',
         fields: (d, set) => (
           <>
-            <Input label="Messages per minute" type="number" min="1" max="120" value={d} onChange={(e) => set(number(e))} />
+            <Input label="Messages per minute" type="number" min="1" max="120" value={d.value} onChange={(e) => set({ value: e.target.value })} />
             <Hint>1–120 per minute.</Hint>
           </>
         ),
       })}
-      {card('reply_wait_cap_ms', {
+      {card('longestWait', {
+        title: 'Longest reply wait', desc: 'The longest Shree waits while the user keeps typing (at least the reply wait).',
         fields: (d, set) => (
           <>
-            <Input label="Longest wait while typing" type="number" min="1000" max="30000" value={d} onChange={(e) => set(number(e))} />
-            <Hint>1000 = 1 second · 1000–30000 milliseconds, and at least the reply wait.</Hint>
+            <Input label="Longest wait while typing" type="number" min="1000" max="30000" value={d.ms} onChange={(e) => set({ ms: e.target.value })} />
+            <Hint>1000 = 1 second · 1000–30000 milliseconds.</Hint>
           </>
         ),
       })}
-      {card('reply_wait_ms', {
+      {card('replyWait', {
+        title: 'Reply wait', desc: "How long Shree waits after the user's last message before answering them together.",
         fields: (d, set) => (
           <>
-            <Input label="Wait after the last message" type="number" min="500" max="10000" value={d} onChange={(e) => set(number(e))} />
-            <Hint>1000 = 1 second · 500–10000 milliseconds.</Hint>
+            <Input label="Wait after the last message" type="number" min="400" max="10000" value={d.ms} onChange={(e) => set({ ms: e.target.value })} />
+            <Hint>1000 = 1 second · 400–10000 milliseconds.</Hint>
           </>
         ),
       })}

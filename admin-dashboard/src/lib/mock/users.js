@@ -1,14 +1,12 @@
 // Mock only: user list and detail, metadata only (no chat content). Emails are never returned in full.
-// features/users/api.js turns the server's answers into these same shapes.
-import { inr } from '@/lib/format'
-
+// The real backend should return the same shapes from GET /users and GET /users/:id.
 const NOW = Date.parse('2026-11-30T18:00:00Z')
 const DAY = 864e5
 
 export const maskEmail = (e) => `${e.slice(0, 2)}***@${e.split('@')[1]}`
 
 export function activityGroup(u) {
-  if (u.messages < 3 || !u.lastActive) return 'never_started'
+  if (u.messages < 3 || !u.lastActive) return 'never started'
   const days = (NOW - Date.parse(u.lastActive)) / DAY
   return days <= 7 ? 'active' : days <= 30 ? 'cooling' : days <= 90 ? 'inactive' : 'dormant'
 }
@@ -37,77 +35,71 @@ const cost30 = (u) => {
   return Math.round(m * per * 1e4) / 1e4
 }
 
-// AI use and cost to us for one period (today | 7d | 30d | all): chat, memory and total rows, plus cost per day.
-export function usage(u, period) {
+// AI use and cost to us: chat vs memory work, for today / 7 days / 30 days / all time, plus a daily cost series.
+function aiUse(u) {
   const days = perDay(u)
   const per = u.messages ? u.costAll / u.messages : 0
   const inPer = u.messages ? u.inputTokens / u.messages : 0
   const outPer = u.messages ? u.outputTokens / u.messages : 0
-  const from = { today: TODAY, '7d': TODAY - 6, '30d': TODAY - 29 }[period] ?? -Infinity
-  let m = 0
-  for (const [d, c] of days) if (d >= from) m += c
-  const mk = (purpose, calls, share) => ({
-    purpose, calls, input: Math.round(m * inPer * share), cached: Math.round(m * inPer * share * u.cacheHitRate / 100),
-    output: Math.round(m * outPer * share), cost: Math.round(m * per * share * 1e4) / 1e4,
-  })
-  const chat = mk('chat', m, 0.95), memory = mk('memory', m ? Math.ceil(m / 5) : 0, 0.05)
-  const total = { purpose: 'total', ...Object.fromEntries(['calls', 'input', 'cached', 'output'].map((k) => [k, chat[k] + memory[k]])), cost: Math.round((chat.cost + memory.cost) * 1e4) / 1e4 }
-  const first = Number.isFinite(from) ? from : Math.min(TODAY, ...days.keys())
+  const rows = (from) => {
+    let m = 0
+    for (const [d, c] of days) if (d >= from) m += c
+    const mk = (purpose, calls, share) => ({
+      purpose, calls, input: Math.round(m * inPer * share), output: Math.round(m * outPer * share),
+      cost: Math.round(m * per * share * 1e4) / 1e4,
+    })
+    const chat = mk('chat', m, 0.95), memory = mk('memory', m ? Math.ceil(m / 5) : 0, 0.05)
+    const total = { purpose: 'total', calls: chat.calls + memory.calls, input: chat.input + memory.input, output: chat.output + memory.output, cost: Math.round((chat.cost + memory.cost) * 1e4) / 1e4 }
+    return [chat, memory, total]
+  }
   return {
-    rows: [chat, memory, total],
-    daily: Array.from({ length: TODAY - first + 1 }, (_, i) => ({ date: iso(first + i), value: Math.round((days.get(first + i) ?? 0) * per * 1e4) / 1e4 })),
+    daily: Array.from({ length: 90 }, (_, i) => { const d = TODAY - 89 + i; return { date: iso(d), value: Math.round((days.get(d) ?? 0) * per * 1e4) / 1e4 } }),
+    periods: { today: rows(TODAY), week: rows(TODAY - 6), month: rows(TODAY - 29), all: rows(-Infinity) },
   }
 }
 
-const SORTS = { last_active_at: 'lastActive', signed_up_at: 'signedUp', messages: 'messages', cost_30d: 'cost30d', cost_all_time: 'costAll' }
-const planCode = (plans, name) => plans.find((p) => p.name === name)?.code ?? 'free'
+const SORTS = { lastActive: 'lastActive', signedUp: 'signedUp', messages: 'messages', cost30d: 'cost30d', costAll: 'costAll' }
 
-// filters: q (exact id or exact email), group, status, gender, plan (a code), market, from, to, sort, order.
-// Deleted accounts are gone, as on the server.
-export function listUsers(users, plans, f = {}) {
+// filters: q (exact id or exact email), group, status, gender, plan, market, from, to, sort
+export function listUsers(users, f = {}) {
   const q = (f.q ?? '').trim().toLowerCase()
   const sort = SORTS[f.sort] ?? 'lastActive'
-  const dir = f.order === 'asc' ? -1 : 1
-  const items = users
+  return users
     .filter((u) => (
-      u.status !== 'Deleted'
-      && (!q || u.id.toLowerCase() === q || u.email.toLowerCase() === q)
+      (!q || u.id.toLowerCase() === q || u.email.toLowerCase() === q)
       && (!f.group || activityGroup(u) === f.group)
-      && (!f.status || u.status.toLowerCase() === f.status)
+      && (!f.status || u.status === f.status)
       && (!f.gender || u.gender === f.gender)
-      && (!f.plan || planCode(plans, u.plan) === f.plan)
+      && (!f.plan || u.plan === f.plan)
       && (!f.market || f.market === 'all' || u.market.toLowerCase() === f.market)
       && (!f.from || u.signedUp.slice(0, 10) >= f.from)
       && (!f.to || u.signedUp.slice(0, 10) <= f.to)
     ))
     .sort((a, b) => {
       const x = sort === 'cost30d' ? cost30(a) : a[sort], y = sort === 'cost30d' ? cost30(b) : b[sort]
-      return y == null ? -1 : x == null ? 1 : x < y ? dir : x > y ? -dir : 0
+      return y == null ? -1 : x == null ? 1 : x < y ? 1 : x > y ? -1 : 0
     })
     .map((u) => ({
       id: u.id, email: maskEmail(u.email), signedUp: u.signedUp, lastActive: u.lastActive, activity: activityGroup(u),
       plan: u.plan, messages: u.messages, inputTokens: u.inputTokens, outputTokens: u.outputTokens,
-      cost30d: cost30(u), costAll: u.costAll, status: u.status.toLowerCase(),
+      cost30d: cost30(u), costAll: u.costAll, status: u.status,
     }))
-  return { items, nextCursor: null, total: items.length }
 }
 
 export function userDetail(users, id) {
-  const u = users.find((x) => x.id === id && x.status !== 'Deleted')
-  if (!u) throw Object.assign(new Error('No user with this ID.'), { status: 404 })
-  const live = u.plan !== 'Free'
+  const u = users.find((x) => x.id === id)
+  if (!u) throw new Error('User not found')
+  const { email, aiUse: _raw, ...rest } = u // eslint-disable-line no-unused-vars
+  const paid = u.payments.filter((p) => p.status === 'paid')
   return {
-    id: u.id, email: maskEmail(u.email), name: u.name, gender: u.gender, signedUp: u.signedUp, setUp: u.setUp,
-    market: u.market.toLowerCase(), country: u.phoneCountry.slice(0, 2), cameBack: u.cameBack, status: u.status.toLowerCase(),
-    terms: u.terms, privacy: u.terms, termsAt: u.termsAt, ageConfirmed: u.ageConfirmed,
-    messages: u.messages, lastActive: u.lastActive, activity: activityGroup(u), reports: u.reports, phones: u.phones,
-    passLive: live, plan: u.plan, passSource: live ? (u.payments.find((p) => p.plan === u.plan)?.through === 'Complimentary' ? 'complimentary' : 'purchase') : null,
-    passUntil: live ? u.planUntil : null,
-    purchases: u.payments.filter((p) => p.through !== 'Complimentary').length,
-    paid: inr(u.payments.filter((p) => p.status === 'paid').reduce((a, p) => a + p.paid, 0)),
-    messagesUsed: live ? u.messagesLimit - u.messagesLeft : null, messageLimit: live ? u.messagesLimit : null,
-    cost30d: cost30(u), costAll: u.costAll,
-    perMessage: u.messages ? Math.round((u.costAll / u.messages) * 1e4) / 1e4 : null, cacheHitRate: u.cacheHitRate,
+    ...rest,
+    email: maskEmail(email),
+    activity: activityGroup(u),
+    purchases: u.payments.length,
+    paidTotal: paid.reduce((a, p) => a + p.paid, 0),
+    perMessage: u.messages ? Math.round((u.costAll / u.messages) * 1e4) / 1e4 : 0,
+    cost30d: cost30(u),
+    ai: aiUse(u),
   }
 }
 

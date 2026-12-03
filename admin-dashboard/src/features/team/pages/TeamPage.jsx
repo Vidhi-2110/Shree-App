@@ -7,7 +7,7 @@ import { useMemberAction } from '@/features/team/hooks/useTeamMutations'
 import TeamTable from '@/features/team/components/TeamTable'
 import MemberDialog from '@/features/team/components/MemberDialog'
 import TeamActionDialog from '@/features/team/components/TeamActionDialog'
-import AccessNotice from '@/features/team/components/AccessNotice'
+import InviteLinkNotice from '@/features/team/components/InviteLinkNotice'
 
 // Who is on the team and what they may use. Owners only.
 export default function TeamPage() {
@@ -16,14 +16,15 @@ export default function TeamPage() {
   const [showOff, setShowOff] = useState(false)
   const [dialog, setDialog] = useState(null) // 'invite' | the member being edited
   const [confirm, setConfirm] = useState(null) // { kind: 'off' | 'on' | 'reset', member }
-  const [access, setAccess] = useState(null) // the last invite or reset: { member, emailed, temporaryPassword, message }
-  const act = useMemberAction({ onSuccess: (res, { kind }) => { setConfirm(null); if (kind === 'reset') setAccess(res) } })
+  const [link, setLink] = useState(null) // { name, token }: the invite or reset link, shown only on a test server without email
+  const showLink = (res) => { if (res?.testToken) setLink({ name: res.name, token: res.testToken }) }
+  const act = useMemberAction({ onSuccess: (res) => { setConfirm(null); showLink(res) } })
 
   return (
     <QueryBoundary query={query} isEmpty={(d) => !d.length} emptyTitle="No team members">
       {(data) => {
-        const rows = data.filter((m) => showOff || m.status !== 'disabled')
-        const offCount = data.filter((m) => m.status === 'disabled').length
+        const rows = data.filter((m) => showOff || m.status !== 'off')
+        const offCount = data.filter((m) => m.status === 'off').length
         return (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -35,9 +36,9 @@ export default function TeamPage() {
                 <Button onClick={() => setDialog('invite')}>Invite someone</Button>
               </div>
             </div>
-            {access && <AccessNotice access={access} onHide={() => setAccess(null)} />}
+            {link && <InviteLinkNotice link={link} onHide={() => setLink(null)} />}
             <TeamTable rows={rows} me={user?.email} error={act.isError ? act.error : null} onEdit={setDialog} onAction={(kind, member) => setConfirm({ kind, member })} />
-            {dialog && <MemberDialog key={dialog === 'invite' ? 'new' : dialog.id} member={dialog === 'invite' ? null : dialog} onClose={() => setDialog(null)} onSaved={setAccess} />}
+            {dialog && <MemberDialog key={dialog === 'invite' ? 'new' : dialog.id} member={dialog === 'invite' ? null : dialog} onClose={() => setDialog(null)} onSaved={showLink} />}
             <TeamActionDialog confirm={confirm} loading={act.isPending} onConfirm={act.mutate} onClose={() => setConfirm(null)} />
           </div>
         )

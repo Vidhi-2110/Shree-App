@@ -21,12 +21,12 @@ import { AuditLogPage } from '@/features/audit-log'
 
 export const navigation = [
   { label: 'Dashboard',         path: '/',                  icon: LayoutDashboard, component: DashboardPage, screen: 'dashboard' },
-  { label: 'AI Usage',          path: '/ai-usage',          icon: Bot,             component: AiUsagePage, screen: 'ai_usage' },
+  { label: 'AI Usage',          path: '/ai-usage',          icon: Bot,             component: AiUsagePage, screen: 'ai-usage' },
   { label: 'Revenue & Profit',  path: '/revenue',           icon: IndianRupee,     component: RevenuePage, screen: 'revenue' },
   { label: 'Users',             path: '/users',             icon: UserRound,       component: UsersPage, screen: 'users', detail: { path: ':id', label: 'User details', component: UserDetailPage } },
   { label: 'AWS Cost',          path: '/aws-cost',          icon: Cloud,           component: AwsCostPage, screen: 'revenue' },
   { label: 'Plans & Passes',    path: '/plans',             icon: Tag,             component: PlansPage, screen: 'plans' },
-  { label: 'Reported Messages', path: '/reported-messages', icon: Flag,            component: ReportedMessagesPage, screen: 'reports', param: ':id?' },
+  { label: 'Reported Messages', path: '/reported-messages', icon: Flag,            component: ReportedMessagesPage, screen: 'reports' },
   { label: 'Settings',          path: '/settings',          icon: SettingsIcon,    component: SettingsPage, screen: 'settings' },
   { label: 'Team',              path: '/team',              icon: Users,           component: TeamPage, owner: true },
   { label: 'Downloads',         path: '/downloads',         icon: Download,        component: DownloadsPage, screen: 'downloads' },

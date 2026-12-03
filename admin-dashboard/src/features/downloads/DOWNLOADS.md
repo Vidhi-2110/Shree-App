@@ -9,9 +9,9 @@ CSV reports for a market and a date range.
 ## Rules
 
 - No chat text and no full emails in any file.
-- **20 downloads an hour** per person. Every download is written to the audit log by the server.
-- The server lists only the reports you may get: some for everyone, payments and profit with `revenue`, reported messages with `reports`,
-  and deletions, consents and the audit log for owners only. A developer's reported-messages file only contains their own tickets.
+- **20 downloads an hour** per person. Every download is written to the audit log.
+- Each report in `DOWNLOAD_REPORTS` (`config/constants.js`) says who may get it: everyone, people with access to a screen (payments and profit need `revenue`, reported messages need `reports`), or owners only (deletions, consents, audit log).
+  A developer's reported-messages file only contains their own tickets.
 
 ## Folder
 
@@ -20,13 +20,13 @@ CSV reports for a market and a date range.
 | `pages/DownloadsPage.jsx` | Filters, notice, and the list of reports you may download |
 | `components/` | `DownloadFilters` (market, Today / 7 / 30 days, or your own dates), `DownloadNotice`, `ReportsList`, `downloadRange.js` |
 | `hooks/useDownloads.js` | `useDownloadInfo`, `useDownload` |
-| `api.js` | `getDownloadInfo` (the reports you may get, newest day with data, downloads used, limit), `downloadReport` (saves the file under the server's file name) |
-| `mock.js` / `reports.js` | Mock only: the report list with the same access rules, and `reports.js` builds each report's rows (`BUILDERS`) in the browser |
+| `api.js` | `getDownloadInfo` (newest day with data, downloads used, limit), `downloadReport` |
+| `mock.js` / `reports.js` | Mock only: `reports.js` builds each report's rows (`BUILDERS`) and the file is created in the browser |
 
 ## Backend calls
 
-`GET /exports`, `GET /exports/:report_type?market=&from=&to=` (returns the CSV, checks access and the limit, writes the audit entry)
+`GET /downloads/info`, `GET /downloads/:id?market=&from=&to=` (returns the CSV, checks access, writes the audit entry)
 
 ## Good to know
 
-- A new report is added on the server; it then appears in the list by itself. For mock mode, add it to `REPORTS` in `mock.js` and a builder in `reports.js`.
+- To add a report: add it to `DOWNLOAD_REPORTS`, add a builder in `reports.js`, and make the real endpoint return the same columns.

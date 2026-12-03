@@ -1,11 +1,11 @@
-import { reportReason } from '@/config/constants'
 import { dateTime } from '@/lib/format'
 
-// Reason, when, model, persona version and assignee.
+// Reason, when, model, persona version, assignee and closed.
 export default function TicketFacts({ ticket: t }) {
   const rows = [
-    ['Reason', reportReason(t.reason)], ['Reported', dateTime(t.reportedAt)], ['Model', t.model], ['Persona', t.persona],
+    ['Reason', t.reason], ['Reported', dateTime(t.reportedAt)], ['Model', t.model], ['Persona', t.persona],
     ['Assigned to', t.assignedTo ? `${t.assignedTo} · since ${dateTime(t.assignedAt)}` : 'nobody yet'],
+    ['Closed', t.closedAt ? dateTime(t.closedAt) : 'not yet'],
   ]
   return (
     <div className="rounded-lg border border-slate-200 p-3">

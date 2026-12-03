@@ -1,39 +1,35 @@
 # auth
 
-Sign-in, choosing your password, and "your account" (profile, password). It is the only feature without the sidebar: `/login` is outside the dashboard layout.
+Sign-in, account setup and "your account" (profile, password). It is the only feature without the sidebar: `/login` is outside the dashboard layout.
 
-- **Route:** `/login`
+- **Route:** `/login` (also opened from an invite or reset link as `/login?token=...`)
 - **Who can use it:** everyone
 - **Permission screen:** none
 
 ## How sign-in works
 
-1. **Email and password** (`SignInStep`) → `signIn`. Five wrong tries lock the account for 15 minutes. Only invited people have an account.
-2. **6-digit code** (`CodeStep`) → `confirmCode`. The code is emailed, lasts 5 minutes and works once; `resendCode` sends a new one.
-   A test server without email returns the code (`testCode`) and the screen shows it; a real server never does.
-3. The server sets the HttpOnly session cookie and answers with the person and a CSRF token (kept in memory by `lib/api.js`).
-   `context/AuthContext.jsx` keeps the person and signs them out after 30 idle minutes.
-4. **Temporary password:** an invite or a reset emails one (valid 48 hours; if the email can't be sent, the owner is shown it once instead). It signs in the same way,
-   then `mustChangePassword` is true and `ChoosePasswordStep` asks for your own password (12+ characters, not a common one) before anything else works.
+1. **Email and password** (`SignInStep`) → `signIn`. After 5 wrong tries the account locks for 15 minutes.
+2. **6-digit code** (`CodeStep`) → `confirmCode`. The code is emailed and lasts 5 minutes; `resendCode` sends a new one. On the mock server the code is shown on screen.
+3. The session `{ token, user }` is saved in `localStorage.auth` by `context/AuthContext.jsx`, which also signs you out after 30 idle minutes.
+4. **Invite / reset link** (`SetupStep`) → `setupAccount`: a new person (or someone whose password was reset) chooses a name and password (12+ characters).
 
 ## Folder
 
 | Path | What it is |
 | --- | --- |
 | `pages/LoginPage.jsx` | Chooses which step to show |
-| `components/` | `LoginShell` and `AuthCard` (layout), `SignInStep`, `CodeStep`, `ChoosePasswordStep`, `PasswordInput`, and the two dialogs opened from the user menu: `ProfileDialog`, `ChangePasswordDialog` |
-| `hooks/` | `useLoginFlow` (the steps), `useChangePassword`, `useUpdateProfile` |
-| `api.js` | `signIn`, `resendCode`, `confirmCode`, `getProfile`, `signOut`, `changePassword`, `updateProfile`, and `toUser` (the server's admin as the screens use it) |
-| `mock.js` | Mock versions with lock-out, code expiry and temporary passwords |
+| `components/` | `LoginShell` and `AuthCard` (layout), `SignInStep`, `CodeStep`, `SetupStep`, `PasswordInput`, and the two dialogs opened from the user menu: `ProfileDialog`, `ChangePasswordDialog` |
+| `hooks/` | `useLoginFlow` (the steps), `useSetupAccount`, `useChangePassword`, `useUpdateProfile` |
+| `api.js` | `signIn`, `resendCode`, `confirmCode`, `setupAccount`, `changePassword`, `updateProfile` |
+| `mock.js` | Mock versions with lock-out, code expiry and invite tokens |
 | `index.js` | Exposes `LoginPage`, `ProfileDialog`, `ChangePasswordDialog` |
 
 ## Backend calls
 
-`POST /auth/login`, `POST /auth/resend-otp`, `POST /auth/verify-otp`, `POST /auth/logout`, `GET /account/profile`, `PATCH /account/profile`, `POST /account/change-password`
+`POST /auth/login`, `POST /auth/code`, `POST /auth/code/resend`, `POST /auth/setup`, `PUT /auth/password`, `PUT /auth/profile`
 
 ## Good to know
 
 - The profile dialog changes the name only; the email is the sign-in and is read only.
-- Changing your password signs out your other sessions.
-- Every sign-in, failed sign-in, password change and name change is written to the audit log by the server.
+- Every sign-in, failed sign-in, password change and name change is written to the audit log.
 - `DashboardLayout` imports the two dialogs from this feature's `index.js`.

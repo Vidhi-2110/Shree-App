@@ -4,12 +4,11 @@ Helpers with no UI of their own.
 
 | File | What it does |
 | --- | --- |
-| `api.js` | The axios instance (sends the session cookie, adds `X-CSRF-Token` to changes) and `call(mockFn, realFn, adapt)`, which every feature's `api.js` goes through: it unpacks the server's `{ status, message, data }` and passes `data` and `message` to `adapt`. Errors become an `ApiError` with the server's `code`, `message` and field errors; `session_expired` and `password_change_required` are announced to `AuthContext` (`onSessionEvent`). `query(values)` drops empty parameters. `USE_MOCK` is true only when `VITE_USE_MOCK=true` |
-| `adapt.js` | Turning server values into screen values: `money(minor, currency)`, `usd`, `percent`, `count`, `words(code)`, the India-time date helpers, `rangeParams` (a date filter to `from`/`to`) and `marketParam` |
+| `api.js` | The axios instance (adds the bearer token) and `call(mockFn, realFn)`, which every feature's `api.js` goes through. `USE_MOCK` is true unless `VITE_USE_MOCK=false` |
 | `permissions.js` | `levelOf(user, screen)`, `canChange`, `canAccess(user, navItem)`, `isOwner`, `canAssign` |
 | `useFilters.js` | The market + date filter state used by several pages |
 | `format.js` | `inr`, `num`, `compact`, `dateTime`, `dateOnly` (Indian formats) |
 | `chart.js` | Chart helpers such as `dayLabel` |
-| `file.js` | `toCsv` and `saveFile` for the downloaded reports |
+| `file.js` | `toCsv`, `saveFile`, `omit` for CSV exports |
 | `markdown.js` | A small markdown-to-HTML converter for the Terms and Privacy preview |
 | `mock/` | The mock database, see [mock/MOCK_DATA.md](mock/MOCK_DATA.md) |

@@ -2,8 +2,7 @@ import Card from '@/components/ui/Card'
 import Table from '@/components/ui/Table'
 import Badge from '@/components/ui/Badge'
 import RowMenu from '@/components/ui/RowMenu'
-import TableFooter from '@/components/ui/TableFooter'
-import { words } from '@/lib/adapt'
+import ExportFooter from '@/components/ui/ExportFooter'
 import { dateTime } from '@/lib/format'
 import { mayUse } from '@/features/team/components/mayUse'
 
@@ -12,37 +11,30 @@ export default function TeamTable({ rows, me, error, onEdit, onAction }) {
   const columns = [
     { key: 'name', label: 'Name', sortable: true },
     { key: 'email', label: 'Email', sortable: true },
-    { key: 'role', label: 'Role', sortable: true, render: (m) => words(m.role) },
+    { key: 'role', label: 'Role', sortable: true },
     { key: 'may', label: 'May use', render: (m) => <span className="text-xs">{mayUse(m)}</span> },
-    {
-      key: 'status', label: 'Status', sortable: true,
-      render: (m) => (
-        <span className="whitespace-nowrap">
-          <Badge status={m.status} />
-          {m.inviteExpires && <span className="block text-xs text-slate-400">password until {dateTime(m.inviteExpires)}</span>}
-        </span>
-      ),
-    },
+    { key: 'status', label: 'Status', sortable: true, render: (m) => <Badge status={m.status} /> },
     { key: 'lastSignIn', label: 'Last sign-in', sortable: true, render: (m) => <span className="whitespace-nowrap">{m.lastSignIn ? dateTime(m.lastSignIn) : 'not yet'}</span> },
     {
       key: 'actions', label: 'Actions',
       render: (m) => (m.email.toLowerCase() === me?.toLowerCase() ? <span className="text-sm text-slate-400">you</span> : (
         <RowMenu label={`Actions for ${m.name}`} items={[
           { label: 'Permissions…', hint: 'Change their role and what they may see or change.', onClick: () => onEdit(m) },
-          m.status === 'disabled'
+          m.status === 'off'
             ? { label: 'Turn on', hint: 'They can sign in again.', onClick: () => onAction('on', m) }
-            : { label: 'Turn off', hint: 'Removes their access: they are signed out and cannot sign in.', danger: true, onClick: () => onAction('off', m) },
-          { label: 'Reset', hint: 'Their password stops working and a new temporary one is emailed.', onClick: () => onAction('reset', m) },
+            : { label: 'Turn off', hint: 'They are signed out and cannot sign in.', danger: true, onClick: () => onAction('off', m) },
+          { label: 'Reset', hint: 'Their password stops working and a new link is emailed.', onClick: () => onAction('reset', m) },
         ]} />
       )),
     },
   ]
+  const csv = rows.map(({ permissions, ...r }) => ({ ...r, mayUse: mayUse({ ...r, permissions }) }))
 
   return (
     <Card>
       <Table columns={columns} rows={rows} searchable={false} pageSize={50} emptyTitle="No team members" />
       {error && <p role="alert" className="mt-2 text-sm text-red-600">{error.message}</p>}
-      <TableFooter rows={rows} />
+      <ExportFooter rows={csv} file="team.csv" />
     </Card>
   )
 }
