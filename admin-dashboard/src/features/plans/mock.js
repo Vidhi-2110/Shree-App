@@ -3,10 +3,10 @@ import { db, nextId } from '@/lib/mock/db'
 import { addAudit, diff } from '@/lib/mock/audit'
 import { listPasses as listAllPasses, listPlans as listAllPlans } from '@/lib/mock/passes'
 
+// The models marked for plans in the server's models.yaml (ADR-0052).
 const MODELS = [
   { ref: 'google:gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash Lite' },
-  { ref: 'google:gemini-3.5-flash', label: 'Gemini 3.5 Flash' },
-  { ref: 'google:gemini-3.5-pro', label: 'Gemini 3.5 Pro' },
+  { ref: 'anthropic:claude-haiku-5-5', label: 'Claude Haiku 5.5' },
 ]
 const planFor = (id) => db.plans.find((p) => p.id === id)
 const planFields = (p) => ({ name: p.name, price: p.price, hours: p.hours, messages: p.messages, dailyLimit: p.dailyLimit, model: p.model, benefits: p.benefits, version: p.version })

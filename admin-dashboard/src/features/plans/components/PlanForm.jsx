@@ -23,11 +23,12 @@ export default function PlanForm({ plan, onClose, onSaved }) {
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
   const free = plan?.code === 'free'
   const currency = isNew ? (f.market === 'overseas' ? 'USD' : 'INR') : plan.currency
-  // Without the models list (it needs Settings: view) the form can only keep the plan's current model.
+  // The models offered for plans. If the list didn't load, the form can only keep the plan's current model. A current
+  // model that is no longer offered is replaced by the first offered one (the server refuses any other).
   const modelOptions = models.length
     ? models.map((m) => ({ value: m.ref, label: m.label }))
     : plan ? [{ value: plan.model, label: plan.model }] : []
-  const model = f.model || modelOptions[0]?.value || ''
+  const model = modelOptions.some((o) => o.value === f.model) ? f.model : modelOptions[0]?.value ?? ''
 
   const submit = (e) => {
     e.preventDefault()
@@ -55,8 +56,8 @@ export default function PlanForm({ plan, onClose, onSaved }) {
       <Input label="Message limit (empty = no cap)" type="number" min="1" value={f.messages} onChange={set('messages')} />
       <Input label="Daily limit (empty = no cap)" type="number" min="1" value={f.dailyLimit} onChange={set('dailyLimit')} />
       {modelOptions.length
-        ? <Select label="Reply model (approved list)" value={model} onChange={set('model')} options={modelOptions} />
-        : <p className="text-sm text-red-600">The approved models can&apos;t be listed: it needs Settings: view. Ask an owner.</p>}
+        ? <Select label="Reply model (the models we run)" value={model} onChange={set('model')} options={modelOptions} />
+        : <p className="text-sm text-red-600">The reply models couldn&apos;t be loaded. Close this and try again.</p>}
       <Textarea label="Benefits, one per line (up to 6, 60 characters each)" rows={3} value={f.benefits} onChange={set('benefits')} />
       <Textarea label="Reason (5–500 characters, kept in the audit log)" required minLength={5} maxLength={500} rows={2} value={f.reason} onChange={set('reason')} />
       {save.isError && <p role="alert" className="text-sm text-red-600">{save.error.message}</p>}
