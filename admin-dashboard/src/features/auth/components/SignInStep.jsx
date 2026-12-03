@@ -10,12 +10,12 @@ export default function SignInStep({ flow }) {
     <AuthCard
       title="Sign in to your account" subtitle="Only invited people can sign in."
       notice={notice} error={error} loading={loading} submitLabel="Next" onSubmit={submitPassword}
-      footer={<p className="text-xs text-slate-400">Forgot your password? Ask an owner to reset your access from the Team page: a new temporary password is emailed to you.</p>}
+      footer={<p className="text-xs text-slate-400">Forgot your password? Ask an owner to reset it from the Team page; you will get a new link by email.</p>}
     >
       <input type="email" required placeholder="Email" autoComplete="email" value={email}
         onChange={(e) => setEmail(e.target.value)} className={authField} />
       <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" autoComplete="current-password" />
-      {USE_MOCK && <p className="text-xs text-slate-400">Mock mode: the sample team signs in with the password {MOCK_PASSWORD}</p>}
+      {USE_MOCK && <p className="text-xs text-slate-400">Test panel: team members start with the password {MOCK_PASSWORD}</p>}
     </AuthCard>
   )
 }

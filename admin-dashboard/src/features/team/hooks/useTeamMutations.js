@@ -14,9 +14,7 @@ function useTeamMutation(mutationFn, options = {}) {
   })
 }
 
-// Invite answers { member, emailed, temporaryPassword, message }; a change answers the member.
 export const useSaveMember = (member, options) =>
-  useTeamMutation((f) => (member ? updateMember(member, f) : inviteMember(f)), options)
-// kind: off | on | reset. A reset answers like an invite.
+  useTeamMutation((f) => (member ? updateMember(member.id, { role: f.role, permissions: f.permissions }) : inviteMember(f)), options)
 export const useMemberAction = (options) =>
   useTeamMutation(({ kind, member }) => (kind === 'reset' ? resetMember(member.id) : setMemberOn(member.id, kind === 'on')), options)

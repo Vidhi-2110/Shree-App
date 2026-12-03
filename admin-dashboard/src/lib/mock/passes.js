@@ -1,14 +1,15 @@
 // Mock only: passes are the users' payments, so one source feeds Users, Plans & passes and Revenue.
+// The real backend should return the same shapes from GET /plans, GET /passes and the user endpoints.
 import { maskEmail } from '@/lib/mock/users'
 
 export const NOW = Date.parse('2026-11-30T18:00:00Z')
 const H = 36e5
 export const iso = (t) => new Date(t).toISOString().slice(0, 19) + 'Z'
 
-// live | queued | ended | ended_early | refunded (the server's codes)
+// live | queued | ended | ended early | refunded
 export function passStatus(p) {
   if (p.status === 'refunded') return 'refunded'
-  if (p.endedEarly) return 'ended_early'
+  if (p.endedEarly) return 'ended early'
   if (Date.parse(p.to) <= NOW) return 'ended'
   return Date.parse(p.from) > NOW ? 'queued' : 'live'
 }
@@ -26,21 +27,19 @@ export function recompute(u) {
   u.messagesLeft = Math.min(u.messagesLeft, u.messagesLimit)
 }
 
-// filters: plan (a code), state, source (purchase | complimentary), market
-export function listPasses(users, plans, f = {}) {
-  const code = (name) => plans.find((x) => x.name === name)?.code
+// filters: plan, status, kind ('paid' | 'given'), market
+export function listPasses(users, f = {}) {
   return users
     .flatMap((u) => u.payments.map((p) => ({
-      id: p.id, userId: u.id, buyer: maskEmail(u.email), plan: p.plan, code: code(p.plan), status: passStatus(p), starts: p.from, ends: p.to,
-      given: p.through === 'Complimentary', paidWith: p.through === 'Complimentary' ? 'Given by an admin' : `${p.through}${p.test ? ' (test)' : ''}`,
-      paid: p.through === 'Complimentary' ? '—' : `₹${p.paid}`, market: u.market,
+      id: p.id, userId: u.id, buyer: maskEmail(u.email), plan: p.plan, status: passStatus(p), starts: p.from, ends: p.to,
+      paidWith: `${p.through}${p.test ? ' (test)' : ''}`, paid: p.paid, given: p.paid === 0 && p.through === 'Complimentary', market: u.market,
     })))
     .filter((r) => (
-      (!f.plan || r.code === f.plan) && (!f.state || r.status === f.state)
-      && (!f.source || (f.source === 'complimentary' ? r.given : !r.given))
+      (!f.plan || r.plan === f.plan) && (!f.status || r.status === f.status)
+      && (!f.kind || (f.kind === 'given' ? r.given : !r.given))
       && (!f.market || f.market === 'all' || r.market.toLowerCase() === f.market)
     ))
-    .sort((a, b) => b.starts.localeCompare(a.starts))
+    .sort((a, b) => b.ends.localeCompare(a.ends))
 }
 
 // Actions on a user's passes. Every one needs a reason (checked by the caller).
@@ -52,11 +51,12 @@ export function extendPass(u, hours) {
   last.to = iso(Date.parse(last.to) + h * H)
   recompute(u)
 }
-// A complimentary pass lasts the plan's length; it starts now, or when the user's live and queued passes end.
-export function givePass(u, plan) {
+export function givePass(u, plan, hours, after) {
   const open = u.payments.filter(isOpen)
-  const from = open.length ? Date.parse(open.map((p) => p.to).sort().at(-1)) : NOW
-  u.payments.unshift({ id: `c${Date.now()}`, when: iso(NOW), plan: plan.name, paid: 0, through: 'Complimentary', status: 'paid', from: iso(from), to: iso(from + plan.hours * H) })
+  const from = after && open.length ? Date.parse(open.map((p) => p.to).sort().at(-1)) : NOW
+  const h = Number(hours)
+  if (!(h >= 1 && h <= 8760)) throw new Error('Give 1 to 8,760 hours.')
+  u.payments.unshift({ id: `c${Date.now()}`, when: iso(NOW), plan, paid: 0, through: 'Complimentary', status: 'paid', from: iso(from), to: iso(from + h * H) })
   recompute(u)
 }
 // The live pass ends now; queued ones start now, one after another. No money moves.
@@ -72,16 +72,13 @@ export function endLivePass(u) {
   recompute(u)
 }
 
-// ---- Plan catalog, in the screen's shape (features/plans/api.js turns GET /plans into the same) ----
+// ---- Plan catalog ----
 export function listPlans(plans, users, f = {}) {
   const all = users.flatMap((u) => u.payments)
   return plans
     .filter((p) => !f.market || f.market === 'all' || p.market === 'both' || p.market.toLowerCase() === f.market)
     .map((p) => {
       const mine = all.filter((x) => x.plan === p.name)
-      return {
-        ...p, market: p.market.toLowerCase(), currency: p.market === 'Overseas' ? 'USD' : 'INR',
-        sold: mine.filter((x) => x.paid > 0 && x.status !== 'refunded').length, live: mine.filter((x) => passStatus(x) === 'live').length,
-      }
+      return { ...p, sold: mine.filter((x) => x.paid > 0 && x.status !== 'refunded').length, live: mine.filter((x) => passStatus(x) === 'live').length }
     })
 }

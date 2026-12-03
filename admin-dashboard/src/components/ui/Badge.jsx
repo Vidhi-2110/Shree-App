@@ -1,5 +1,3 @@
-import { words } from '@/lib/adapt'
-
 // Soft pastel pills: a light background with a deeper text colour. (Names are kept; gray is the neutral one.)
 const tones = {
   gray: { background: '#eceaf3', color: '#6b6e8a' },
@@ -32,22 +30,22 @@ const statusTones = {
   assigned: 'blue',
   'in progress': 'yellow',
   fixed: 'green',
-  'wont fix': 'gray',
+  "won't fix": 'gray',
   'wrong information': 'yellow',
-  'harmful unsafe': 'red',
-  'inappropriate sexual': 'red',
-  hateful: 'red',
   inactive: 'gray',
   deleted: 'gray',
-  disabled: 'gray',
   failed: 'red',
   rejected: 'red',
   suspended: 'red',
+  'safety/urgent': 'red',
+  unsafe: 'red',
+  offensive: 'red',
+  wrong: 'yellow',
 }
 
-// <Badge status="active" /> (a server code such as "ended_early" shows as "Ended early")  or  <Badge tone="blue">Custom</Badge>
+// <Badge status="Active" />  or  <Badge tone="blue">Custom</Badge>
 export default function Badge({ status, tone, children }) {
-  const label = children ?? words(String(status ?? ''))
-  const t = tone ?? statusTones[String(status ?? '').toLowerCase().replace(/_/g, ' ')] ?? 'gray'
+  const label = children ?? status
+  const t = tone ?? statusTones[String(status ?? '').toLowerCase()] ?? 'gray'
   return <span style={tones[t]} className="inline-block whitespace-nowrap rounded-full px-3 py-0.5 text-[11px] font-semibold">{label}</span>
 }

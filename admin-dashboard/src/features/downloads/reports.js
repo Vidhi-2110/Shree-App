@@ -1,5 +1,5 @@
 // Mock only: builds the rows of each CSV report. No chat text and no full emails anywhere.
-// The server makes the real files (GET /exports/:report_type); these are sample rows for building the screen.
+// The real backend should return the same columns from GET /downloads/:id?market=&from=&to= (as a CSV file).
 import { maskEmail } from '@/lib/mock/users'
 
 const MARKETS = ['india', 'overseas']
@@ -41,7 +41,7 @@ export const BUILDERS = {
     }))
   },
 
-  ai_cost: (f, { aiUsage }) => {
+  'ai-cost': (f, { aiUsage }) => {
     const ks = keysFor(f.market)
     return aiUsage.daily.filter((d) => inRange(d.date, f)).flatMap((d) => {
       const messages = sum(ks.map((k) => d[k].messages))
@@ -71,17 +71,17 @@ export const BUILDERS = {
       }))
   },
 
-  profit_loss: (f, { revenue, db, buildRevenue }) => buildRevenue(revenue, db, { market: f.market }).monthRows,
+  profit: (f, { revenue, db, buildRevenue }) => buildRevenue(revenue, db, { market: f.market }).monthRows,
 
   // No message text, no note, and never who reported it.
-  reported_messages: (f, { db }) => db.reportedMessages
+  reports: (f, { db }) => db.reportedMessages
     .filter((r) => inRange(r.reportedAt, f) && marketOk(r.market, f.market) && (!f.onlyAssignedTo || r.assignedTo === f.onlyAssignedTo))
-    .map(({ id, reason, status, reportedAt, assignedTo, reopened, model }) => ({
-      id, reported: reportedAt, reason, status, assigned_to: assignedTo ?? '', reopened, model,
+    .map(({ id, reason, status, reportedAt, assignedTo, reopened, model, promptFix }) => ({
+      id, reported: reportedAt, reason, status, assigned_to: assignedTo ?? '', reopened, model, prompt_fix: promptFix ? 'yes' : 'no',
     })),
 
   // Deleted accounts plus the data requests people made (mock requests are made up).
-  data_requests: (f, { db }) => {
+  deletions: (f, { db }) => {
     const deleted = db.users.filter((u) => u.status === 'Deleted' && marketOk(u.market, f.market))
       .map((u, i) => ({ request: `del-${i + 1}`, user: maskEmail(u.email), type: 'deletion', requested: u.lastActive ?? u.signedUp, status: 'done' }))
     const asked = [
@@ -95,7 +95,7 @@ export const BUILDERS = {
     user: maskEmail(u.email), market: u.market, terms_version: u.terms, accepted_at: u.termsAt ?? u.signedUp, age_18_confirmed_at: u.ageConfirmed,
   })),
 
-  audit_log: (f, { db }) => db.auditLog.filter((e) => inRange(e.at, f)).map((e) => ({
+  audit: (f, { db }) => db.auditLog.filter((e) => inRange(e.at, f)).map((e) => ({
     when: e.at, person: e.who, action: e.action, target: `${e.target.type ?? ''} ${e.target.id ?? ''}`.trim(),
     changes: e.changes.map((c) => `${c.field}: ${c.before} -> ${c.after}`).join('; '), reason: e.reason, ip: e.ip,
   })),

@@ -1,6 +1,6 @@
 import QueryBoundary from '@/components/ui/QueryBoundary'
 import { useAuth } from '@/context/AuthContext'
-import { canChange, isOwner } from '@/lib/permissions'
+import { canChange } from '@/lib/permissions'
 import { useSettings } from '@/features/settings/hooks/useSettings'
 import AppSection from '@/features/settings/components/AppSection'
 import ShreeSection from '@/features/settings/components/ShreeSection'
@@ -8,7 +8,7 @@ import ChatSection from '@/features/settings/components/ChatSection'
 import MoneySection from '@/features/settings/components/MoneySection'
 import TermsCard from '@/features/settings/components/TermsCard'
 
-// App-wide settings. Each card saves on its own, with a reason, and reaches the app at once. Terms: owners publish.
+// App-wide settings. Each card saves on its own, with a reason, and reaches the app at once.
 export default function SettingsPage() {
   const { user } = useAuth()
   const readOnly = !canChange(user, 'settings') // view only
@@ -27,7 +27,7 @@ export default function SettingsPage() {
           <MoneySection cards={data.cards} readOnly={readOnly} />
           <section className="space-y-3">
             <h2 className="text-lg font-semibold">Terms and Privacy</h2>
-            <div className="grid gap-4 lg:grid-cols-2"><TermsCard key={data.terms.current.version} terms={data.terms} canPublish={isOwner(user)} /></div>
+            <div className="grid gap-4 lg:grid-cols-2"><TermsCard terms={data.terms} readOnly={readOnly} /></div>
           </section>
           <p className="text-xs text-slate-500">Not here: the reply model is per plan (Plans &amp; Passes); the fallback and memory models are server settings.</p>
         </div>

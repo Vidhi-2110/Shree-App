@@ -17,7 +17,7 @@ export const seeds = { dashboard, aiUsage, awsCost, revenue: { ...revenue, awsCo
 export const clone = (x) => structuredClone(x)
 export const nextId = (list) => Math.max(0, ...list.map((i) => i.id)) + 1
 
-// Every team member in the sample data signs in with this password.
+// Every team member starts with this password until they set their own from an invite or reset link.
 export const MOCK_PASSWORD = 'ChangeMe-12345'
 export const randomToken = (prefix) => `${prefix}_${Array.from({ length: 28 }, () => 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 57)]).join('')}`
 
@@ -35,28 +35,13 @@ export const db = {
   awsBudgets: clone(awsCost.budgets),
 }
 
-// ---- who is signed in (mock only: kept in localStorage so a reload stays signed in; the real app keeps nothing) ----
-const SESSION_KEY = 'shree-mock-session'
-const session = () => { try { return JSON.parse(localStorage.getItem(SESSION_KEY)) } catch { return null } }
-export const signedInAs = (user) => {
-  if (user) localStorage.setItem(SESSION_KEY, JSON.stringify(user))
-  else localStorage.removeItem(SESSION_KEY)
-}
+// ---- who is signed in (read from the saved session) ----
+const session = () => { try { return JSON.parse(localStorage.getItem('auth'))?.user ?? null } catch { return null } }
 export const me = () => session()?.name || 'Admin'
-export const myId = () => session()?.id
 export const myEmail = () => session()?.email ?? ''
 export const myRole = () => String(session()?.role).toLowerCase()
 export const stamp = () => new Date().toISOString().slice(0, 19) + 'Z'
-// Only owners and admins may assign, unassign or reopen a ticket (the server checks this too).
+// Only owners and admins may assign or reopen a ticket (the real backend must check this too).
 export const mayAssign = () => ['owner', 'admin'].includes(myRole())
-// A developer sees only the tickets assigned to them; everyone else sees all. null = every ticket, a name = only theirs.
-export const ticketScope = () => (myRole() === 'developer' ? me() : null)
-
-// An invite or a reset hands out a temporary password like the server's (4 groups of 4, 48 hours). Shown to the owner
-// only when it couldn't be emailed; in mock mode nothing is emailed, so it is always shown.
-export function temporaryPassword(m) {
-  m.password = randomToken('tp').slice(3, 19).replace(/(.{4})(?=.)/g, '$1-')
-  m.status = 'invited'
-  m.temporaryUntil = Date.now() + 48 * 36e5
-  return m.password
-}
+// A developer sees only the tickets assigned to them; owners and admins see all. null = every ticket, a name = only that person's.
+export const ticketScope = () => (['developer', 'moderator'].includes(myRole()) ? me() : null)

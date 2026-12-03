@@ -13,12 +13,11 @@ export default function AppRouter() {
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
           {navigation.flatMap((item) => {
-            const { path, component: Page, detail, param } = item
+            const { path, component: Page, detail } = item
             const element = <RoleGuard item={item}><Page /></RoleGuard>
-            // `param` (such as ':id?') is an optional part of the same page's address, so the page stays mounted.
             const routes = [path === '/'
               ? <Route key={path} index element={element} />
-              : <Route key={path} path={param ? `${path.slice(1)}/${param}` : path.slice(1)} element={element} />]
+              : <Route key={path} path={path.slice(1)} element={element} />]
             if (detail) {
               const Detail = detail.component
               routes.push(<Route key={path + detail.path} path={`${path.slice(1)}/${detail.path}`}

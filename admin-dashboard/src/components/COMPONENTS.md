@@ -6,14 +6,13 @@ UI used by more than one feature. A component that belongs to one feature lives 
 
 | Component | Use |
 | --- | --- |
-| `Card`, `StatCard`, `Button`, `Loader`, `EmptyState` | Basic building blocks |
-| `Badge` | A coloured label. Give it the server's code (`status="ended_early"`) and it shows the words ("Ended early") in that code's colour, or pass the text as children |
+| `Card`, `StatCard`, `Badge`, `Button`, `Loader`, `EmptyState` | Basic building blocks |
 | `Input` (exports `Input`, `Textarea`, `Select`) | Labelled form fields |
 | `Table` | Sortable, optionally searchable and paged table. `columns: [{ key, label, sortable?, render?(row) }]` |
-| `TableFooter` | The row count (or a note) under a table. Files come only from the Downloads page, which the server limits and audits |
+| `ExportFooter` | Row count and "Export CSV" under a table |
 | `FilterBar` (+ `Chip`) | Market and date filters shared by Dashboard, AI usage, AWS cost and Revenue |
 | `Modal`, `ConfirmDialog` | Dialogs. `ConfirmDialog` is a yes / cancel question |
-| `ReasonDialog` | Asks for a reason (5 or more characters, written to the audit log) before an action on a user or pass, plus the action's own fields: hours to extend, the plan for a complimentary pass, the new market, or DELETE typed |
+| `ReasonDialog` | Asks for a reason before an action on a user or pass (used by users and plans) |
 | `RowMenu` | The "…" actions menu of a table row |
 | `QueryBoundary` | Shows loading, error (with retry) or empty for a react-query result, otherwise renders `children(data)`. Every page uses it |
 | `ErrorState` | The error box with a Retry button |

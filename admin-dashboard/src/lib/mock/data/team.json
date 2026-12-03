@@ -8,7 +8,7 @@
   "lastSignIn": "2026-11-27T17:54:00Z",
   "permissions": {
    "dashboard": "view",
-   "ai_usage": "view",
+   "ai-usage": "view",
    "revenue": "change",
    "users": "change",
    "reports": "change",
@@ -27,7 +27,7 @@
   "lastSignIn": "2026-11-27T17:52:00Z",
   "permissions": {
    "dashboard": "view",
-   "ai_usage": "view",
+   "ai-usage": "view",
    "revenue": "change",
    "users": "change",
    "reports": "change",
@@ -46,7 +46,7 @@
   "lastSignIn": "2026-11-27T17:52:00Z",
   "permissions": {
    "dashboard": "view",
-   "ai_usage": "view",
+   "ai-usage": "view",
    "revenue": "change",
    "users": "change",
    "reports": "change",
@@ -65,7 +65,7 @@
   "lastSignIn": "2026-11-27T17:52:00Z",
   "permissions": {
    "dashboard": "view",
-   "ai_usage": "view",
+   "ai-usage": "view",
    "revenue": "none",
    "users": "none",
    "reports": "change",
@@ -84,7 +84,7 @@
   "lastSignIn": "2026-11-27T17:52:00Z",
   "permissions": {
    "dashboard": "view",
-   "ai_usage": "view",
+   "ai-usage": "view",
    "revenue": "none",
    "users": "view",
    "reports": "none",
@@ -99,11 +99,11 @@
   "name": "Ravi",
   "email": "ravi@example.com",
   "role": "developer",
-  "status": "disabled",
+  "status": "off",
   "lastSignIn": "2026-10-02T09:00:00Z",
   "permissions": {
    "dashboard": "view",
-   "ai_usage": "view",
+   "ai-usage": "view",
    "revenue": "none",
    "users": "none",
    "reports": "change",
