@@ -1,11 +1,11 @@
 // Compact charts shared by Dashboard and AI Usage.
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import Card from '../ui/Card.jsx'
-import { num } from '../../utils/format.js'
+import Card from '@/components/ui/Card'
+import { num } from '@/lib/format'
+import { dayLabel } from '@/lib/chart'
 
-export const SEGMENT_COLORS = ['bg-brand-pink', 'bg-brand-purple', 'bg-brand-sky', 'bg-brand-amber', 'bg-[#c9c0d8]']
+const SEGMENT_COLORS = ['bg-brand-pink', 'bg-brand-purple', 'bg-brand-sky', 'bg-brand-amber', 'bg-[#c9c0d8]']
 
-export const dayLabel = (iso) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 
 // Simple one-series bar chart. data: [{ date, value }]. Bars are a soft colour; the last one is the deeper colour.
 // color / strong: the two hex colours. note: the small line under the title.

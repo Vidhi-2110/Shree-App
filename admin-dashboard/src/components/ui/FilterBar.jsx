@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import Button from './Button.jsx'
+import Button from '@/components/ui/Button'
 
 const MARKETS = [['all', 'All'], ['india', 'India'], ['overseas', 'Overseas']]
 const RANGES = [['today', 'Today'], ['7d', '7 days'], ['30d', '30 days']]
@@ -15,16 +14,6 @@ export function Chip({ active, className = '', ...props }) {
       {...props}
     />
   )
-}
-
-// State for the market + date-range filters. `params` goes straight to the API call.
-export function useFilters() {
-  const [market, setMarket] = useState('all')
-  const [range, setRange] = useState('30d')
-  const [custom, setCustom] = useState({ from: '', to: '' })
-  const [applied, setApplied] = useState(null) // { from, to } once "Show" is pressed
-  const params = { market, ...(applied ?? { range }) }
-  return { market, setMarket, range, setRange, custom, setCustom, applied, setApplied, params }
 }
 
 export default function FilterBar({ filters, busy }) {

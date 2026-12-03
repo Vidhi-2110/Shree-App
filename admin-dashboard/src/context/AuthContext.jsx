@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
-import { confirmCode, resendCode, signIn } from '../services/endpoints.js'
+import { confirmCode, resendCode, signIn } from '@/features/auth/api'
 
 const AuthContext = createContext(null)
 

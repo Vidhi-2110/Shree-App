@@ -1,4 +1,4 @@
-import Card from './Card.jsx'
+import Card from '@/components/ui/Card'
 
 // change: percent number (e.g. 4.2 or -1.5). Positive = ▲ green, negative = ▼ red.
 // Pass invertChange for metrics where down is good (e.g. cost).

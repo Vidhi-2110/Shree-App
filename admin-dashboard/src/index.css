@@ -1,9 +1,17 @@
 @import "tailwindcss";
 
+/* To show real Helvetica Neue on every device (including Windows), license the font, put the .woff2 files in public/fonts and uncomment:
+@font-face { font-family: "Helvetica Neue"; font-weight: 300; src: local("Helvetica Neue Light"), url("/fonts/HelveticaNeue-Light.woff2") format("woff2"); }
+@font-face { font-family: "Helvetica Neue"; font-weight: 400; src: local("Helvetica Neue"), url("/fonts/HelveticaNeue-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Helvetica Neue"; font-weight: 500; src: local("Helvetica Neue Medium"), url("/fonts/HelveticaNeue-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Helvetica Neue"; font-weight: 700; src: local("Helvetica Neue Bold"), url("/fonts/HelveticaNeue-Bold.woff2") format("woff2"); }
+*/
+
 /* Pastel look: lilac, rose, sky, mint and butter on a soft lavender page, with dark navy for the strong pills and buttons.
    The "indigo" scale is remapped to lilac so every existing link, spinner and focus ring follows it. */
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Helvetica family: Helvetica Neue where the device has it (Mac, iPhone, iPad), then Helvetica, then the closest look-alikes. */
+  --font-sans: "Helvetica Neue", Helvetica, "Nimbus Sans", "Liberation Sans", Arial, sans-serif;
 
   --color-indigo-50: #f6f3fb;
   --color-indigo-100: #ece6f7;

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { ChevronDown, ChevronUp, Search } from 'lucide-react'
-import Loader from './Loader.jsx'
-import EmptyState from './EmptyState.jsx'
+import Loader from '@/components/ui/Loader'
+import EmptyState from '@/components/ui/EmptyState'
 
 // columns: [{ key, label, sortable?, render?(row) }]  (search covers every column's raw value)
 export default function Table({

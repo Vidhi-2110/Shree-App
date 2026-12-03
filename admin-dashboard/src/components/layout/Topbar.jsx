@@ -1,9 +1,9 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { Bell, ChevronDown, ChevronLeft, ChevronRight, Home, KeyRound, LogOut, Menu, Settings, UserRound } from 'lucide-react'
-import { menu } from '../../config/menu.js'
-import { useAuth } from '../../context/AuthContext.jsx'
-import { canAccess } from '../../utils/roles.js'
+import { navigation as menu } from '@/config/navigation'
+import { useAuth } from '@/context/AuthContext'
+import { canAccess } from '@/lib/permissions'
 
 // Where you are: Home › Users › User details. The page title is the last step.
 // A page with a `detail` route in the menu (like /users/:id) gets a third step, labelled detail.label.

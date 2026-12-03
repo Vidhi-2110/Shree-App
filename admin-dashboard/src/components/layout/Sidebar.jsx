@@ -1,8 +1,8 @@
 import { NavLink } from 'react-router'
 import { Sparkles, X } from 'lucide-react'
-import { menu } from '../../config/menu.js'
-import { useAuth } from '../../context/AuthContext.jsx'
-import { canAccess } from '../../utils/roles.js'
+import { navigation as menu } from '@/config/navigation'
+import { useAuth } from '@/context/AuthContext'
+import { canAccess } from '@/lib/permissions'
 
 export default function Sidebar({ open, collapsed, onClose }) {
   const { user } = useAuth()
