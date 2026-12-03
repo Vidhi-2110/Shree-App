@@ -57,6 +57,8 @@ src/
 Features: `auth` (login, profile, password), `dashboard`, `users` (list + detail), `ai-usage`, `aws-cost`, `revenue`, `plans` (plans + passes),
 `reported-messages`, `settings`, `team`, `downloads`, `audit-log`.
 
+Each folder has its own README: [features](src/features/FEATURES.md) (and one inside every feature), [app](src/app/APP.md), [config](src/config/CONFIG.md), [context](src/context/AUTH_CONTEXT.md), [routes](src/routes/ROUTES.md), [components](src/components/COMPONENTS.md) and [lib](src/lib/LIB.md).
+
 Import with the `@/` alias (`@/features/users/hooks/useUsers`), never with long `../../` paths.
 
 ## Rules
