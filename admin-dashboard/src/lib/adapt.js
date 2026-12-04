@@ -7,10 +7,12 @@ const istToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkat
 const shiftDay = (iso, days) => new Date(Date.parse(`${iso}T00:00:00Z`) + days * 864e5).toISOString().slice(0, 10)
 export const istMonth = () => istToday().slice(0, 7)
 
-// The filter bar's choice as the server's from / to (India days): a range chip counts back from today.
+// The filter bar's choice as the server's from / to (India days): a range chip counts back from today; "month" runs
+// from the 1st of this month.
 export function rangeParams({ range, from, to }) {
   if (from || to) return { from, to }
   const today = istToday()
+  if (range === 'month') return { from: `${today.slice(0, 8)}01`, to: today }
   const back = { today: 0, '7d': 6, '30d': 29 }[range ?? '30d'] ?? 29
   return { from: shiftDay(today, -back), to: today }
 }

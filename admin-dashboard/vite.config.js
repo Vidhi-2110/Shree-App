@@ -16,7 +16,13 @@ export default defineConfig(({ command, mode }) => {
     build: { chunkSizeWarningLimit: 1200 }, // one bundle of about 1.1 MB is fine for an internal admin tool
     // In development the admin API is reached through this server, so the session cookie stays on one address.
     server: {
-      proxy: { '/admin/v1': { target: env.VITE_PROXY_TARGET || 'http://127.0.0.1:8001' } },
+      proxy: {
+        '/admin/v1': {
+          target: env.VITE_PROXY_TARGET || 'http://127.0.0.1:8001',
+          changeOrigin: true, // the staging server answers by host name
+          secure: true,
+        },
+      },
     },
   }
 })
