@@ -1,7 +1,5 @@
 import Button from '@/components/ui/Button'
-
-const MARKETS = [['all', 'All'], ['india', 'India'], ['overseas', 'Overseas']]
-const RANGES = [['today', 'Today'], ['7d', '7 days'], ['30d', '30 days']]
+import { MARKETS, RANGES } from '@/config/filters'
 
 // A tab inside a .chip-group capsule: the chosen one is a navy pill with white text.
 export function Chip({ active, className = '', ...props }) {
@@ -16,7 +14,9 @@ export function Chip({ active, className = '', ...props }) {
   )
 }
 
-export default function FilterBar({ filters, busy }) {
+// `filters` is useFilters() (context/FiltersContext): the choice is shared by every screen. `through`: the last day
+// the date boxes offer (Downloads: the newest day with data).
+export default function FilterBar({ filters, busy, through }) {
   const { market, setMarket, range, setRange, custom, setCustom, applied, setApplied } = filters
   const canShow = custom.from && custom.to && custom.from <= custom.to
 
@@ -32,10 +32,10 @@ export default function FilterBar({ filters, busy }) {
       </div>
       <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
         or
-        <input type="date" aria-label="From" value={custom.from} onChange={(e) => setCustom({ ...custom, from: e.target.value })}
+        <input type="date" aria-label="From" max={through} value={custom.from} onChange={(e) => setCustom({ ...custom, from: e.target.value })}
           className="rounded-xl border-0 bg-white px-3 py-2 text-sm text-slate-600 shadow-sm" />
         to
-        <input type="date" aria-label="To" value={custom.to} onChange={(e) => setCustom({ ...custom, to: e.target.value })}
+        <input type="date" aria-label="To" max={through} value={custom.to} onChange={(e) => setCustom({ ...custom, to: e.target.value })}
           className="rounded-xl border-0 bg-white px-3 py-2 text-sm text-slate-600 shadow-sm" />
         <Button disabled={!canShow} onClick={() => setApplied(custom)}>Show</Button>
       </div>

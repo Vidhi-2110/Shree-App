@@ -14,3 +14,9 @@
 - The data calls come from `features/auth/api.js`.
 
 Permission checks use the `user` from here with the helpers in `lib/permissions.js`.
+
+`FiltersContext.jsx` holds the market and dates chosen in the filter bar: `const { market, setMarket, range, setRange, custom,
+setCustom, applied, setApplied, params } = useFilters()`. One choice for the whole signed-in session: the layout mounts
+`FiltersProvider`, so the choice stays while you move between screens and through a reload (kept in `sessionStorage`), and
+is forgotten on sign-out. Dashboard, AI usage and Downloads share the dates; every screen with the market switch shares the
+market. `params` goes straight to an API call.

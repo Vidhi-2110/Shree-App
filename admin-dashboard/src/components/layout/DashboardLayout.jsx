@@ -3,6 +3,7 @@ import { Outlet } from 'react-router'
 import Sidebar from '@/components/layout/Sidebar'
 import Topbar from '@/components/layout/Topbar'
 import { ChangePasswordDialog, ProfileDialog } from '@/features/auth'
+import { FiltersProvider } from '@/context/FiltersContext'
 
 // One container that fills the browser window: the sidebar on the left, the header and the page on the right.
 // Only the page area scrolls, so nothing inside is ever cut off.
@@ -15,7 +16,9 @@ export default function DashboardLayout() {
   // The menu button opens the drawer on a phone and hides or shows the sidebar on a desktop.
   const toggleMenu = () => (window.matchMedia('(min-width: 768px)').matches ? setCollapsed((c) => !c) : setDrawerOpen(true))
 
+  // FiltersProvider: the market and dates you chose stay while you move between screens (until you sign out).
   return (
+    <FiltersProvider>
     <div className="flex h-screen bg-surface text-slate-800">
       <Sidebar open={drawerOpen} collapsed={collapsed} onClose={() => setDrawerOpen(false)} />
       <div className="flex min-w-0 flex-1 flex-col">
@@ -27,5 +30,6 @@ export default function DashboardLayout() {
       <ProfileDialog open={profileOpen} onClose={() => setProfileOpen(false)} />
       <ChangePasswordDialog open={pwOpen} onClose={() => setPwOpen(false)} />
     </div>
+    </FiltersProvider>
   )
 }

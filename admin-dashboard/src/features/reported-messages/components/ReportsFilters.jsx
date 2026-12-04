@@ -1,7 +1,7 @@
 import { Chip } from '@/components/ui/FilterBar'
+import { MARKETS } from '@/config/filters'
 import { REPORT_REASONS, REPORT_STATUSES } from '@/config/constants'
 
-const MARKETS = [['all', 'All'], ['india', 'India'], ['overseas', 'Overseas']]
 const STATUS_FILTERS = [
   { value: '', label: 'All statuses' }, { value: 'open', label: 'Open (assigned or in progress)' }, { value: 'resolved', label: 'Resolved (closed)' },
   ...REPORT_STATUSES,

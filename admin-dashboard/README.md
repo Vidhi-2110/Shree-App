@@ -60,14 +60,14 @@ The server answers `{ status, message, data }`; `call` passes `data` (and `messa
 ```
 src/
   app/             App, providers (query client, router, auth) and the route table
-  config/          navigation.js (sidebar + routes), permissions.js, constants.js, audit.js
-  context/         AuthContext: who is signed in, sign-in steps, idle timeout
+  config/          navigation.js (sidebar + routes), permissions.js, constants.js, filters.js, audit.js
+  context/         AuthContext: who is signed in, sign-in steps, idle timeout; FiltersContext: the market and dates, shared by every screen
   routes/          ProtectedRoute (signed in?) and RoleGuard (may this role open the page?)
   components/
     ui/            Card, Table, Modal, Button, Input, FilterBar, QueryBoundary, ErrorState, EmptyState, Loader ...
     charts/        small shared chart pieces
     layout/        DashboardLayout, Sidebar, Topbar
-  lib/             api.js (axios + call()), adapt.js (server shape -> screen shape), permissions.js, format.js, file.js, markdown.js, useFilters.js
+  lib/             api.js (axios + call()), adapt.js (server shape -> screen shape), permissions.js, format.js, file.js, markdown.js
     mock/          the shared in-memory database (db.js), audit helper, seed JSON in data/
   features/
     <name>/

@@ -1,7 +1,7 @@
 import FilterBar from '@/components/ui/FilterBar'
 import QueryBoundary from '@/components/ui/QueryBoundary'
 import { MiniBars } from '@/components/charts/mini'
-import { useFilters } from '@/lib/useFilters'
+import { useFilters } from '@/context/FiltersContext'
 import { useAiUsage } from '@/features/ai-usage/hooks/useAiUsage'
 import UsageTiles from '@/features/ai-usage/components/UsageTiles'
 import SinceLaunchCard from '@/features/ai-usage/components/SinceLaunchCard'

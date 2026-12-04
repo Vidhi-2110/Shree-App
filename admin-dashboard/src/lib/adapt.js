@@ -7,12 +7,18 @@ const istToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkat
 const shiftDay = (iso, days) => new Date(Date.parse(`${iso}T00:00:00Z`) + days * 864e5).toISOString().slice(0, 10)
 export const istMonth = () => istToday().slice(0, 7)
 
-// The filter bar's choice as the server's from / to (India days): a range chip counts back from today.
+// A quick range ending on `last` (YYYY-MM-DD) as [from, to]: Today, 7 or 30 days counted back, or This month from the 1st.
+export function rangeDays(range, last) {
+  if (range === 'month') return [`${last.slice(0, 8)}01`, last]
+  const back = { today: 0, '7d': 6, '30d': 29 }[range] ?? 29
+  return [shiftDay(last, -back), last]
+}
+
+// The filter bar's choice as the server's from / to (India days): a quick range ends today.
 export function rangeParams({ range, from, to }) {
   if (from || to) return { from, to }
-  const today = istToday()
-  const back = { today: 0, '7d': 6, '30d': 29 }[range ?? '30d'] ?? 29
-  return { from: shiftDay(today, -back), to: today }
+  const [start, end] = rangeDays(range ?? '30d', istToday())
+  return { from: start, to: end }
 }
 
 // The market switch: 'all' | 'india' | 'overseas'; the server takes the same words.

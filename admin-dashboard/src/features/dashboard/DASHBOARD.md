@@ -11,7 +11,8 @@ The home page: the health of the product at a glance for a market and a date ran
 Overview (users, messages, sign-ups) and gender split, four gradient stat cards (AI cost today, passes running, AI cost per active user, profit this month),
 four small daily charts, users by last message (a click opens Users filtered to that group), reply-language and market splits, and retention by sign-up week.
 
-The filter bar at the top (market + dates, 30 days to start) is shared with other pages through `lib/useFilters.js`.
+The filter bar at the top (market + dates; All · 30 days to start) is shared with the other screens through `useFilters()`
+(`context/FiltersContext.jsx`): your choice stays when you open another screen and come back, until you sign out.
 
 ## Folder
 

@@ -1,11 +1,11 @@
 import Card from '@/components/ui/Card'
 import Button from '@/components/ui/Button'
 import { Chip } from '@/components/ui/FilterBar'
+import { MARKETS } from '@/config/filters'
 import { Input, Select } from '@/components/ui/Input'
 import { GROUPS } from '@/features/users/hooks/useUserFilters'
 import { usePlanChoices } from '@/features/users/hooks/usePlanChoices'
 
-const MARKETS = [['all', 'All'], ['india', 'India'], ['overseas', 'Overseas']]
 const STATUSES = [{ value: 'active', label: 'Active' }, { value: 'suspended', label: 'Suspended' }]
 const SORTS = [
   { value: 'last_active_at', label: 'Last active' }, { value: 'signed_up_at', label: 'Signed up' },

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import QueryBoundary from '@/components/ui/QueryBoundary'
 import { useAuth } from '@/context/AuthContext'
+import { useFilters } from '@/context/FiltersContext'
 import { canChange } from '@/lib/permissions'
 import { useRevenue } from '@/features/revenue/hooks/useRevenue'
 import RevenueFilters from '@/features/revenue/components/RevenueFilters'
@@ -17,7 +18,7 @@ import DollarRatesCard from '@/features/revenue/components/DollarRatesCard'
 export default function RevenuePage() {
   const { user } = useAuth()
   const canEdit = canChange(user, 'revenue')
-  const [market, setMarket] = useState('all')
+  const { market, setMarket } = useFilters() // shared with every screen (context/FiltersContext)
   const [month, setMonth] = useState('') // '' = the latest month
   const query = useRevenue({ market, ...(month && { month }) })
 
