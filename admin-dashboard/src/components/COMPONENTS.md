@@ -24,4 +24,4 @@ UI used by more than one feature. A component that belongs to one feature lives 
 
 ## layout/
 
-`DashboardLayout` (sidebar + header + the page, filling the window; only the page scrolls), `Sidebar` (built from `config/navigation.js`, only items the user may open) and `Topbar` (breadcrumb, settings link, user menu with Profile, Change password and Log out).
+`DashboardLayout` (sidebar + header + the page, filling the window; only the page scrolls), `Sidebar` (built from `config/navigation.js`, only items the user may open) `Topbar` (page title, breadcrumb, settings link, user menu with Profile, Change password and Log out) and `Breadcrumb` (Home › page › detail…, built from the address and `config/navigation.js` by `useBreadcrumbs`; earlier steps are links).

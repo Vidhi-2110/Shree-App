@@ -19,10 +19,12 @@ export default function AppRouter() {
             const routes = [path === '/'
               ? <Route key={path} index element={element} />
               : <Route key={path} path={param ? `${path.slice(1)}/${param}` : path.slice(1)} element={element} />]
-            if (detail) {
-              const Detail = detail.component
-              routes.push(<Route key={path + detail.path} path={`${path.slice(1)}/${detail.path}`}
-                element={<RoleGuard item={item}><Detail /></RoleGuard>} />)
+            // Each `detail` (and a `detail` inside it, like an Edit page under User details) is one more route below.
+            let base = path.slice(1)
+            for (let d = detail; d; d = d.detail) {
+              const Detail = d.component
+              base = `${base}/${d.path}`
+              routes.push(<Route key={base} path={base} element={<RoleGuard item={item}><Detail /></RoleGuard>} />)
             }
             return routes
           })}
