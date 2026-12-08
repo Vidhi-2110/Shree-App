@@ -1,6 +1,6 @@
 import { Chip } from '@/components/ui/FilterBar'
+import { MARKETS } from '@/config/filters'
 
-const MARKETS = [['all', 'All'], ['india', 'India'], ['overseas', 'Overseas']]
 
 // The market tabs and the month picker.
 export default function RevenueFilters({ market, onMarket, month, months, onMonth, busy }) {

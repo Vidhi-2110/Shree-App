@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import QueryBoundary from '@/components/ui/QueryBoundary'
 import { useAuth } from '@/context/AuthContext'
+import { useFilters } from '@/context/FiltersContext'
 import { canChange } from '@/lib/permissions'
 import { usePlans } from '@/features/plans/hooks/usePlans'
 import { usePasses } from '@/features/plans/hooks/usePasses'
@@ -15,7 +16,7 @@ export default function PlansPage() {
   const { user } = useAuth()
   const canChangePlans = canChange(user, 'plans')
   const [tab, setTab] = useState('plans')
-  const [market, setMarket] = useState('all')
+  const { market, setMarket } = useFilters() // shared with every screen (context/FiltersContext)
   const [creating, setCreating] = useState(false)
   const [passFilters, setPassFilters] = useState({ plan: '', state: '', source: '' })
   const [buyer, setBuyer] = useState(null) // the user ID of the buyer shown beside the list

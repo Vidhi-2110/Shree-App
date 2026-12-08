@@ -1,7 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { onSessionEvent } from '@/lib/api'
-import { resetFilters } from '@/lib/useFilters'
 import { confirmCode, getProfile, resendCode, signIn, signOut } from '@/features/auth/api'
 
 const AuthContext = createContext(null)
@@ -28,7 +27,6 @@ export function AuthProvider({ children }) {
 
   const forget = useCallback((why) => {
     if (why === 'idle' || why === 'expired') { try { sessionStorage.setItem('signedOut', why) } catch { /* ignore */ } }
-    resetFilters() // the next person starts with the default filters
     queryClient.clear() // nothing from this session stays on screen for the next person
     setUser(null)
   }, [queryClient])

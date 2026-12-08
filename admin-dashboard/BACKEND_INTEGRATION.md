@@ -1,28 +1,11 @@
-# Connecting the admin panel to the Shree backend (task guide)
+# Connecting the admin panel to the Shree backend
 
-This guide explains how the admin panel must talk to the Shree admin API: which call each screen makes, why,
-and the rules the server enforces. It is written so you can connect the panel without reading the backend code.
+This guide explains how the admin panel talks to the Shree admin API: which call each screen makes, why it is
+built that way, and what to do when you add or change something. It is written so you can work on the panel
+without reading the backend code.
 
-## Your task
-
-Right now every screen answers from sample data (`mock.js`). Your job is to connect each screen to the real admin
-API, following this guide. Work through it in this order:
-
-1. **The request layer** (section 3): the axios instance in `lib/api.js` with base `/admin/v1`, the session
-   cookie, the `X-CSRF-Token` header, the `{ status, message, data }` envelope, errors, and the `call()` helper
-   with an adapter per feature. The current code uses `/api`, a bearer token and `localStorage`: all three must go.
-2. **Sign-in** (section 4): password, emailed code, CSRF token, the temporary-password screen, sign-out.
-3. **Permissions** (section 5): the server's keys and role presets.
-4. **Each screen** (section 6), one at a time. A good order: Dashboard, Users, Plans, Reported messages, Settings,
-   Team, Downloads, Audit log, AI usage, AWS cost, Revenue.
-5. **Security and deploying** (sections 8 and 10), including making `vite build` refuse mock mode.
-
-Keep mock mode working as you go, so screens can still be built without a backend.
-
-**About names in this guide:** the API facts (endpoints, fields, codes, rules, limits) are fixed by the server;
-follow them exactly. Code names such as `lib/adapt.js`, `setCsrfToken`, `ChoosePasswordStep`, `AccessNotice`,
-`BuyerPanel` or the `ACTIONS` table describe how a finished reference version did it. You may build it your own
-way. When you're done, or stuck, compare with the reference on the `connect-backend` branch of this repo.
+The panel is already connected; every screen calls the real API. Use this guide to understand what is there and
+to extend it safely.
 
 ---
 
@@ -287,13 +270,15 @@ Setting keys: `app_version`, `features`, `maintenance`, `share`, `support_email`
 ### Team: `/team` · Needs: Owner
 | Call | Why |
 | --- | --- |
-| `GET /team` | Everyone, with role, permissions, status (`active` / `disabled`) and last sign-in |
+| `GET /team` | Everyone, with role, permissions, status (`active` / `disabled`), last sign-in and `protected` (a protected owner: offer no remove, turn off, role change or reset) |
 | `POST /team/invite` `{ email, name, role, permissions? }` | Emails a temporary password (48 hours). → `{ member, emailed, temporary_password }`. If `emailed` is false, show `temporary_password` **once** (`AccessNotice`), never store it |
 | `PATCH /team/{id}` | **One change per call**: `{ role }`, or `{ permissions }`, or `{ status: "active"\|"disabled" }`. A new role starts from its preset, so save the role first, then permissions if they differ |
 | `POST /team/{id}/reset` | Ends their sessions and emails a new temporary password (same answer as invite) |
 
 Send `permissions` as `{ key: "view"\|"change" }`: leave screens with no access out, and send nothing for an
-owner. You can't act on yourself, and the last active owner can't be turned off or changed (`last_owner`).
+owner. You can't act on yourself, and the last active owner can't be turned off or changed (`last_owner`). A
+protected owner (made with the server command) can't be removed, turned off, demoted or reset by anyone in the
+panel (`protected_owner`); only the server command changes them.
 
 ### Downloads: `/downloads` · Needs: Downloads view (each report has its own rule)
 | Call | Why |
@@ -328,6 +313,7 @@ action codes and labels are in `config/audit.js`. An unknown code still shows, a
 | `invalid_credentials` · `account_locked` · `code_invalid` · `login_token_expired` · `temporary_password_expired` | 401/403/423 | Sign-in screens show `message` |
 | `rate_limited` | 429 | Show `message` (too many codes or downloads) |
 | `last_owner` | 409 | Team: keep at least one owner |
+| `protected_owner` | 409 | Team: a protected owner is changed only on the server |
 | `email_unavailable` | 503 | Email couldn't be sent; try again |
 | anything else | 5xx | Show `message`; the error state offers "Try again" |
 

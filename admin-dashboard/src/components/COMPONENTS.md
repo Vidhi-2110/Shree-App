@@ -11,7 +11,7 @@ UI used by more than one feature. A component that belongs to one feature lives 
 | `Input` (exports `Input`, `Textarea`, `Select`) | Labelled form fields |
 | `Table` | Sortable, optionally searchable and paged table. `columns: [{ key, label, sortable?, render?(row) }]` |
 | `TableFooter` | The row count (or a note) under a table. Files come only from the Downloads page, which the server limits and audits |
-| `FilterBar` (+ `Chip`) | Market and date filters shared by Dashboard, AI usage, AWS cost and Revenue |
+| `FilterBar` (+ `Chip`) | The market switch and dates (Today, 7 days, 30 days, This month, or your own dates) on Dashboard, AI usage and Downloads, from `useFilters()` so the choice is shared; `through` caps the date boxes. `Chip` is the tab used by every filter |
 | `Modal`, `ConfirmDialog` | Dialogs. `ConfirmDialog` is a yes / cancel question |
 | `ReasonDialog` | Asks for a reason (5 or more characters, written to the audit log) before an action on a user or pass, plus the action's own fields: hours to extend, the plan for a complimentary pass, the new market, or DELETE typed |
 | `RowMenu` | The "…" actions menu of a table row |

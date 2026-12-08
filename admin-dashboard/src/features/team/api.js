@@ -6,6 +6,7 @@ import * as mock from '@/features/team/mock'
 const toMember = (m) => ({
   id: m.id, name: m.name, email: m.email, role: m.role, permissions: fullLevels(m.permissions), status: m.status,
   lastSignIn: m.last_login_at, inviteExpires: m.invite_expires_at,
+  isProtected: m.protected, // a protected owner: only the server command can remove, turn off, demote or reset them
 })
 // What the server takes: view and change only (a screen left out is hidden), and nothing for an owner.
 const given = (permissions) => Object.fromEntries(Object.entries(permissions).filter(([, level]) => level !== 'none'))

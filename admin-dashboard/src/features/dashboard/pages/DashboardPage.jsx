@@ -1,6 +1,6 @@
 import FilterBar from '@/components/ui/FilterBar'
 import QueryBoundary from '@/components/ui/QueryBoundary'
-import { useFilters } from '@/lib/useFilters'
+import { useFilters } from '@/context/FiltersContext'
 import { useDashboard } from '@/features/dashboard/hooks/useDashboard'
 import OverviewCard from '@/features/dashboard/components/OverviewCard'
 import GenderCard from '@/features/dashboard/components/GenderCard'
@@ -10,7 +10,7 @@ import UsersByLastMessage from '@/features/dashboard/components/UsersByLastMessa
 import SplitsCard from '@/features/dashboard/components/SplitsCard'
 import RetentionCard from '@/features/dashboard/components/RetentionCard'
 
-// Health of the product at a glance; dates from the top (30 days to start).
+// Health of the product at a glance; market and dates from the top (All · 30 days to start, then your last choice).
 export default function DashboardPage() {
   const filters = useFilters()
   const query = useDashboard(filters.params)

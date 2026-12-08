@@ -1,16 +1,18 @@
 import { useState } from 'react'
+import FilterBar from '@/components/ui/FilterBar'
 import QueryBoundary from '@/components/ui/QueryBoundary'
+import { MARKETS } from '@/config/filters'
+import { useFilters } from '@/context/FiltersContext'
+import { rangeDays } from '@/lib/adapt'
 import { useDownload, useDownloadInfo } from '@/features/downloads/hooks/useDownloads'
-import DownloadFilters from '@/features/downloads/components/DownloadFilters'
 import DownloadNotice from '@/features/downloads/components/DownloadNotice'
 import ReportsList from '@/features/downloads/components/ReportsList'
-import { MARKETS, resolveRange } from '@/features/downloads/components/downloadRange'
 
-// CSV reports for a market and dates. The server lists only the reports you may download.
+// CSV reports for a market and dates, the same choice as on the Dashboard and AI usage. A quick range ends on the newest
+// day with data. The server lists only the reports you may download.
 export default function DownloadsPage() {
-  const [market, setMarket] = useState('all')
-  const [range, setRange] = useState('30d')
-  const [applied, setApplied] = useState(null) // { from, to } once Show is pressed
+  const filters = useFilters()
+  const { market, range, applied } = filters
   const [message, setMessage] = useState(null) // { id, ok, text }
   const query = useDownloadInfo()
   const get = useDownload({
@@ -21,12 +23,11 @@ export default function DownloadsPage() {
   return (
     <QueryBoundary query={query}>
       {(info) => {
-        const [from, to] = applied && range === 'custom' ? [applied.from, applied.to] : resolveRange(range, info.through)
+        const [from, to] = applied ? [applied.from, applied.to] : rangeDays(range, info.through)
         const left = Math.max(0, info.limit - info.used)
         return (
           <div className="space-y-4">
-            <DownloadFilters market={market} onMarket={setMarket} range={range} onRange={setRange} through={info.through}
-              onCustom={(c) => { setApplied(c); setRange('custom') }} />
+            <FilterBar filters={filters} through={info.through} />
             <DownloadNotice limit={info.limit} left={left} />
             <p className="text-xs text-slate-500">For {from} to {to} · {MARKETS.find(([v]) => v === market)[1]} · data runs to {info.through}</p>
             <ReportsList reports={info.reports} message={message}

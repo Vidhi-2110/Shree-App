@@ -12,11 +12,15 @@ Who is on the team, their role and what each person may use. Owners only.
   sent, the password is shown to you once instead (`AccessNotice`) to give them privately. They sign in with it, then choose their own
   password; every sign-in needs an emailed code.
 - **Permissions…:** change a role and the level per screen (none / view / change). A role is only a starting point (`presetFor(role)` in
-  `config/permissions.js`, the same presets as the server); the permissions are what count. Owners always may use everything.
+  `config/permissions.js`, the same presets as the server); the permissions are what count. Owners always may use everything: for the owner role the grid is greyed out
+  and also lists Team (view + change), which only owners have and nobody can be given.
   The server takes one change at a time, so a new role is saved first and then the permissions.
 - **Turn off / Turn on:** a turned-off person is signed out and cannot sign in.
 - **Reset:** their password stops working, they are signed out, and a new temporary password is emailed (or shown to you once, as above).
 - You cannot act on your own row, and the last active owner cannot be turned off or made something else.
+- **Protected owners** (🔒 next to the role; the owner made with the server command) have no actions menu: nobody can remove,
+  turn off, demote or reset them here, not even another owner. Only `python -m shree.admin.owner` on the server can
+  (`protect`, `unprotect`, `restore`); the server answers `409 protected_owner` otherwise (backend ADR-0055).
 
 ## Folder
 

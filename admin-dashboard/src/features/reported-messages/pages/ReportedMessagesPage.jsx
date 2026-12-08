@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import QueryBoundary from '@/components/ui/QueryBoundary'
 import { useAuth } from '@/context/AuthContext'
+import { useFilters } from '@/context/FiltersContext'
 import { canAssign, canChange } from '@/lib/permissions'
 import { useReports } from '@/features/reported-messages/hooks/useReports'
 import ReportsFilters from '@/features/reported-messages/components/ReportsFilters'
@@ -15,7 +16,7 @@ export default function ReportedMessagesPage() {
   const { user } = useAuth()
   const { id: selected } = useParams()
   const navigate = useNavigate()
-  const [market, setMarket] = useState('all')
+  const { market, setMarket } = useFilters() // shared with every screen (context/FiltersContext)
   const [status, setStatus] = useState('')
   const [reason, setReason] = useState('')
   const query = useReports({ market, status, reason })

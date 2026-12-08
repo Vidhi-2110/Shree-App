@@ -27,4 +27,4 @@ Filters (market and month), alerts (a missing dollar rate, or sales through Goog
 
 - The server does the calculation; `api.js` turns its answer (amounts in paise and cents) into the cards' shape. The mock's version is `lib/mock/revenue.js` (`buildRevenue`).
 - Payments come from the shared mock database, so refunds on the Users page change the numbers here.
-- Adding or deleting a cost and setting a rate need a reason and are written to the audit log.
+- Adding or deleting a cost and setting a rate are written to the audit log (no reason is asked for these).

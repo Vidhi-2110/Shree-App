@@ -1,7 +1,7 @@
 import Button from '@/components/ui/Button'
 import { Chip } from '@/components/ui/FilterBar'
+import { MARKETS } from '@/config/filters'
 
-const MARKETS = [['all', 'All'], ['india', 'India'], ['overseas', 'Overseas']]
 const TABS = [['plans', 'Plans'], ['passes', 'Passes']]
 
 // The Plans / Passes tabs, the market tabs, and the New plan button (people who may change Plans).

@@ -17,8 +17,8 @@ CSV reports for a market and a date range.
 
 | Path | What it is |
 | --- | --- |
-| `pages/DownloadsPage.jsx` | Filters, notice, and the list of reports you may download |
-| `components/` | `DownloadFilters` (market, Today / 7 / 30 days, or your own dates), `DownloadNotice`, `ReportsList`, `downloadRange.js` |
+| `pages/DownloadsPage.jsx` | The shared filter bar (`FilterBar`: the same market and dates as Dashboard and AI usage; a quick range ends on the newest day with data), notice, and the list of reports you may download |
+| `components/` | `DownloadNotice`, `ReportsList` |
 | `hooks/useDownloads.js` | `useDownloadInfo`, `useDownload` |
 | `api.js` | `getDownloadInfo` (the reports you may get, newest day with data, downloads used, limit), `downloadReport` (saves the file under the server's file name) |
 | `mock.js` / `reports.js` | Mock only: the report list with the same access rules, and `reports.js` builds each report's rows (`BUILDERS`) in the browser |
