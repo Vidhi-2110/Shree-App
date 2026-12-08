@@ -27,7 +27,7 @@ export default function MemberDialog({ member, onClose, onSaved }) {
         <div>
           <p className="mb-1 text-sm font-medium text-slate-700">What they may do:</p>
           <div className="rounded-lg border border-slate-200 px-3 py-1">
-            <PermissionGrid value={owner ? presetFor('owner') : f.permissions} disabled={owner} onChange={(permissions) => setF({ ...f, permissions })} />
+            <PermissionGrid value={f.permissions} owner={owner} onChange={(permissions) => setF({ ...f, permissions })} />
           </div>
           {owner && <p className="mt-1 text-xs text-slate-500">Owners may use everything, and they manage the team.</p>}
         </div>
