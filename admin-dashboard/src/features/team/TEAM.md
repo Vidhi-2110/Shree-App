@@ -23,7 +23,7 @@ Who is on the team, their role and what each person may use. Owners only.
 | Path | What it is |
 | --- | --- |
 | `pages/TeamPage.jsx` | List, "show turned-off people", dialogs |
-| `components/` | `TeamTable` (with when an unused invite runs out), `MemberDialog` (invite / edit), `PermissionGrid`, `TeamActionDialog` (confirm off / on / reset), `AccessNotice` (the temporary password, once), `mayUse.js` |
+| `components/` | `TeamTable` (with when an unused invite runs out), `MemberDialog` (invite / edit), `PermissionGrid`, `TeamActionDialog` (confirm off / on / reset), `AccessNotice` (the temporary password, once), `ScreenChip` (`ScreenChip`, `RoleChip` and `Chip`: a screen or role as a soft pill in its colour, `screenColor` and `roleColor` in `config/permissions.js`) |
 | `hooks/` | `useTeam`, `useTeamMutations` (`useSaveMember`, `useMemberAction`) |
 | `api.js` / `mock.js` | `getTeam`, `inviteMember`, `updateMember`, `setMemberOn`, `resetMember` |
 

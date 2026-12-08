@@ -1,4 +1,5 @@
 import { OWNER_ONLY_SCREEN, SCREENS } from '@/config/permissions'
+import ScreenChip from '@/features/team/components/ScreenChip'
 
 // The grid of screens × none / view / change. Screens that cannot be changed have no change option.
 // owner: the role is owner; adds the owners-only Team row (always view + change).
@@ -17,7 +18,7 @@ export default function PermissionGrid({ value, onChange, disabled, owner = fals
       <tbody>
         {screens.map((s) => (
           <tr key={s.key} className="border-t border-slate-100">
-            <td className="py-1.5">{s.label}</td>
+            <td className="py-1.5 pr-2"><ScreenChip screen={s} /></td>
             {['none', 'view', 'change'].map((lvl) => (
               <td key={lvl} className="py-1.5">
                 {lvl === 'change' && !s.change ? <span className="text-slate-300 dark:text-night-empty">—</span> : (

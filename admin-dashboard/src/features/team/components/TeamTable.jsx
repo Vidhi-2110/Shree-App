@@ -3,17 +3,30 @@ import Table from '@/components/ui/Table'
 import Badge from '@/components/ui/Badge'
 import RowMenu from '@/components/ui/RowMenu'
 import TableFooter from '@/components/ui/TableFooter'
-import { words } from '@/lib/adapt'
 import { dateTime } from '@/lib/format'
-import { mayUse } from '@/features/team/components/mayUse'
+import { SCREENS } from '@/config/permissions'
+import ScreenChip, { Chip, RoleChip } from '@/features/team/components/ScreenChip'
+import { roleColor } from '@/config/permissions'
+
+// What they may use: a pill per screen (✎ = may change). Owners may use everything.
+function MayUse({ m }) {
+  if (m.role === 'owner') return <Chip color={roleColor('owner')}>Everything ✎</Chip>
+  const screens = SCREENS.filter((s) => m.permissions[s.key] && m.permissions[s.key] !== 'none')
+  if (!screens.length) return <span className="text-xs">nothing</span>
+  return (
+    <span className="flex flex-wrap gap-1.5">
+      {screens.map((s) => <ScreenChip key={s.key} screen={s} change={m.permissions[s.key] === 'change'} />)}
+    </span>
+  )
+}
 
 // The people: name, email, role, what they may use, status, last sign-in, and a menu of actions (not on your own row).
 export default function TeamTable({ rows, me, error, onEdit, onAction }) {
   const columns = [
     { key: 'name', label: 'Name', sortable: true },
     { key: 'email', label: 'Email', sortable: true },
-    { key: 'role', label: 'Role', sortable: true, render: (m) => words(m.role) },
-    { key: 'may', label: 'May use', render: (m) => <span className="text-xs">{mayUse(m)}</span> },
+    { key: 'role', label: 'Role', sortable: true, render: (m) => <RoleChip role={m.role} /> },
+    { key: 'may', label: 'May use', render: (m) => <MayUse m={m} /> },
     {
       key: 'status', label: 'Status', sortable: true,
       render: (m) => (
