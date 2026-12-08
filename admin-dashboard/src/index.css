@@ -43,6 +43,90 @@
   --color-surface: #f6f1fa; /* the panel: header, page area */
 
   --shadow-card: 0 6px 24px rgba(120, 100, 170, 0.1);
+
+  /* Roles that change with the theme. These are the light values; .dark (below) swaps them. */
+  --color-card: #ffffff;
+  --color-popover: #ffffff; /* tooltips, menus */
+  --color-line: #f0eaf7; /* dividers and borders inside a card */
+  --color-control: #e2d9ef; /* input borders */
+  --color-grid: #eee9f6; /* chart gridlines */
+  --color-axis: #9aa0b8; /* chart axis labels */
+  --color-legend: #6b6e8a; /* chart legends */
+  --color-table-head: #efe9f7;
+  --color-row-hover: #f3eefb;
+  --color-row-hover-soft: #faf8fd;
+  --color-row-hover-line: #d9cff0;
+  --color-tip-line: #e8e1f3;
+  --color-segment-rest: #c9c0d8; /* the last, neutral part of a stacked bar */
+  --color-on-navy: #ffffff; /* text on a brand-navy pill or button */
+  --color-navy-hover: #2d3068;
+
+  /* Light sidebar */
+  --color-sidebar-top: #ede5fb;
+  --color-sidebar-bottom: #e4daf8;
+  --color-sidebar-ink: #43366e; /* logo, menu items, footer */
+  --color-sidebar-active: #5b3fc4; /* the selected item's text and icon */
+
+  /* Dark mode palette. Every dark-mode colour comes from here. */
+  --color-night-page: #090b1c; /* also the selected sidebar item, so it joins the page like a tab */
+  --color-night-ink: #070b1c; /* text on white and on solid data colours */
+  --color-night-card: #171926;
+  --color-night-sidebar: #1c2038;
+  --color-night-popover: #262838;
+  --color-night-line: rgb(255 255 255 / 0.07); /* card borders, gridlines */
+  --color-night-control: rgb(255 255 255 / 0.1); /* input and control borders */
+  --color-night-heading: #ffffff; /* headings and values */
+  --color-night-body: #e8e6f5;
+  --color-night-secondary: #c9c6e0; /* secondary text, legends */
+  --color-night-th: #b7b3d1; /* table headers */
+  --color-night-muted: #9b97b8; /* muted text, captions */
+  --color-night-empty: #6d6989; /* empty values */
+  --color-night-highlight-ink: #0b1410; /* text on the highlight card */
+  --color-night-badge-ink: #10121c; /* text on a solid badge */
+
+  /* Data colours (dark mode) */
+  --color-data-mint: #7fe3c4;
+  --color-data-lime: #d2f56e;
+  --color-data-lavender: #d9b0ff;
+  --color-data-violet: #7b74f2;
+  --color-data-sky: #6ec1ff;
+  --color-data-coral: #ff9466;
+  --color-data-pink: #f7759b;
+}
+
+/* dark: utilities apply under <html class="dark"> (set by the theme toggle, see lib/theme.js). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* A soft pill or circle in one colour. Light: --tint-bg / --tint-fg. Dark: --tone as text or icon on the same colour
+   at 13% (pill, with a 40% edge) or 15% (icon circle). */
+@utility tint {
+  background-color: var(--tint-bg);
+  color: var(--tint-fg);
+  @variant dark {
+    background-color: color-mix(in srgb, var(--tone) 13%, transparent);
+    color: var(--tone);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 40%, transparent);
+  }
+}
+/* A soft label pill in one colour (--chip): the colour at 40% on white with a thin edge and navy text; dark mode, the colour
+   as text on itself at 13% with a 40% edge (the table-badge rule). */
+@utility chip {
+  background-color: color-mix(in srgb, var(--chip) 40%, white);
+  color: var(--color-brand-navy);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chip) 75%, white);
+  @variant dark {
+    background-color: color-mix(in srgb, var(--chip) 13%, transparent);
+    color: var(--chip);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chip) 40%, transparent);
+  }
+}
+@utility icon-tint {
+  background-color: var(--tint-bg);
+  color: var(--tint-fg);
+  @variant dark {
+    background-color: color-mix(in srgb, var(--tone) 15%, transparent);
+    color: var(--tone);
+  }
 }
 
 body {
@@ -57,3 +141,183 @@ body {
   display: inline-flex; align-items: center; gap: 0.125rem; padding: 0.25rem; border-radius: 9999px;
   background: rgba(255, 255, 255, 0.75); box-shadow: 0 1px 4px rgba(90, 70, 150, 0.08);
 }
+
+.sidebar { background: linear-gradient(180deg, var(--color-sidebar-top), var(--color-sidebar-bottom)); }
+
+/* The dashboard's stat cards: a two-colour pastel gradient (--from, --to) with a white mini chart. */
+.stat-card {
+  background: linear-gradient(135deg, var(--from), var(--to));
+  --stat-ink: rgb(255 255 255 / 0.92); /* the mini chart */
+  --stat-latest: var(--stat-ink); /* its last bar */
+  --stat-fill: #ffffff; /* area fill, top and bottom opacity */
+  --stat-fill-top: 0.4;
+  --stat-fill-bottom: 0.4;
+  --stat-badge: var(--tone);
+}
+.stat-fill-top { stop-color: var(--stat-fill); stop-opacity: var(--stat-fill-top); }
+.stat-fill-bottom { stop-color: var(--stat-fill); stop-opacity: var(--stat-fill-bottom); }
+
+/* ---------- Dark mode ---------- */
+.dark {
+  color-scheme: dark; /* native date pickers, selects and scrollbars */
+
+  --color-page: var(--color-night-page);
+  --color-surface: var(--color-night-page);
+  --color-card: var(--color-night-card);
+  --color-popover: var(--color-night-popover);
+  --color-line: var(--color-night-line);
+  --color-control: var(--color-night-control);
+  --color-grid: var(--color-night-line);
+  --color-axis: var(--color-night-muted);
+  --color-legend: var(--color-night-secondary);
+  --color-table-head: var(--color-night-line);
+  --color-row-hover: var(--color-night-popover);
+  --color-row-hover-soft: var(--color-night-popover);
+  --color-row-hover-line: var(--color-night-control);
+  --color-tip-line: var(--color-night-line);
+  --color-segment-rest: var(--color-night-empty);
+
+  /* Navy is the strong ink: headings turn white, and navy pills and buttons become white with page-coloured text. */
+  --color-brand-navy: var(--color-night-heading);
+  --color-on-navy: var(--color-night-ink);
+  --color-navy-hover: var(--color-night-body);
+
+  /* Grey text and lines */
+  --color-slate-900: var(--color-night-heading);
+  --color-slate-800: var(--color-night-body);
+  --color-slate-700: var(--color-night-body);
+  --color-slate-600: var(--color-night-secondary);
+  --color-slate-500: var(--color-night-muted);
+  --color-slate-400: var(--color-night-muted);
+  --color-slate-300: var(--color-night-control); /* used for borders; grey text using it has a dark: class */
+  --color-slate-200: var(--color-night-control);
+  --color-slate-100: var(--color-night-line);
+  --color-slate-50: var(--color-night-line);
+
+  /* The pastels become data colours (no yellow: butter and peach become coral) */
+  --color-brand-pink: var(--color-data-pink);
+  --color-brand-pink-strong: var(--color-data-pink);
+  --color-brand-purple: var(--color-data-lavender);
+  --color-brand-purple-strong: var(--color-data-lavender);
+  --color-brand-sky: var(--color-data-sky);
+  --color-brand-sky-strong: var(--color-data-sky);
+  --color-brand-mint: var(--color-data-mint);
+  --color-brand-mint-strong: var(--color-data-mint);
+  --color-brand-amber: var(--color-data-coral);
+  --color-brand-amber-strong: var(--color-data-coral);
+  --color-brand-peach: var(--color-data-coral);
+
+  /* Links, spinner, focus rings, progress bars */
+  --color-indigo-50: color-mix(in srgb, var(--color-data-lavender) 13%, transparent);
+  --color-indigo-100: color-mix(in srgb, var(--color-data-lavender) 13%, transparent);
+  --color-indigo-200: color-mix(in srgb, var(--color-data-lavender) 40%, transparent);
+  --color-indigo-300: color-mix(in srgb, var(--color-data-lavender) 40%, transparent);
+  --color-indigo-400: color-mix(in srgb, var(--color-data-lavender) 40%, transparent);
+  --color-indigo-500: var(--color-data-violet);
+  --color-indigo-600: var(--color-data-lavender);
+  --color-indigo-700: var(--color-data-lavender);
+  --color-indigo-800: var(--color-data-lavender);
+  --color-indigo-900: var(--color-data-lavender);
+
+  /* Status colours: notices and messages are the data colour on itself at 13% with a 40% edge */
+  --color-red-50: color-mix(in srgb, var(--color-data-pink) 13%, transparent);
+  --color-red-200: color-mix(in srgb, var(--color-data-pink) 40%, transparent);
+  --color-red-400: var(--color-data-pink);
+  --color-red-500: var(--color-data-pink);
+  --color-red-600: var(--color-data-pink);
+  --color-red-800: var(--color-data-pink);
+  --color-green-50: color-mix(in srgb, var(--color-data-mint) 13%, transparent);
+  --color-green-200: color-mix(in srgb, var(--color-data-mint) 40%, transparent);
+  --color-green-600: var(--color-data-mint);
+  --color-green-700: var(--color-data-mint);
+  --color-green-800: var(--color-data-mint);
+  --color-amber-50: color-mix(in srgb, var(--color-data-coral) 13%, transparent);
+  --color-amber-200: color-mix(in srgb, var(--color-data-coral) 40%, transparent);
+  --color-amber-400: var(--color-data-coral);
+  --color-amber-500: var(--color-data-coral);
+  --color-amber-900: var(--color-data-coral);
+  --color-yellow-50: color-mix(in srgb, var(--color-data-coral) 13%, transparent);
+  --color-yellow-200: color-mix(in srgb, var(--color-data-coral) 40%, transparent);
+  --color-yellow-800: var(--color-data-coral);
+
+  /* One colour per metric, everywhere it appears. Set only in dark mode: in light mode each chart keeps its own
+     pastel, given as the fallback in metric('users', '#…') (lib/chart.js). */
+  --metric-users: var(--color-data-sky); /* daily active users */
+  --metric-mau: var(--color-data-violet); /* monthly active users */
+  --metric-signups: var(--color-data-mint);
+  --metric-messages: var(--color-data-pink);
+  --metric-messages-per-user: var(--color-data-lavender);
+  --metric-ai-cost: var(--color-data-coral);
+  --metric-ai-cost-per-user: var(--color-data-lavender);
+  --metric-passes: var(--color-data-violet);
+  --metric-revenue: var(--color-data-violet);
+  --metric-profit: var(--color-data-lime);
+  --metric-tokens-input: var(--color-data-violet);
+  --metric-tokens-cached: var(--color-data-sky);
+  --metric-tokens-output: var(--color-data-coral);
+
+  /* Category colours (donuts, stacked bars, AWS services), same rule: dark only, light fallback in tone('mint', '#…'). */
+  --tone-mint: var(--color-data-mint);
+  --tone-lime: var(--color-data-lime);
+  --tone-lavender: var(--color-data-lavender);
+  --tone-violet: var(--color-data-violet);
+  --tone-sky: var(--color-data-sky);
+  --tone-coral: var(--color-data-coral);
+  --tone-pink: var(--color-data-pink);
+  --tone-rest: var(--color-night-empty);
+  --tip-text: var(--color-night-body); /* a custom tooltip's lines (each has its colour swatch) */
+  --bar-latest: var(--color-white); /* the latest bar of a bar chart */
+}
+
+.dark body { background: var(--color-night-page); color: var(--color-night-body); }
+.dark .chip-group { background: var(--color-night-card); box-shadow: inset 0 0 0 1px var(--color-night-control); }
+.dark .sidebar { background: var(--color-night-sidebar); }
+
+/* Cards sit flat with a hairline edge: no shadow, no glow. */
+.dark .shadow-card { box-shadow: inset 0 0 0 1px var(--color-night-line); }
+
+/* KPI cards: the card colour up to 45%, then the card's data colour (--tone) at 19%. Chart and badge in that colour. */
+.dark .stat-card {
+  background: linear-gradient(135deg, var(--color-night-card) 45%, color-mix(in srgb, var(--tone) 19%, var(--color-night-card)));
+  --stat-ink: var(--tone);
+  --stat-latest: var(--color-white);
+  --stat-fill: var(--tone);
+  --stat-fill-top: 0.35;
+  --stat-fill-bottom: 0;
+}
+/* The one highlight card: mint to lime, dark text, a white badge. */
+.dark .stat-card-highlight {
+  background: linear-gradient(115deg, var(--color-data-mint), var(--color-data-lime));
+  --color-brand-navy: var(--color-night-highlight-ink);
+  --color-brand-pink-strong: var(--color-night-highlight-ink);
+  --stat-ink: var(--color-night-highlight-ink);
+  --stat-latest: var(--color-night-highlight-ink);
+  --stat-fill: var(--color-night-highlight-ink);
+  --stat-badge: var(--color-white);
+}
+
+/* Charts (recharts): CSS here wins over the colours passed as SVG attributes. */
+.dark .recharts-default-tooltip {
+  background: var(--color-night-popover) !important;
+  border: 1px solid var(--color-night-line) !important;
+  border-radius: 0.75rem;
+}
+.dark .recharts-tooltip-label { color: var(--color-night-heading); }
+/* Lines in body text: violet as text is below 4.5:1 on the popover. */
+.dark .recharts-tooltip-item { color: var(--color-night-body) !important; }
+.dark .recharts-tooltip-cursor { fill: var(--color-night-line); stroke: var(--color-night-control); }
+.dark .recharts-cartesian-axis-tick-value { fill: var(--color-night-muted); }
+.dark .recharts-cartesian-axis-line,
+.dark .recharts-cartesian-axis-tick-line { stroke: var(--color-night-control); }
+.dark .recharts-cartesian-grid line { stroke: var(--color-night-line); }
+.dark .recharts-pie-sector path { stroke: var(--color-night-card); }
+.dark .recharts-active-dot circle { stroke: var(--color-night-card); }
+/* Line and area charts: a solid 2.5px line; area fills fade from 35% to 0%. */
+.dark .recharts-line-curve,
+.dark .recharts-area-curve { stroke-width: 2.5px; }
+.dark .area-fade-top { stop-opacity: 0.35; }
+.dark .area-fade-bottom { stop-opacity: 0; }
+/* Bar charts: the hovered bar is white. */
+.dark .bars-hover .recharts-bar-rectangle:hover path { fill: var(--color-white); }
+/* The sign-in page's wave */
+.dark .login-wave stop { stop-color: var(--color-data-violet); stop-opacity: 0.12; }

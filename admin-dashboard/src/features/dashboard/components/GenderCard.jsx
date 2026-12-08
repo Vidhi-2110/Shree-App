@@ -26,11 +26,11 @@ export default function GenderCard({ data }) {
           <p className="text-xs text-slate-400">total users</p>
         </div>
       </div>
-      <div className="mt-4 grid grid-cols-3 divide-x divide-[#f0eaf7] text-center">
+      <div className="mt-4 grid grid-cols-3 divide-x divide-line text-center">
         {gender.map((g, i) => (
           <div key={g.label} className="px-2">
             <p className="text-2xl font-extrabold text-brand-navy">{g.value}<sup className="text-sm">%</sup></p>
-            <p className="flex items-center justify-center gap-1 text-xs text-slate-400"><span className="h-2 w-2 rounded-full" style={{ background: DONUT[i % DONUT.length] }} />{g.label}</p>
+            <p className="flex items-center justify-center gap-1 text-xs text-slate-400 dark:text-night-secondary"><span className="h-2 w-2 rounded-full" style={{ background: DONUT[i % DONUT.length] }} />{g.label}</p>
           </div>
         ))}
       </div>

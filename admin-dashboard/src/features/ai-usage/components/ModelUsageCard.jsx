@@ -1,8 +1,9 @@
 import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 import Card from '@/components/ui/Card'
 import { num } from '@/lib/format'
+import { tone } from '@/lib/chart'
 
-const COLORS = ['#b9aee0', '#e8a3bf', '#9fd4bd', '#f2d894', '#a9c7e8']
+const COLORS = [tone('lavender', '#b9aee0'), tone('pink', '#e8a3bf'), tone('mint', '#9fd4bd'), tone('coral', '#f2d894'), tone('sky', '#a9c7e8')]
 
 // Messages today by AI model. (Hidden on the page for now; see AiUsagePage.)
 export default function ModelUsageCard({ rows }) {

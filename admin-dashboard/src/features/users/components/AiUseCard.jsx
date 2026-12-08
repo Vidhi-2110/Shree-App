@@ -5,6 +5,7 @@ import TableFooter from '@/components/ui/TableFooter'
 import QueryBoundary from '@/components/ui/QueryBoundary'
 import { Chip } from '@/components/ui/FilterBar'
 import { MiniBars } from '@/components/charts/mini'
+import { metric } from '@/lib/chart'
 import { useUserUsage } from '@/features/users/hooks/useUserUsage'
 import { words } from '@/lib/adapt'
 import { num } from '@/lib/format'
@@ -35,7 +36,7 @@ export default function AiUseCard({ user }) {
       <QueryBoundary query={query}>
         {(usage) => (
           <>
-            <MiniBars title={`Cost per day · ${label}`} data={usage.daily} format={usd} height="h-36" />
+            <MiniBars title={`Cost per day · ${label}`} data={usage.daily} color={metric('ai-cost', '#c4b8e6')} format={usd} height="h-36" />
             <div className="mt-4">
               <Table columns={columns} rows={usage.rows.map((r) => ({ ...r, id: r.purpose }))} searchable={false} emptyTitle="No AI use" />
             </div>

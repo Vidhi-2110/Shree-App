@@ -1,18 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { Bell, ChevronDown, KeyRound, LogOut, Menu, Settings, UserRound } from 'lucide-react'
+import { Bell, ChevronDown, KeyRound, LogOut, Menu, Moon, Settings, Sun, UserRound } from 'lucide-react'
 import { navigation as menu } from '@/config/navigation'
 import { useAuth } from '@/context/AuthContext'
 import { canAccess } from '@/lib/permissions'
 import Breadcrumb from '@/components/layout/Breadcrumb'
 import { useBreadcrumbs } from '@/components/layout/useBreadcrumbs'
+import { useDarkMode } from '@/lib/theme'
 
-// The header of the page area: title with the breadcrumb under it on the left; bell, settings and your menu on the right.
+// The header of the page area: title with the breadcrumb under it on the left; light/dark, bell, settings and your menu on the right.
 export default function Topbar({ onMenuClick, onChangePassword, onProfile }) {
   const { user, logout } = useAuth()
   const { trail, title } = useBreadcrumbs()
   const [userMenuOpen, setUserMenuOpen] = useState(false)
   const userMenuRef = useRef(null)
+  const [dark, setDark] = useDarkMode()
 
   const initial = (user?.name || user?.email || '?')[0].toUpperCase()
   const settings = menu.find((m) => m.path === '/settings')
@@ -38,11 +40,15 @@ export default function Topbar({ onMenuClick, onChangePassword, onProfile }) {
       </div>
 
       <div className="ml-auto flex items-center gap-3">
-        <button className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-500 shadow-sm hover:text-brand-purple-strong" aria-label="Notifications">
+        <button onClick={() => setDark(!dark)} className="flex h-9 w-9 items-center justify-center rounded-full bg-card text-slate-500 shadow-sm hover:text-brand-purple-strong"
+          aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Light mode' : 'Dark mode'}>
+          {dark ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
+        <button className="flex h-9 w-9 items-center justify-center rounded-full bg-card text-slate-500 shadow-sm hover:text-brand-purple-strong" aria-label="Notifications">
           <Bell size={16} />
         </button>
         {settings && canAccess(user, settings) && (
-          <Link to="/settings" className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-500 shadow-sm hover:text-brand-purple-strong" aria-label="Settings">
+          <Link to="/settings" className="flex h-9 w-9 items-center justify-center rounded-full bg-card text-slate-500 shadow-sm hover:text-brand-purple-strong" aria-label="Settings">
             <Settings size={16} />
           </Link>
         )}
@@ -53,13 +59,13 @@ export default function Topbar({ onMenuClick, onChangePassword, onProfile }) {
             className="flex items-center gap-2 rounded-full bg-brand-navy py-1.5 pl-1.5 pr-3 shadow-sm"
             aria-label="User menu"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-brand-pink to-brand-purple text-xs font-semibold text-white">{initial}</span>
-            <ChevronDown size={14} className="text-white/80" />
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-brand-pink to-brand-purple text-xs font-semibold text-white dark:from-data-coral dark:to-data-pink dark:text-night-ink">{initial}</span>
+            <ChevronDown size={14} className="text-on-navy/80" />
           </button>
           {userMenuOpen && (
-            <div className="absolute right-0 z-30 mt-3 w-56 rounded-lg bg-white py-1 shadow-[0_8px_30px_rgba(34,48,89,0.18)]">
+            <div className="absolute right-0 z-30 mt-3 w-56 rounded-lg bg-popover py-1 shadow-[0_8px_30px_rgba(34,48,89,0.18)] dark:shadow-none dark:ring-1 dark:ring-inset dark:ring-line">
               <div className="border-b border-slate-100 px-3 py-2">
-                <p className="text-sm font-medium">{user?.name}</p>
+                <p className="text-sm font-medium dark:text-night-heading">{user?.name}</p>
                 <p className="truncate text-xs text-slate-500">{user?.role} · {user?.email}</p>
               </div>
               <button

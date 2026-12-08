@@ -3,11 +3,15 @@ import Table from '@/components/ui/Table'
 import { num } from '@/lib/format'
 
 const pct = (v) => (v == null ? '—' : `${v.toFixed(1)}%`)
-// A soft coloured pill with the percentage, then how many people that is: "41.2% (486)".
-const PILLS = { day1: ['#e5def5', '#6b58b0'], day7: ['#f8dbe7', '#c3567f'], day30: ['#d7efe4', '#2f8a63'] }
+// A soft coloured pill with the percentage, then how many people that is: "41.2% (486)". [light background, light text, dark colour]
+const PILLS = {
+  day1: ['#e5def5', '#6b58b0', 'var(--color-data-lavender)'],
+  day7: ['#f8dbe7', '#c3567f', 'var(--color-data-pink)'],
+  day30: ['#d7efe4', '#2f8a63', 'var(--color-data-mint)'],
+}
 const back = (r, k) => (r[k] == null ? '—' : (
   <span className="flex items-center gap-2">
-    <span className="rounded-full px-2.5 py-0.5 text-xs font-semibold" style={{ background: PILLS[k][0], color: PILLS[k][1] }}>{pct(r[k])}</span>
+    <span className="tint rounded-full px-2.5 py-0.5 text-xs font-semibold" style={{ '--tint-bg': PILLS[k][0], '--tint-fg': PILLS[k][1], '--tone': PILLS[k][2] }}>{pct(r[k])}</span>
     <span className="text-slate-600">({num(Math.round((r.users * r[k]) / 100))})</span>
   </span>
 ))

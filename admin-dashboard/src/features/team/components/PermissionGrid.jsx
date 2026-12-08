@@ -1,13 +1,12 @@
-import { SCREENS, presetFor } from '@/config/permissions'
-
-// Shown only for owners: they manage the team, and nobody else can be given it (the server keeps it for owners).
-const TEAM = { key: 'team', label: 'Team', change: true }
+import { OWNER_ONLY_SCREEN, SCREENS } from '@/config/permissions'
+import ScreenChip from '@/features/team/components/ScreenChip'
 
 // The grid of screens × none / view / change. Screens that cannot be changed have no change option.
-// For an owner it shows everything, Team included, greyed out: owners may do everything.
-export default function PermissionGrid({ value, onChange, owner }) {
-  const rows = owner ? [...SCREENS, TEAM] : SCREENS
-  const levels = owner ? { ...presetFor('owner'), team: 'change' } : value
+// owner: the role is owner; adds the owners-only Team row (always view + change).
+export default function PermissionGrid({ value, onChange, disabled, owner = false }) {
+  const at = SCREENS.findIndex((s) => s.key === OWNER_ONLY_SCREEN.after) + 1
+  const screens = owner ? [...SCREENS.slice(0, at), OWNER_ONLY_SCREEN, ...SCREENS.slice(at)] : SCREENS
+  const levelOf = (s) => (s === OWNER_ONLY_SCREEN ? 'change' : value[s.key])
   return (
     <table className="w-full text-sm">
       <thead>
@@ -17,14 +16,14 @@ export default function PermissionGrid({ value, onChange, owner }) {
         </tr>
       </thead>
       <tbody>
-        {rows.map((s) => (
+        {screens.map((s) => (
           <tr key={s.key} className="border-t border-slate-100">
-            <td className="py-1.5">{s.label}</td>
+            <td className="py-1.5 pr-2"><ScreenChip screen={s} /></td>
             {['none', 'view', 'change'].map((lvl) => (
               <td key={lvl} className="py-1.5">
-                {lvl === 'change' && !s.change ? <span className="text-slate-300">—</span> : (
+                {lvl === 'change' && !s.change ? <span className="text-slate-300 dark:text-night-empty">—</span> : (
                   <label className="flex items-center gap-1.5">
-                    <input type="radio" name={`perm-${s.key}`} disabled={owner} checked={levels[s.key] === lvl}
+                    <input type="radio" name={`perm-${s.key}`} disabled={disabled} checked={levelOf(s) === lvl}
                       onChange={() => onChange({ ...value, [s.key]: lvl })} aria-label={`${s.label}: ${lvl}`} />
                     {lvl === 'change' ? 'view + change' : lvl}
                   </label>

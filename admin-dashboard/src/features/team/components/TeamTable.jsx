@@ -4,9 +4,21 @@ import Table from '@/components/ui/Table'
 import Badge from '@/components/ui/Badge'
 import RowMenu from '@/components/ui/RowMenu'
 import TableFooter from '@/components/ui/TableFooter'
-import { words } from '@/lib/adapt'
 import { dateTime } from '@/lib/format'
-import { mayUse } from '@/features/team/components/mayUse'
+import { SCREENS, roleColor } from '@/config/permissions'
+import ScreenChip, { Chip, RoleChip } from '@/features/team/components/ScreenChip'
+
+// What they may use: a pill per screen (✎ = may change). Owners may use everything.
+function MayUse({ m }) {
+  if (m.role === 'owner') return <Chip color={roleColor('owner')}>Everything ✎</Chip>
+  const screens = SCREENS.filter((s) => m.permissions[s.key] && m.permissions[s.key] !== 'none')
+  if (!screens.length) return <span className="text-xs">nothing</span>
+  return (
+    <span className="flex flex-wrap gap-1.5">
+      {screens.map((s) => <ScreenChip key={s.key} screen={s} change={m.permissions[s.key] === 'change'} />)}
+    </span>
+  )
+}
 
 // The people: name, email, role, what they may use, status, last sign-in, and a menu of actions (not on your own row,
 // and not for a protected owner: only a command on the server can remove, turn off, demote or reset them).
@@ -20,7 +32,7 @@ export default function TeamTable({ rows, me, error, onEdit, onAction }) {
       key: 'role', label: 'Role', sortable: true,
       render: (m) => (
         <span className="inline-flex items-center gap-1 whitespace-nowrap">
-          {words(m.role)}
+          <RoleChip role={m.role} />
           {m.isProtected && (
             <span title={PROTECTED} className="inline-flex text-brand-purple-strong">
               <Lock size={13} aria-hidden="true" /><span className="sr-only">protected</span>
@@ -29,7 +41,7 @@ export default function TeamTable({ rows, me, error, onEdit, onAction }) {
         </span>
       ),
     },
-    { key: 'may', label: 'May use', render: (m) => <span className="text-xs">{mayUse(m)}</span> },
+    { key: 'may', label: 'May use', render: (m) => <MayUse m={m} /> },
     {
       key: 'status', label: 'Status', sortable: true,
       render: (m) => (

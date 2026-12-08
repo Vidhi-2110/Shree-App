@@ -8,7 +8,7 @@ export default function AccessNotice({ access, onHide }) {
       {temporaryPassword && (
         <p className="mt-2">
           Temporary password for {member.name} ({member.email}):{' '}
-          <span className="select-all rounded bg-white px-2 py-0.5 font-mono text-sm">{temporaryPassword}</span>
+          <span className="select-all rounded bg-card px-2 py-0.5 font-mono text-sm">{temporaryPassword}</span>
         </p>
       )}
       <button className="mt-2 text-xs underline" onClick={onHide}>Hide</button>
