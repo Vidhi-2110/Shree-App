@@ -11,6 +11,9 @@ export const SCREENS = [
   { key: 'downloads', label: 'Downloads', change: false },
   { key: 'audit', label: 'Audit log', change: false },
 ]
+// The team screen is owners only, so it is not a permission (the server has no 'team' key). The permission list shows
+// it, after Settings, only for an owner, as something they may do.
+export const OWNER_ONLY_SCREEN = { key: 'team', label: 'Team', change: true, after: 'settings' }
 // From the most to the least access. Owners may do everything and manage the team.
 export const TEAM_ROLES = ['owner', 'admin', 'developer', 'viewer']
 
