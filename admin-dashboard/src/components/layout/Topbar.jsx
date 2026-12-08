@@ -59,7 +59,7 @@ export default function Topbar({ onMenuClick, onChangePassword, onProfile }) {
             className="flex items-center gap-2 rounded-full bg-brand-navy py-1.5 pl-1.5 pr-3 shadow-sm"
             aria-label="User menu"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-brand-pink to-brand-purple text-xs font-semibold text-white dark:from-data-coral dark:to-data-pink dark:text-night-page">{initial}</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-brand-pink to-brand-purple text-xs font-semibold text-white dark:from-data-coral dark:to-data-pink dark:text-night-ink">{initial}</span>
             <ChevronDown size={14} className="text-on-navy/80" />
           </button>
           {userMenuOpen && (

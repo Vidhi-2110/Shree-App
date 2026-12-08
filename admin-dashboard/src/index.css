@@ -61,10 +61,17 @@
   --color-on-navy: #ffffff; /* text on a brand-navy pill or button */
   --color-navy-hover: #2d3068;
 
+  /* Light sidebar */
+  --color-sidebar-top: #ede5fb;
+  --color-sidebar-bottom: #e4daf8;
+  --color-sidebar-ink: #43366e; /* logo, menu items, footer */
+  --color-sidebar-active: #5b3fc4; /* the selected item's text and icon */
+
   /* Dark mode palette. Every dark-mode colour comes from here. */
-  --color-night-page: #070b1c;
+  --color-night-page: #090b1c; /* also the selected sidebar item, so it joins the page like a tab */
+  --color-night-ink: #070b1c; /* text on white and on solid data colours */
   --color-night-card: #171926;
-  --color-night-sidebar: #0d1124;
+  --color-night-sidebar: #1c2038;
   --color-night-popover: #262838;
   --color-night-line: rgb(255 255 255 / 0.07); /* card borders, gridlines */
   --color-night-control: rgb(255 255 255 / 0.1); /* input and control borders */
@@ -73,7 +80,6 @@
   --color-night-secondary: #c9c6e0; /* secondary text, legends */
   --color-night-th: #b7b3d1; /* table headers */
   --color-night-muted: #9b97b8; /* muted text, captions */
-  --color-night-nav: #c9bfe0; /* sidebar items */
   --color-night-empty: #6d6989; /* empty values */
   --color-night-highlight-ink: #0b1410; /* text on the highlight card */
   --color-night-badge-ink: #10121c; /* text on a solid badge */
@@ -124,7 +130,7 @@ body {
   background: rgba(255, 255, 255, 0.75); box-shadow: 0 1px 4px rgba(90, 70, 150, 0.08);
 }
 
-.sidebar { background: linear-gradient(180deg, #d9a7c9 0%, #b890c8 55%, #a58ac9 100%); }
+.sidebar { background: linear-gradient(180deg, var(--color-sidebar-top), var(--color-sidebar-bottom)); }
 
 /* The dashboard's stat cards: a two-colour pastel gradient (--from, --to) with a white mini chart. */
 .stat-card {
@@ -161,7 +167,7 @@ body {
 
   /* Navy is the strong ink: headings turn white, and navy pills and buttons become white with page-coloured text. */
   --color-brand-navy: var(--color-night-heading);
-  --color-on-navy: var(--color-night-page);
+  --color-on-navy: var(--color-night-ink);
   --color-navy-hover: var(--color-night-body);
 
   /* Grey text and lines */

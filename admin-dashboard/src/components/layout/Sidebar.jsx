@@ -16,19 +16,19 @@ export default function Sidebar({ open, collapsed, onClose }) {
         }`}
       />
 
-      {/* A drawer on a phone; the soft rose-to-lilac left side of the panel on a desktop (can be hidden with the menu button).
+      {/* A drawer on a phone; the soft lilac left side of the panel on a desktop (can be hidden with the menu button).
           The colours are .sidebar in index.css. */}
       <aside
-        className={`sidebar fixed inset-y-0 left-0 z-40 flex w-64 flex-col text-white transition-transform duration-200 md:static md:z-auto md:shrink-0 md:translate-x-0 ${
+        className={`sidebar fixed inset-y-0 left-0 z-40 flex w-64 flex-col text-sidebar-ink transition-transform dark:text-white duration-200 md:static md:z-auto md:shrink-0 md:translate-x-0 ${
           open ? 'translate-x-0' : '-translate-x-full'
         } ${collapsed ? 'md:hidden' : ''}`}
       >
         <div className="flex h-24 shrink-0 items-center justify-between px-8">
           <span className="flex items-center gap-3 text-2xl font-bold tracking-tight">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/30 dark:bg-white/10"><Sparkles size={17} /></span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sidebar-ink/30 text-white dark:bg-white/10"><Sparkles size={17} /></span>
             Shree
           </span>
-          <button onClick={onClose} className="text-white/80 md:hidden" aria-label="Close menu">
+          <button onClick={onClose} className="text-sidebar-ink dark:text-white/80 md:hidden" aria-label="Close menu">
             <X size={20} />
           </button>
         </div>
@@ -43,8 +43,8 @@ export default function Sidebar({ open, collapsed, onClose }) {
               className={({ isActive }) =>
                 `flex items-center gap-4 rounded-l-full py-3.5 pl-5 pr-4 text-[15px] transition-colors ${
                   isActive
-                    ? 'bg-white font-semibold text-brand-navy shadow-sm dark:text-night-page'
-                    : 'text-white/90 hover:bg-white/15 hover:text-white dark:text-night-nav dark:hover:bg-white/7 dark:hover:text-night-heading'
+                    ? 'bg-white font-semibold text-sidebar-active shadow-sm dark:bg-night-page dark:text-night-heading dark:shadow-none'
+                    : 'text-sidebar-ink hover:bg-white/50 dark:text-night-secondary dark:hover:bg-white/6 dark:hover:text-night-heading'
                 }`
               }
             >
@@ -55,8 +55,8 @@ export default function Sidebar({ open, collapsed, onClose }) {
         </nav>
 
         {/* Who is signed in. Password, profile and log out are in the menu under the avatar. */}
-        <div className="shrink-0 px-8 pb-6 pt-3 text-xs text-white/85">
-          <p className="truncate text-white/70 dark:text-night-muted">{user?.name} · {user?.role}</p>
+        <div className="shrink-0 px-8 pb-6 pt-3 text-xs text-sidebar-ink dark:text-white/85">
+          <p className="truncate text-sidebar-ink dark:text-night-muted">{user?.name} · {user?.role}</p>
         </div>
       </aside>
     </>
