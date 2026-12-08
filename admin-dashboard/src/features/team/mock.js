@@ -9,6 +9,8 @@ const teamView = ({ password, temporaryUntil, ...m }) => ( // eslint-disable-lin
 const member = (id) => db.team.find((x) => x.id === id)
 const activeOwners = () => db.team.filter((m) => m.role === 'owner' && m.status === 'active').length
 const keepAnOwner = (m) => { if (m.role === 'owner' && m.status === 'active' && activeOwners() <= 1) throw new Error('The team needs at least one active owner.') }
+// A protected owner (made by the server command) is changed only on the server, as the server says (`protected_owner`).
+const notProtected = (m) => { if (m.isProtected) throw new Error('This owner is protected: only a command on the server can change them.') }
 // Nothing is emailed in mock mode, so the temporary password is always shown, as when the email didn't go out.
 const access = (m, message) => ({ member: teamView(m), emailed: false, temporaryPassword: m.password, message })
 
@@ -26,7 +28,7 @@ export function inviteMember({ email, name, role, permissions }) {
 
 export function updateMember(id, { role, permissions }) {
   const m = member(id)
-  if (role !== 'owner') keepAnOwner(m)
+  if (role !== 'owner') { notProtected(m); keepAnOwner(m) }
   const was = { role: m.role, ...m.permissions }
   Object.assign(m, { role, permissions: fullLevels(role === 'owner' ? {} : permissions) })
   addAudit('admin.change', { type: 'admin', id }, { changes: diff(was, { role: m.role, ...m.permissions }) })
@@ -35,7 +37,7 @@ export function updateMember(id, { role, permissions }) {
 
 export function setMemberOn(id, on) {
   const m = member(id)
-  if (!on) keepAnOwner(m)
+  if (!on) { notProtected(m); keepAnOwner(m) }
   if (on && !m.lastSignIn && m.status !== 'invited') throw new Error('They have no password yet: reset their access to email them one.')
   const was = m.status
   m.status = on ? (m.lastSignIn ? 'active' : 'invited') : 'disabled'
@@ -45,6 +47,7 @@ export function setMemberOn(id, on) {
 
 export function resetMember(id) {
   const m = member(id)
+  notProtected(m)
   keepAnOwner(m)
   const was = m.status
   temporaryPassword(m) // the old password stops working

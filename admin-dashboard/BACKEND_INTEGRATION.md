@@ -270,13 +270,15 @@ Setting keys: `app_version`, `features`, `maintenance`, `share`, `support_email`
 ### Team: `/team` · Needs: Owner
 | Call | Why |
 | --- | --- |
-| `GET /team` | Everyone, with role, permissions, status (`active` / `disabled`) and last sign-in |
+| `GET /team` | Everyone, with role, permissions, status (`active` / `disabled`), last sign-in and `protected` (a protected owner: offer no remove, turn off, role change or reset) |
 | `POST /team/invite` `{ email, name, role, permissions? }` | Emails a temporary password (48 hours). → `{ member, emailed, temporary_password }`. If `emailed` is false, show `temporary_password` **once** (`AccessNotice`), never store it |
 | `PATCH /team/{id}` | **One change per call**: `{ role }`, or `{ permissions }`, or `{ status: "active"\|"disabled" }`. A new role starts from its preset, so save the role first, then permissions if they differ |
 | `POST /team/{id}/reset` | Ends their sessions and emails a new temporary password (same answer as invite) |
 
 Send `permissions` as `{ key: "view"\|"change" }`: leave screens with no access out, and send nothing for an
-owner. You can't act on yourself, and the last active owner can't be turned off or changed (`last_owner`).
+owner. You can't act on yourself, and the last active owner can't be turned off or changed (`last_owner`). A
+protected owner (made with the server command) can't be removed, turned off, demoted or reset by anyone in the
+panel (`protected_owner`); only the server command changes them.
 
 ### Downloads: `/downloads` · Needs: Downloads view (each report has its own rule)
 | Call | Why |
@@ -311,6 +313,7 @@ action codes and labels are in `config/audit.js`. An unknown code still shows, a
 | `invalid_credentials` · `account_locked` · `code_invalid` · `login_token_expired` · `temporary_password_expired` | 401/403/423 | Sign-in screens show `message` |
 | `rate_limited` | 429 | Show `message` (too many codes or downloads) |
 | `last_owner` | 409 | Team: keep at least one owner |
+| `protected_owner` | 409 | Team: a protected owner is changed only on the server |
 | `email_unavailable` | 503 | Email couldn't be sent; try again |
 | anything else | 5xx | Show `message`; the error state offers "Try again" |
 
