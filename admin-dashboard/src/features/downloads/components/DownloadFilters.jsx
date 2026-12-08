@@ -3,7 +3,7 @@ import Button from '@/components/ui/Button'
 import { Chip } from '@/components/ui/FilterBar'
 import { MARKETS, RANGES } from '@/features/downloads/components/downloadRange'
 
-const dateClass = 'rounded-xl border-0 bg-white px-3 py-2 text-sm text-slate-600 shadow-sm'
+const dateClass = 'rounded-xl border-0 bg-card px-3 py-2 text-sm text-slate-600 shadow-sm dark:ring-1 dark:ring-inset dark:ring-control'
 
 // Market, a quick range, or your own dates (Show applies them).
 export default function DownloadFilters({ market, onMarket, range, onRange, through, onCustom }) {

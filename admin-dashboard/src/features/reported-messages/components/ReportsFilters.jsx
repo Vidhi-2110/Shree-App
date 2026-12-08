@@ -7,7 +7,7 @@ const STATUS_FILTERS = [
   ...REPORT_STATUSES,
 ]
 const REASON_FILTERS = [{ value: '', label: 'All reasons' }, ...REPORT_REASONS]
-const selectClass = 'rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm'
+const selectClass = 'rounded-md border border-slate-300 bg-card px-2 py-1.5 text-sm'
 
 // The market tabs, a status filter (all, open, resolved, or one status) and a reason filter.
 export default function ReportsFilters({ market, onMarket, status, onStatus, reason, onReason }) {

@@ -55,12 +55,12 @@ export default function Table({
 
       <div className="overflow-x-auto">
         <table className="w-full border-separate border-spacing-y-2 text-left text-sm">
-          <thead className="text-slate-400">
+          <thead className="text-slate-400 dark:text-night-th">
             <tr>
               {columns.map((c) => (
-                <th key={c.key} className="bg-[#efe9f7] px-2.5 py-3 text-[11px] font-semibold uppercase tracking-wide first:rounded-l-2xl last:rounded-r-2xl">
+                <th key={c.key} className="bg-table-head px-2.5 py-3 text-[11px] font-semibold uppercase tracking-wide first:rounded-l-2xl last:rounded-r-2xl">
                   {c.sortable ? (
-                    <button onClick={() => toggleSort(c.key)} className="flex items-center gap-1 uppercase hover:text-slate-700">
+                    <button onClick={() => toggleSort(c.key)} className="flex items-center gap-1 uppercase hover:text-slate-700 dark:hover:text-night-heading">
                       {c.label}
                       {sort.key === c.key && (sort.dir === 'asc' ? <ChevronUp size={14} /> : <ChevronDown size={14} />)}
                     </button>
@@ -74,7 +74,7 @@ export default function Table({
               <tr key={row.id ?? i} onClick={onRowClick ? () => onRowClick(row) : undefined} className={`group ${onRowClick ? 'cursor-pointer' : ''}`}>
                 {columns.map((c) => (
                   <td key={c.key}
-                    className={`border-y border-[#f0eaf7] bg-white px-2.5 py-3.5 transition-colors first:rounded-l-2xl first:border-l last:rounded-r-2xl last:border-r ${onRowClick ? 'group-hover:border-[#d9cff0] group-hover:bg-[#f3eefb]' : 'group-hover:bg-[#faf8fd]'}`}>
+                    className={`border-y border-line bg-card px-2.5 py-3.5 transition-colors first:rounded-l-2xl first:border-l last:rounded-r-2xl last:border-r ${onRowClick ? 'group-hover:border-row-hover-line group-hover:bg-row-hover' : 'group-hover:bg-row-hover-soft'}`}>
                     {c.render ? c.render(row) : row[c.key]}
                   </td>
                 ))}
@@ -105,7 +105,7 @@ export default function Table({
                   ? <span key={`gap${idx}`} className="px-1">…</span>
                   : (
                     <button key={n} onClick={() => setPage(n)} aria-current={n === current ? 'page' : undefined}
-                      className={`flex h-7 w-7 items-center justify-center rounded-full ${n === current ? 'bg-brand-navy font-semibold text-white' : 'hover:bg-slate-100'}`}>{n}</button>
+                      className={`flex h-7 w-7 items-center justify-center rounded-full ${n === current ? 'bg-brand-navy font-semibold text-on-navy' : 'hover:bg-slate-100'}`}>{n}</button>
                   )))}
               <button onClick={() => setPage(current + 1)} disabled={current === pages} aria-label="Next page"
                 className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-slate-100 disabled:opacity-30">›</button>

@@ -12,7 +12,7 @@ export default function StatCard({ title, value, change, invertChange = false, s
   return (
     <Card>
       <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{title}</p>
-      <p className={`mt-1 text-2xl font-semibold ${negative ? 'text-red-600' : ''}`}>{value}</p>
+      <p className={`mt-1 text-2xl font-semibold ${negative ? 'text-red-600' : 'dark:text-night-heading'}`}>{value}</p>
       {sub && <p className="mt-1 text-xs text-slate-500">{sub}</p>}
       {hasChange && (
         <p className={`mt-1 text-xs font-medium ${tone}`}>

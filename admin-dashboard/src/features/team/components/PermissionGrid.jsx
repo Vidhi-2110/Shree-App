@@ -16,7 +16,7 @@ export default function PermissionGrid({ value, onChange, disabled }) {
             <td className="py-1.5">{s.label}</td>
             {['none', 'view', 'change'].map((lvl) => (
               <td key={lvl} className="py-1.5">
-                {lvl === 'change' && !s.change ? <span className="text-slate-300">—</span> : (
+                {lvl === 'change' && !s.change ? <span className="text-slate-300 dark:text-night-empty">—</span> : (
                   <label className="flex items-center gap-1.5">
                     <input type="radio" name={`perm-${s.key}`} disabled={disabled} checked={value[s.key] === lvl}
                       onChange={() => onChange({ ...value, [s.key]: lvl })} aria-label={`${s.label}: ${lvl}`} />

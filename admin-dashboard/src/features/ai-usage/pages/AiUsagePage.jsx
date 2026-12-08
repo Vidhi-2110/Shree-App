@@ -1,6 +1,7 @@
 import FilterBar from '@/components/ui/FilterBar'
 import QueryBoundary from '@/components/ui/QueryBoundary'
 import { MiniBars } from '@/components/charts/mini'
+import { metric } from '@/lib/chart'
 import { useFilters } from '@/lib/useFilters'
 import { useAiUsage } from '@/features/ai-usage/hooks/useAiUsage'
 import UsageTiles from '@/features/ai-usage/components/UsageTiles'
@@ -29,7 +30,7 @@ export default function AiUsagePage() {
               <div className="lg:col-span-2"><TokensPerDayCard rows={data.tokensPerDay} /></div>
               <QualitySignalsCard quality={data.quality} />
             </div>
-            <MiniBars title="Cost per day ($)" data={data.costPerDay} format={(v) => `$${v}`} height="h-56" />
+            <MiniBars title="Cost per day ($)" data={data.costPerDay} color={metric('ai-cost', '#c4b8e6')} format={(v) => `$${v}`} height="h-56" />
             <CostByPurposeCard rows={data.costByPurpose} />
             {/* Hidden for now: "Peak chat hours" and "Usage by AI model". Uncomment this block and the two imports at the top to bring them back.
             <div className="grid gap-4 lg:grid-cols-2">

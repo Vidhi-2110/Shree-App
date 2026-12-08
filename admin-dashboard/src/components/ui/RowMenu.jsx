@@ -35,12 +35,12 @@ export default function RowMenu({ items, label = 'Actions', text = 'Actions' }) 
   return (
     <>
       <button ref={btn} type="button" aria-label={label} aria-haspopup="menu" aria-expanded={!!pos} onClick={toggle}
-        className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+        className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-slate-300 bg-card px-2.5 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
         {text} <ChevronDown size={14} />
       </button>
       {pos && (
         <div role="menu" onMouseDown={(e) => e.stopPropagation()} style={{ position: 'fixed', right: pos.right, top: pos.top, zIndex: 40, width: '17rem' }}
-          className="rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
+          className="rounded-lg border border-slate-200 bg-popover py-1 shadow-lg">
           {items.map((it) => (
             <button key={it.label} role="menuitem" type="button"
               onClick={() => { setPos(null); it.onClick() }}

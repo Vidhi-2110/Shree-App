@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
 
 export const authField =
-  'w-full rounded-lg bg-slate-100/80 px-4 py-3 text-sm text-slate-800 outline-none ring-1 ring-transparent placeholder:text-slate-400 focus:bg-white focus:ring-indigo-300'
+  'w-full rounded-lg bg-slate-100/80 px-4 py-3 text-sm text-slate-800 outline-none ring-1 ring-transparent dark:ring-control dark:focus:ring-indigo-300 placeholder:text-slate-400 focus:bg-card focus:ring-indigo-300'
 
 export default function PasswordInput({ value, onChange, placeholder, autoComplete, minLength }) {
   const [show, setShow] = useState(false)

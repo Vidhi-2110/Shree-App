@@ -9,7 +9,7 @@ export function Chip({ active, className = '', ...props }) {
     <button
       type="button"
       className={`rounded-full px-4 py-1.5 text-sm transition-colors ${active
-        ? 'bg-brand-navy font-semibold text-white shadow-sm'
+        ? 'bg-brand-navy font-semibold text-on-navy shadow-sm'
         : 'text-slate-500 hover:text-brand-navy'} ${className}`}
       {...props}
     />
@@ -33,10 +33,10 @@ export default function FilterBar({ filters, busy }) {
       <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
         or
         <input type="date" aria-label="From" value={custom.from} onChange={(e) => setCustom({ ...custom, from: e.target.value })}
-          className="rounded-xl border-0 bg-white px-3 py-2 text-sm text-slate-600 shadow-sm" />
+          className="rounded-xl border-0 bg-card px-3 py-2 text-sm text-slate-600 shadow-sm dark:ring-1 dark:ring-inset dark:ring-control" />
         to
         <input type="date" aria-label="To" value={custom.to} onChange={(e) => setCustom({ ...custom, to: e.target.value })}
-          className="rounded-xl border-0 bg-white px-3 py-2 text-sm text-slate-600 shadow-sm" />
+          className="rounded-xl border-0 bg-card px-3 py-2 text-sm text-slate-600 shadow-sm dark:ring-1 dark:ring-inset dark:ring-control" />
         <Button disabled={!canShow} onClick={() => setApplied(custom)}>Show</Button>
       </div>
       {busy && <span className="text-xs text-slate-400">Updating…</span>}

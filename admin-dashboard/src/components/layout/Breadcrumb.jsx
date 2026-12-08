@@ -11,7 +11,7 @@ export default function Breadcrumb({ trail }) {
           const last = i === trail.length - 1
           return (
             <Fragment key={`${i}-${step.to}`}>
-              {i > 0 && <li aria-hidden="true"><ChevronRight size={12} className="text-slate-300" /></li>}
+              {i > 0 && <li aria-hidden="true"><ChevronRight size={12} className="text-slate-300 dark:text-night-empty" /></li>}
               <li className="min-w-0 max-w-[12rem] sm:max-w-none">
                 {last ? (
                   <span aria-current="page" className="block truncate font-medium text-slate-500">{step.label}</span>

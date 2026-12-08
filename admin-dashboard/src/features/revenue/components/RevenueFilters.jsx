@@ -13,7 +13,7 @@ export default function RevenueFilters({ market, onMarket, month, months, onMont
         <label className="flex items-center gap-2 text-sm text-slate-500">
           Month
           <select value={month} onChange={(e) => onMonth(e.target.value)}
-            className="rounded-md border border-slate-300 bg-white px-2 py-1 text-slate-700">
+            className="rounded-md border border-slate-300 bg-card px-2 py-1 text-slate-700">
             {[...months].reverse().map((m) => <option key={m}>{m}</option>)}
           </select>
         </label>

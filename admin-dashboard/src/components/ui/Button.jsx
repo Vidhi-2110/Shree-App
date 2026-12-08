@@ -1,7 +1,7 @@
 const variants = {
-  primary: 'bg-brand-navy text-white shadow-sm hover:bg-[#2d3068]',
-  secondary: 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-brand-navy',
-  danger: 'bg-brand-pink-strong text-white shadow-sm hover:brightness-95',
+  primary: 'bg-brand-navy text-on-navy shadow-sm hover:bg-navy-hover',
+  secondary: 'bg-card text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-brand-navy',
+  danger: 'bg-brand-pink-strong text-white shadow-sm dark:text-night-page hover:brightness-95',
 }
 
 export default function Button({ variant = 'primary', className = '', ...props }) {
