@@ -2,7 +2,8 @@
 // To add a module: build its feature folder, export its page from the feature's index.js, add one entry here.
 // screen (optional): the permission key (config/permissions.js); the item needs at least 'view' on it.
 // owner (optional): owners only. Omit both for everyone.
-// detail (optional): a second page under the same path, e.g. /users/:id.
+// detail (optional): a page under the same path, e.g. /users/:id. A detail can hold its own detail
+// (e.g. { path: 'edit', label: 'Edit', component }) for /users/:id/edit; each one is a breadcrumb step.
 import {
   LayoutDashboard, Bot, IndianRupee, UserRound, Cloud, Tag, Flag,
   Settings as SettingsIcon, Users, Download, ScrollText,

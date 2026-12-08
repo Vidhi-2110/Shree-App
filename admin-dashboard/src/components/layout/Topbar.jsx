@@ -1,35 +1,21 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router'
-import { Bell, ChevronDown, ChevronLeft, ChevronRight, Home, KeyRound, LogOut, Menu, Settings, UserRound } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router'
+import { Bell, ChevronDown, KeyRound, LogOut, Menu, Settings, UserRound } from 'lucide-react'
 import { navigation as menu } from '@/config/navigation'
 import { useAuth } from '@/context/AuthContext'
 import { canAccess } from '@/lib/permissions'
-
-// Where you are: Home › Users › User details. The page title is the last step.
-// A page with a `detail` route in the menu (like /users/:id) gets a third step, labelled detail.label.
-function useTrail() {
-  const { pathname } = useLocation()
-  const trail = [{ label: 'Home', to: '/', home: true }]
-  const page = menu.find((m) => m.path === pathname || (m.path !== '/' && pathname.startsWith(`${m.path}/`)))
-  if (!page) return { trail, title: '' }
-  trail.push({ label: page.label, to: page.path })
-  if (page.detail && pathname !== page.path) trail.push({ label: page.detail.label ?? 'Details', to: pathname })
-  return { trail, title: trail[trail.length - 1].label }
-}
+import Breadcrumb from '@/components/layout/Breadcrumb'
+import { useBreadcrumbs } from '@/components/layout/useBreadcrumbs'
 
 // The header of the page area: title with the breadcrumb under it on the left; bell, settings and your menu on the right.
 export default function Topbar({ onMenuClick, onChangePassword, onProfile }) {
   const { user, logout } = useAuth()
-  const navigate = useNavigate()
-  const { key } = useLocation()
-  const { trail, title } = useTrail()
+  const { trail, title } = useBreadcrumbs()
   const [userMenuOpen, setUserMenuOpen] = useState(false)
   const userMenuRef = useRef(null)
 
   const initial = (user?.name || user?.email || '?')[0].toUpperCase()
   const settings = menu.find((m) => m.path === '/settings')
-  const canGoBack = key !== 'default' // the first page you opened has nothing before it
-  const arrow = 'flex h-7 w-7 items-center justify-center rounded-full bg-white text-slate-500 shadow-sm hover:text-brand-purple-strong disabled:opacity-40 disabled:hover:text-slate-500'
 
   // Close the user menu when clicking outside it
   useEffect(() => {
@@ -46,36 +32,9 @@ export default function Topbar({ onMenuClick, onChangePassword, onProfile }) {
         <Menu size={20} />
       </button>
 
-      <div className="flex min-w-0 items-center gap-3">
-        <div className="flex gap-1.5">
-          <button type="button" onClick={() => navigate(-1)} disabled={!canGoBack} className={arrow} aria-label="Go back" title="Back"><ChevronLeft size={16} /></button>
-          <button type="button" onClick={() => navigate(1)} className={arrow} aria-label="Go forward" title="Forward"><ChevronRight size={16} /></button>
-        </div>
-        <div className="min-w-0">
-          <h1 className="truncate text-[24px] font-extrabold leading-tight text-brand-navy">{title}</h1>
-          <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-1 text-xs text-slate-400">
-              {trail.map((step, i) => {
-                const last = i === trail.length - 1
-                return (
-                  <Fragment key={`${i}-${step.to}`}>
-                    {i > 0 && <li aria-hidden="true"><ChevronRight size={12} className="text-slate-300" /></li>}
-                    <li>
-                      {last ? (
-                        <span aria-current="page" className="font-medium text-slate-500">{step.label}</span>
-                      ) : (
-                        <Link to={step.to} className="flex items-center gap-1 hover:text-brand-purple-strong">
-                          {step.home && <Home size={12} />}
-                          {step.label}
-                        </Link>
-                      )}
-                    </li>
-                  </Fragment>
-                )
-              })}
-            </ol>
-          </nav>
-        </div>
+      <div className="min-w-0">
+        <h1 className="truncate text-[24px] font-extrabold leading-tight text-brand-navy">{title}</h1>
+        <Breadcrumb trail={trail} />
       </div>
 
       <div className="ml-auto flex items-center gap-3">
